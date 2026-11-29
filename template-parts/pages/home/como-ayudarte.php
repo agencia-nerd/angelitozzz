@@ -2,7 +2,8 @@
 
 /**
  * Inicio · ¿Cómo puedo ayudarte? (specs/home.md, grupo home_como_ayudarte).
- * Cada tarjeta es una fila del repetidor `items` (componente producto-card).
+ * Cada tarjeta es una solución elegida en `soluciones` (componente producto-card): sus datos salen de la
+ * landing y, en Curso único, de su curso (angelitozzz_solucion_tarjeta_args(), variante 'inicio').
  * Carrusel: src/js/modules/carrusel-tarjetas.js (Swiper, no automático).
  */
 
@@ -13,16 +14,14 @@ $ayudarte = get_field('home_como_ayudarte') ?: [];
 $titulo = (string) ($ayudarte['titulo'] ?? '');
 $bajada = (string) ($ayudarte['bajada'] ?? '');
 $items  = [];
-foreach ((array) ($ayudarte['items'] ?? []) as $fila) {
-    $items[] = [
-        'imagen'         => $fila['imagen'] ?? '', // Vacía: el componente usa la imagen por defecto.
-        'etiqueta'       => (string) ($fila['etiqueta'] ?? ''),
-        'etiqueta_icono' => (string) ($fila['etiqueta_icono'] ?? 'ninguno'),
-        'titulo'         => (string) ($fila['titulo'] ?? ''),
-        'edad'           => (string) ($fila['edad'] ?? ''),
-        'descripcion'    => (string) ($fila['descripcion'] ?? ''),
-        'boton'          => $fila['boton'] ?? null,
-    ];
+foreach ((array) ($ayudarte['soluciones'] ?? []) as $solucion_id) {
+    $solucion_id = (int) (is_object($solucion_id) ? $solucion_id->ID : $solucion_id);
+    if ($solucion_id > 0 && get_post_status($solucion_id) === 'publish') {
+        $items[] = angelitozzz_solucion_tarjeta_args($solucion_id, 'inicio');
+    }
+}
+if (!$items) {
+    return;
 }
 
 $flecha_clases = 'absolute top-[160px] z-10 hidden size-[54px] items-center justify-center rounded-full border-2 border-contorno bg-fondo text-contorno focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca md:flex';

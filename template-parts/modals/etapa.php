@@ -22,8 +22,10 @@ $compra     = (array) ($args['compra'] ?? []);
 
 $titulo  = trim((string) ($etapa['modal_titulo'] ?? ''));
 $texto   = (string) ($etapa['modal_texto'] ?? '');
-$portada = $etapa['modal_portada'] ?? '';
-$video   = (string) ($etapa['modal_video'] ?? '');
+$video   = trim((string) ($etapa['modal_video'] ?? ''));
+// Sin campo de portada (2026-11-29): con video, la portada es la del curso de la etapa (single-solucion.php)
+// o la imagen "not found"; sin video, el modal empieza en el antetítulo.
+$portada = $video !== '' ? (($etapa['imagen'] ?? 0) ?: get_theme_file_uri('assets/img/ayudarte-imagen-not-found.webp')) : '';
 $precio  = (string) ($etapa['precio'] ?? ''); // Del producto de Woo del curso (single-solucion.php).
 $producto = (int) ($etapa['producto_id'] ?? 0);
 

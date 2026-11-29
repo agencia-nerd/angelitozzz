@@ -75,22 +75,23 @@ function angelitozzz_solucion_cursos_etapas(int $post_id): array
 }
 
 /**
- * Cursos que vende una solución: los de sus etapas (tipo `etapas`) o los de solucion_compra.cursos.
+ * Cursos que vende una solución: los de sus etapas (Tipo de landing `etapas`) o el de
+ * solucion_compra.cursos (`unico`).
  *
  * @return int[]
  */
 function angelitozzz_solucion_cursos(int $post_id): array
 {
-    $compra = get_field('solucion_compra', $post_id) ?: [];
-    if (($compra['tipo'] ?? '') === 'etapas') {
+    if (angelitozzz_solucion_tipo_compra($post_id) === 'etapas') {
         return angelitozzz_solucion_cursos_etapas($post_id);
     }
+    $compra = get_field('solucion_compra', $post_id) ?: [];
     return array_values(array_filter(array_map('intval', (array) ($compra['cursos'] ?? []))));
 }
 
 /**
  * Precio de una solución para la landing, los relacionados y el botón de la galería.
- * - directa / suscripcion: la suma de sus cursos (casi siempre uno); `antes` solo si alguno tiene rebaja.
+ * - unico (Curso único): el precio de su curso; `antes` solo si tiene rebaja.
  * - etapas: el más bajo de sus etapas, con `desde` y sin `antes`.
  * `productos`: los IDs a agregar al carrito con el botón de compra (vacío con etapas: se eligen en el selector).
  *
@@ -99,7 +100,6 @@ function angelitozzz_solucion_cursos(int $post_id): array
 function angelitozzz_solucion_precio(int $post_id): array
 {
     $vacio  = ['actual' => '', 'antes' => '', 'desde' => false, 'productos' => []];
-    $compra = get_field('solucion_compra', $post_id) ?: [];
     $cursos = angelitozzz_solucion_cursos($post_id);
     if (!$cursos) {
         return $vacio;
@@ -110,7 +110,7 @@ function angelitozzz_solucion_precio(int $post_id): array
         return $vacio;
     }
 
-    if (($compra['tipo'] ?? '') === 'etapas') {
+    if (angelitozzz_solucion_tipo_compra($post_id) === 'etapas') {
         $minimo = min(array_column($precios, 'actual'));
         return ['actual' => angelitozzz_precio_texto($minimo), 'antes' => '', 'desde' => true, 'productos' => []];
     }

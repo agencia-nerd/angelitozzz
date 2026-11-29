@@ -58,7 +58,7 @@ $args_temario = ['temario' => $temario, 'con_acceso' => $con_acceso];
 
             <?php
             if ($primera && $tipo_curso === 'suscripcion') {
-                get_template_part('template-parts/pages/leccion/mensaje-angelita-pro');
+                get_template_part('template-parts/pages/leccion/mensaje-angelita-pro', null, ['curso_id' => $curso_id]);
             }
 
             get_template_part('template-parts/pages/leccion/video', null, ['leccion_id' => $leccion_id]);

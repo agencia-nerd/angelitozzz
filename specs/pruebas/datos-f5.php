@@ -272,7 +272,8 @@ if ($accion === 'tienda' || $accion === 'tienda-borrar') {
         'angelita-pro'      => ['Angelita Pro (prueba)', 4, '97', '67', 'suscripcion'], // Se renueva a mano (F6).
     ];
     foreach (get_posts(['post_type' => 'solucion', 'post_status' => 'publish', 'posts_per_page' => -1]) as $solucion) {
-        $tipo = (string) get_post_meta($solucion->ID, 'solucion_compra_tipo', true);
+        // Tipo de landing (angelitozzz_solucion_tipo_compra(), inc/soluciones-curso.php).
+        $tipo = angelitozzz_solucion_tipo_compra((int) $solucion->ID);
         if ($tipo !== 'etapas' && isset($precios[$solucion->post_name])) {
             $poner($solucion->ID, 'solucion_compra_cursos', [(string) $curso(...$precios[$solucion->post_name])]);
         }

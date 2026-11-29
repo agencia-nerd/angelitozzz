@@ -29,20 +29,123 @@ export function initConstructorBasico() {
 
     const resumen = form.querySelector('[data-errores]');
     const estado = form.querySelector('[data-estado]');
-    const botones = [...form.querySelectorAll('button')];
+    // Los botones de los pasos del preámbulo se manejan aparte (se agregan y se desactivan en los extremos).
+    const botones = [...form.querySelectorAll('button')].filter((boton) => !boton.closest('[data-preambulo]'));
 
-    // ---------- Mes gratis en Mundo: aviso si el curso es de suscripción (no se bloquea) ----------
+    // ---------- Suscripción: avisos (no se bloquea) y preámbulo ----------
+    // Select "Suscripción" (name="tipo"): con "Acceso ilimitado" no hay nada que renovar; con el mes gratis en
+    // Mundo, se recomienda no activarlo. Con "Sí" se muestra el preámbulo; con "No" se oculta sin borrarlo.
 
     const mundo = form.elements.mes_mundo;
     const avisoMundo = form.querySelector('[data-mundo-aviso-texto]');
-    const tipoCurso = form.elements.tipo;
-    const sincronizarMundo = () => {
-        if (!mundo || !tipoCurso || !avisoMundo) return;
-        avisoMundo.classList.toggle('hidden', !(tipoCurso.value === 'suscripcion' && mundo.checked));
+    const avisoIlimitado = form.querySelector('[data-ilimitado-aviso-texto]');
+    const suscripcion = form.elements.tipo;
+    const duracionAcceso = form.elements.duracion;
+    const preambulo = form.querySelector('[data-preambulo]');
+    const esSuscripcion = () => suscripcion?.value === 'suscripcion';
+    const sincronizarAvisos = () => {
+        avisoMundo?.classList.toggle('hidden', !(esSuscripcion() && mundo?.checked));
+        avisoIlimitado?.classList.toggle('hidden', !(esSuscripcion() && duracionAcceso?.value === '0'));
+        preambulo?.classList.toggle('hidden', !esSuscripcion());
     };
-    tipoCurso?.addEventListener('change', sincronizarMundo);
-    mundo?.addEventListener('change', sincronizarMundo);
-    sincronizarMundo();
+    [suscripcion, mundo, duracionAcceso].forEach((control) => control?.addEventListener('change', sincronizarAvisos));
+    sincronizarAvisos();
+
+    // Pasos del preámbulo: número, nombres accesibles, Subir/Bajar desactivados en los extremos y tope. Se ordenan
+    // arrastrando el asa; Subir/Bajar quedan para el teclado (visibles con el foco) y el celular.
+    const listaPasos = preambulo?.querySelector('[data-pasos]');
+    const plantillaPaso = preambulo?.querySelector('[data-paso-plantilla]');
+    const agregarPaso = preambulo?.querySelector('[data-paso-agregar]');
+    const maxPasos = Number(preambulo?.dataset.maxPasos) || 6;
+    const texto = (clave, n) => (preambulo?.dataset[clave] || '%d').replace('%d', String(n));
+    const actualizarPasos = () => {
+        if (!listaPasos) return;
+        const pasos = [...listaPasos.querySelectorAll('[data-preambulo-paso]')];
+        pasos.forEach((paso, i) => {
+            const n = i + 1;
+            paso.querySelector('[data-paso-numero]').textContent = String(n);
+            paso.querySelector('[data-paso-texto]').setAttribute('aria-label', texto('textoPaso', n));
+            const subir = paso.querySelector('[data-paso-mover="arriba"]');
+            const bajar = paso.querySelector('[data-paso-mover="abajo"]');
+            subir.setAttribute('aria-label', texto('textoSubir', n));
+            bajar.setAttribute('aria-label', texto('textoBajar', n));
+            paso.querySelector('[data-paso-quitar]').setAttribute('aria-label', texto('textoQuitar', n));
+            subir.disabled = i === 0;
+            bajar.disabled = i === pasos.length - 1;
+        });
+        if (agregarPaso) agregarPaso.disabled = pasos.length >= maxPasos;
+    };
+    agregarPaso?.addEventListener('click', () => {
+        if (listaPasos.querySelectorAll('[data-preambulo-paso]').length >= maxPasos) return;
+        listaPasos.append(plantillaPaso.content.firstElementChild.cloneNode(true));
+        actualizarPasos();
+        sucio = true;
+        listaPasos.lastElementChild.querySelector('[data-paso-texto]').focus();
+    });
+    listaPasos?.addEventListener('click', (event) => {
+        const boton = event.target.closest('button');
+        const paso = boton?.closest('[data-preambulo-paso]');
+        if (!paso) return;
+        if (boton.matches('[data-paso-quitar]')) {
+            const vecino = paso.nextElementSibling || paso.previousElementSibling;
+            paso.remove();
+            actualizarPasos();
+            (vecino?.querySelector('[data-paso-texto]') || agregarPaso)?.focus();
+        } else if (boton.dataset.pasoMover === 'arriba' && paso.previousElementSibling) {
+            paso.previousElementSibling.before(paso);
+            actualizarPasos();
+            boton.disabled ? paso.querySelector('[data-paso-mover="abajo"]').focus() : boton.focus();
+        } else if (boton.dataset.pasoMover === 'abajo' && paso.nextElementSibling) {
+            paso.nextElementSibling.after(paso);
+            actualizarPasos();
+            boton.disabled ? paso.querySelector('[data-paso-mover="arriba"]').focus() : boton.focus();
+        } else {
+            return;
+        }
+        sucio = true;
+    });
+
+    // Arrastre nativo desde el asa, como en el paso Contenido (en el celular, el asa no se ve y quedan Subir/Bajar).
+    let pasoArrastrado = null;
+    listaPasos?.addEventListener('pointerdown', (event) => {
+        const asa = event.target.closest('[data-asa-paso]');
+        if (asa) asa.closest('[data-preambulo-paso]').draggable = true;
+    });
+    document.addEventListener('pointerup', () => {
+        if (pasoArrastrado) return;
+        listaPasos?.querySelectorAll('[draggable="true"]').forEach((paso) => {
+            paso.draggable = false;
+        });
+    });
+    listaPasos?.addEventListener('dragstart', (event) => {
+        const paso = event.target.closest?.('[draggable="true"]');
+        if (!paso) return;
+        pasoArrastrado = paso;
+        paso.dataset.arrastrando = '';
+        event.dataTransfer.effectAllowed = 'move';
+        event.dataTransfer.setData('text/plain', paso.querySelector('[data-paso-texto]')?.value || '');
+    });
+    listaPasos?.addEventListener('dragover', (event) => {
+        if (!pasoArrastrado) return;
+        event.preventDefault();
+        event.dataTransfer.dropEffect = 'move';
+        const destino = event.target.closest('[data-preambulo-paso]');
+        if (!destino || destino === pasoArrastrado) return;
+        const caja = destino.getBoundingClientRect();
+        listaPasos.insertBefore(pasoArrastrado, event.clientY < caja.top + caja.height / 2 ? destino : destino.nextElementSibling);
+    });
+    listaPasos?.addEventListener('drop', (event) => {
+        if (pasoArrastrado) event.preventDefault();
+    });
+    listaPasos?.addEventListener('dragend', () => {
+        if (!pasoArrastrado) return;
+        delete pasoArrastrado.dataset.arrastrando;
+        pasoArrastrado.draggable = false;
+        pasoArrastrado = null;
+        actualizarPasos();
+        sucio = true;
+    });
+    actualizarPasos();
 
     // ---------- Cambios sin guardar ----------
 
@@ -225,6 +328,13 @@ export function initConstructorBasico() {
         descripcion: form.elements.descripcion.value,
         edad: form.elements.edad.value,
         tipo: form.elements.tipo.value,
+        // Siempre se envía (también con "No"): así se guarda tal cual y no se pierde al volver a "Sí".
+        preambulo: {
+            titulo: form.elements.preambulo_titulo?.value ?? '',
+            descripcion: form.elements.preambulo_descripcion?.value ?? '',
+            pasos: [...(listaPasos?.querySelectorAll('[data-paso-texto]') ?? [])].map((campo) => campo.value.trim()).filter(Boolean),
+            nota: form.elements.preambulo_nota?.value ?? '',
+        },
         precio: form.elements.precio.value,
         precio_lanzamiento: form.elements.precio_lanzamiento.value,
         duracion: form.elements.duracion.value,

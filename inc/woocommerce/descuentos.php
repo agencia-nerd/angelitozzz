@@ -21,6 +21,8 @@ function angelitozzz_descuentos_etapas(): array
         return $cache;
     }
 
+    // Sin campo de tipo (2026-11-29): son de etapas las que tienen un bloque `etapas` con cursos, que se
+    // comprueba abajo con angelitozzz_solucion_cursos_etapas().
     $cache = [];
     $ids   = get_posts([
         'post_type'      => 'solucion',
@@ -28,7 +30,6 @@ function angelitozzz_descuentos_etapas(): array
         'posts_per_page' => -1,
         'fields'         => 'ids',
         'no_found_rows'  => true,
-        'meta_query'     => [['key' => 'solucion_compra_tipo', 'value' => 'etapas']], // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
     ]);
 
     foreach ($ids as $id) {

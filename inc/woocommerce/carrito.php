@@ -88,11 +88,11 @@ function angelitozzz_carrito_sugerida(array $items): array
         if (!$precio['productos'] || array_intersect($precio['productos'], $en_carrito)) {
             continue;
         }
-        $tarjeta = get_field('solucion_tarjeta', $solucion->ID) ?: [];
-        $edad    = trim((string) ($tarjeta['edad'] ?? ''), '() ');
+        // Nombre, imagen y edad según el Tipo de landing (inc/soluciones-curso.php).
+        $edad = trim(angelitozzz_solucion_edad($solucion->ID), '() ');
         return [
-            'imagen'    => (int) get_post_thumbnail_id($solucion->ID),
-            'nombre'    => get_the_title($solucion),
+            'imagen'    => angelitozzz_solucion_imagen($solucion->ID),
+            'nombre'    => angelitozzz_solucion_nombre($solucion->ID),
             'detalle'   => trim($precio['actual'] . ($edad !== '' ? ' · ' . $edad : '')),
             'url'       => (string) get_permalink($solucion),
             'productos' => $precio['productos'],

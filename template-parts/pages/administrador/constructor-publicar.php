@@ -17,12 +17,6 @@ defined('ABSPATH') || exit;
 $curso    = (array) ($args['curso'] ?? []);
 $curso_id = (int) ($args['curso_id'] ?? 0);
 
-$tipos = [
-    'curso_online' => __('Curso online', 'angelitozzz'),
-    'asesoria'     => __('Asesoría personalizada', 'angelitozzz'),
-    'suscripcion'  => __('Suscripción', 'angelitozzz'),
-];
-
 $duracion = (int) ($curso['duracion'] ?? 0);
 $acceso   = $duracion > 0
     /* translators: %d: meses de acceso. */
@@ -53,7 +47,8 @@ $sin_dato   = __('Sin completar', 'angelitozzz');
 $filas = [
     ['etiqueta' => __('Título', 'angelitozzz'), 'valor' => (string) ($curso['titulo'] ?? ''), 'paso' => 1],
     ['etiqueta' => __('Categoría (edad)', 'angelitozzz'), 'valor' => (string) ($curso['edad'] ?? ''), 'paso' => 1],
-    ['etiqueta' => __('Tipo', 'angelitozzz'), 'valor' => $tipos[$curso['tipo'] ?? ''] ?? '', 'paso' => 1],
+    // Interruptor "Suscripción" del paso 1 (antes, el select "Tipo").
+    ['etiqueta' => __('Suscripción', 'angelitozzz'), 'valor' => ($curso['tipo'] ?? '') === 'suscripcion' ? __('Sí', 'angelitozzz') : __('No', 'angelitozzz'), 'paso' => 1],
     ['etiqueta' => __('Precio', 'angelitozzz'), 'valor' => $precio, 'paso' => 1],
     ['etiqueta' => __('Precio de lanzamiento', 'angelitozzz'), 'valor' => $lanzamiento !== '' ? $lanzamiento : __('Sin precio de lanzamiento', 'angelitozzz'), 'paso' => 1],
     ['etiqueta' => __('Duración del acceso', 'angelitozzz'), 'valor' => $acceso, 'paso' => 1],

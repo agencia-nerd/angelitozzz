@@ -35,7 +35,7 @@ $pasarelas  = !empty($available_gateways) ? (array) $available_gateways : [];
 // los logos ya están en la cabecera del paso.
 $clase_lista = count($pasarelas) === 1 ? ' [&_input.input-radio]:hidden [&>li>label]:hidden' : '';
 ?>
-<div id="payment" data-paso="pago" class="woocommerce-checkout-payment flex flex-col gap-7 rounded-[12px] border border-[#bcb28a] bg-blanco/60 p-8 max-lg:order-5 max-md:p-5" role="region" aria-labelledby="<?= esc_attr($id_titulo) ?>">
+<div id="payment" data-checkout-paso="pago" class="woocommerce-checkout-payment flex flex-col gap-7 rounded-[12px] border border-[#bcb28a] bg-blanco/60 p-8 max-lg:order-5 max-md:p-5" role="region" aria-labelledby="<?= esc_attr($id_titulo) ?>">
     <div class="flex flex-col gap-6">
         <div class="flex items-center justify-between gap-6 max-md:flex-col max-md:items-start max-md:gap-4">
             <div class="flex flex-col gap-2">
