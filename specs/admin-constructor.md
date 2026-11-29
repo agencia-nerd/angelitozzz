@@ -68,7 +68,7 @@
     - **Título:** el `h1` del paso.
     - **Pastillas de los pasos:** "1 · Básico", "2 · Contenido", "3 · Publicar" separadas por ">". La activa es salvia `--color-etiqueta` con texto blanco y `aria-current="step"`; las otras son blancas. Son enlaces a cada paso; en un curso nuevo, los pasos 2 y 3 están desactivados hasta guardar el paso 1. El diseño dice "3 · Adicional": pasa a "3 · Publicar" por la decisión del paso 3.
     - **Tarjetas:** cada paso va en tarjetas blancas de radio 20 con título `h2` (`--text-h5`, verde).
-    - **Campos:** fondo crema, borde beige y radio 12, con la etiqueta verde encima y un texto de ayuda chico debajo de la etiqueta (`--text-caption`).
+    - **Campos:** fondo crema, borde beige y radio 12, con la etiqueta verde encima y un texto de ayuda chico debajo del campo (`--text-caption`; hasta el 2026-11-29 iba entre la etiqueta y el campo).
     - **Botones al pie, a la derecha:**
         - secundario, contorno verde (`boton` `secundario`);
         - principal, frambuesa con flecha.
@@ -96,11 +96,12 @@
     - **"Información del curso":**
         - "Título del curso" (placeholder "Ej. Recién Nacidos Go", requerido).
         - "Descripción corta" (área de texto, placeholder "Ej. Todo lo que necesitas saber para que tu recién nacido duerma mejor — desde los primeros días.").
-        - En dos columnas:
-            - "Categoría (edad)" (placeholder "Ej. 0 a 12 semanas") y "Tipo" (select: Curso online, Asesoría personalizada, Suscripción);
+        - En dos columnas (orden del usuario, 2026-11-29):
+            - "Categoría (edad)" (placeholder "Ej. 0 a 12 semanas") y **"Suscripción"** (select: No, Sí; ayuda "Se renueva al terminar la duración del acceso: aviso por correo 7 días antes y botón \"Renovar\" en Mi cuenta."). Guarda `suscripcion` (Sí) o `curso_online` (No). Del 2026-11-29 fue un interruptor por un rato, y antes el select "Tipo" con Curso online, Asesoría personalizada y Suscripción, pero solo Suscripción hacía algo;
             - "Precio (USD)" (número con 2 decimales, mayor o igual a 0, requerido) y "Precio de lanzamiento (opcional)" (menor que el precio, o vacío);
-            - "Duración del acceso" (select: 4 meses, 6 meses, 12 meses, Acceso ilimitado; nota "Duracion del accesos son de 4,6,12 meses y acceso ilimitado").
-        - Interruptor "Incluye mes gratis en Mundo Angelitozzz" (propuesta: el dato de `cursos-datos.md` → `_angelitozzz_mes_mundo`; muestra el banner en la primera lección). Debajo, la ayuda (unida con `aria-describedby`): "Muestra el banner del mes gratis en la primera lección del curso y el bloque en la página de gracias y en el correo de la compra." Con Tipo = Suscripción y el interruptor encendido aparece un aviso en rojo (`--color-acento`) con un ícono "!" (`role="status"`): "Este curso es de suscripción. Las suscripciones normalmente no incluyen el mes gratis en Mundo: te recomendamos no activarlo." No se bloquea: lo decide Bárbara (F5-c, decisión del usuario, 2026-11-19).
+            - "Duración del acceso" (select: 4 meses, 6 meses, 12 meses, Acceso ilimitado; nota "Duracion del accesos son de 4,6,12 meses y acceso ilimitado") e interruptor "Incluye mes gratis en Mundo Angelitozzz" (el dato de `cursos-datos.md` → `_angelitozzz_mes_mundo`; muestra el banner en la primera lección). Debajo del interruptor, la ayuda (unida con `aria-describedby`): "Muestra el banner del mes gratis en la primera lección del curso y el bloque en la página de gracias y en el correo de la compra."
+        - **Avisos** (`role="status"`, en rojo `--color-acento` con un ícono "!"; no bloquean, lo decide Bárbara): con Suscripción = Sí y "Acceso ilimitado", "Un acceso ilimitado no vence, así que no se renueva. Elige 4, 6 o 12 meses."; con Suscripción = Sí y Mundo encendido, "Este curso es de suscripción. Las suscripciones normalmente no incluyen el mes gratis en Mundo: te recomendamos no activarlo." (F5-c, decisión del usuario, 2026-11-19).
+        - **Tarjeta "Preámbulo de la primera lección"** (decisión del usuario, 2026-11-29): solo se ve con Suscripción = Sí, entre "Información del curso" y "Imagen de portada". Es el mensaje de arriba del video en la primera lección (`leccion.md` → `mensaje-angelita-pro`; dato `_angelitozzz_preambulo` de `cursos-datos.md`). Campos: "Título", "Descripción" (área de texto; cada Enter es otra línea), "Pasos" (lista numerada con "Agregar paso" y "Quitar"; se ordena arrastrando el asa, como en el paso Contenido, y "Subir"/"Bajar" quedan para el teclado, visibles al recibir el foco, y para el celular, donde no hay asa; máximo 6) y "Nota final". Con Suscripción = No se oculta sin borrar lo escrito. Un curso de suscripción que nunca guardó su preámbulo trae el texto de Angelita Pro.
         - **Sin "Estado":** el diseño lo tiene, pero se quita porque es el mismo dato que la "Visibilidad" del paso 3. Mientras no se publique, el curso queda en borrador.
     - **"Imagen de portada":**
         - Zona para soltar o elegir la imagen (borde punteado terracota, ícono de subir, "Arrastra una imagen o haz clic para subirla"). Es un `<input type="file">` real con su `<label>`, usable con teclado.
@@ -131,6 +132,8 @@ Datos que guarda (del plugin, no ACF; `cursos-datos.md` → `curso`): título, e
 - [x] Una portada que no es jpg, png o webp (por su contenido, no por la extensión) o que supera el tamaño no se sube
 - [x] Guardar crea o actualiza el producto de Woo oculto con los precios
 - [x] Los errores se anuncian y quedan asociados a su campo
+- [ ] El select "Suscripción" guarda `suscripcion` o `curso_online`, muestra "Sí" en un curso de suscripción y avisa con "Acceso ilimitado" (2026-11-29)
+- [ ] Con Suscripción = Sí se ve y se guarda el preámbulo (título, descripción, pasos en su orden y nota); con No se oculta sin borrarlo; el servidor guarda hasta 6 pasos (2026-11-29)
 
 ## Sección: paso-contenido
 
@@ -323,7 +326,7 @@ Datos que guarda (del plugin, no ACF; `cursos-datos.md` → `leccion`): título,
 - **Skill:** ninguna
 - **Comportamiento:** paso 3 "Publicar curso".
     - **"Resumen del curso"** (propuesta, en lugar de "Lo que verá la mamá en la página del curso"):
-        - portada chica, título, categoría (edad), tipo;
+        - portada chica, título, categoría (edad), "Suscripción" sí/no (desde el 2026-11-29; antes "Tipo");
         - precio (y el de lanzamiento);
         - duración del acceso;
         - "Incluye mes gratis en Mundo" sí/no;

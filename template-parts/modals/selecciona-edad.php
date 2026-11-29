@@ -2,7 +2,7 @@
 
 /**
  * Modal "Selecciona la edad de tu bebé" (specs/solucion.md → modal-selecciona-edad; Figma 3653:2355).
- * Solo con solucion_compra_tipo = etapas: lo abren el botón de compra del hero y el de la galería.
+ * Solo con tipo de compra etapas (angelitozzz_solucion_tipo_compra()): lo abren el botón de compra del hero y el de la galería.
  * Una casilla por etapa del bloque `etapas`; src/js/modules/solucion-compra.js calcula el total
  * (precio de cada curso, o el total de solucion_compra_descuentos si coincide la cantidad) y el ahorro.
  * Cada casilla lleva el ID del producto de Woo de su etapa: "Agregar al carrito" agrega los marcados, cierra este
@@ -68,7 +68,7 @@ angelitozzz_modal_start('selecciona-edad', [
                             <svg class="pointer-events-none absolute hidden h-[13px] w-[14px] text-tinta peer-checked:block" viewBox="0 0 13.75 12.92" fill="currentColor" aria-hidden="true" focusable="false"><path d="M13.28.17c.48.31.62.96.3 1.44L6.5 12.44a1.04 1.04 0 0 1-1.6.17L.31 8.03a1.04 1.04 0 1 1 1.47-1.47l3.68 3.68L11.84.47a1.04 1.04 0 0 1 1.44-.3" /></svg>
                         </span>
                         <span class="relative h-[74px] w-[90px] shrink-0 overflow-hidden rounded-xl" aria-hidden="true">
-                            <?= angelitozzz_image($etapa['imagen'] ?? '', ['class' => 'size-full object-cover', 'alt' => '']) ?>
+                            <?= angelitozzz_image($etapa['imagen'] ?? '', ['class' => 'size-full object-cover', 'alt' => '', 'fallback' => get_theme_file_uri('assets/img/ayudarte-imagen-not-found.webp')]) ?>
                             <img class="absolute inset-0 size-full" src="<?= esc_url($estrellas) ?>" alt="" width="90" height="74" loading="lazy">
                         </span>
                         <span class="flex flex-col text-cuerpo-s text-tinta">

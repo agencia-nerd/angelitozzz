@@ -5,8 +5,9 @@
  * tarjeta por etapa (foto, título, texto y "Más información", que abre el modal `etapa-<n>`).
  * Cada etapa es un curso; sus modales los imprime single-solucion.php.
  *
- * $args: fila del flexible (fondo, titulo, modal_antetitulo, items[curso, edad, imagen, titulo, texto,
- * modal_*]) + contexto + indice.
+ * $args: fila del flexible (fondo, titulo, modal_antetitulo, items[curso, titulo, texto, modal_*]) + contexto
+ * + indice. La foto (`imagen`) y la edad (`edad`) de cada etapa son la portada y la "Categoría (edad)" de su
+ * curso: las agrega single-solucion.php (sin campos en la landing desde el 2026-11-29).
  */
 
 defined('ABSPATH') || exit;
@@ -31,6 +32,7 @@ $id = wp_unique_id('solucion-etapas-');
                         <?= angelitozzz_image($etapa['imagen'] ?? '', [
                             'class'        => 'size-full object-cover',
                             'alt_fallback' => wp_strip_all_tags((string) ($etapa['titulo'] ?? '')),
+                            'fallback'     => get_theme_file_uri('assets/img/ayudarte-imagen-not-found.webp'),
                         ]) ?>
                     </div>
                     <h3 class="mt-[17px] max-w-[254px] text-cuerpo-xl text-tinta"><?= angelitozzz_highlight((string) ($etapa['titulo'] ?? '')) ?></h3>

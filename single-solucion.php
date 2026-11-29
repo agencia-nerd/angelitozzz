@@ -16,6 +16,9 @@ get_header();
 
 $slug    = (string) get_post_field('post_name');
 $hero    = get_field('solucion_hero') ?: [];
+// Imagen según el Tipo de landing; titular opcional: vacío, el nombre (inc/soluciones-curso.php).
+$hero['imagen']  = angelitozzz_solucion_imagen(get_the_ID());
+$hero['titular'] = angelitozzz_solucion_titular(get_the_ID());
 $compra  = get_field('solucion_compra') ?: [];
 $bloques = (array) ((get_field('solucion_secciones') ?: [])['bloques'] ?? []);
 $precio  = function_exists('angelitozzz_solucion_precio')
@@ -28,7 +31,8 @@ if (function_exists('angelitozzz_solucion_con_precio')) {
     $bloques = angelitozzz_solucion_con_precio($bloques, $precio['actual']);
 }
 
-$tipo = (string) ($compra['tipo'] ?? 'directa');
+// Tipo de landing: `etapas` (selector de edad) o `unico` (agrega su curso al carrito).
+$tipo = angelitozzz_solucion_tipo_compra(get_the_ID());
 // Sin ningún curso a la venta: "Próximamente" en el hero y la galería, sin precio, regalo, cupón ni modales de compra.
 $a_la_venta = function_exists('angelitozzz_solucion_a_la_venta') && angelitozzz_solucion_a_la_venta(get_the_ID(), $precio);
 // Venta directa: el botón de compra agrega los productos y abre el drawer; con etapas abre el selector.
@@ -74,14 +78,19 @@ $etapas  = null;
             continue; // Un layout desconocido no rompe la página.
         }
         if ($layout === 'etapas') {
-            // Precio y producto del curso de cada etapa (para el selector de edad y el modal de cada etapa).
+            // Del curso de cada etapa (para la tarjeta, el selector de edad y el modal de cada etapa): precio y
+            // producto de Woo, y su portada y su "Categoría (edad)" del administrador (sin campos en la landing).
             foreach ((array) ($fila['items'] ?? []) as $i => $item) {
-                $curso = function_exists('angelitozzz_curso_precio')
-                    ? angelitozzz_curso_precio((int) (is_array($item) ? ($item['curso'] ?? 0) : 0))
+                $curso_id = (int) (is_array($item) ? ($item['curso'] ?? 0) : 0);
+                $curso    = function_exists('angelitozzz_curso_precio')
+                    ? angelitozzz_curso_precio($curso_id)
                     : ['actual' => null, 'producto_id' => 0];
+                $datos    = function_exists('angelitozzz_cursos_datos_curso') ? angelitozzz_cursos_datos_curso($curso_id) : [];
                 $fila['items'][$i]['precio']        = $curso['actual'] !== null ? angelitozzz_precio_texto($curso['actual']) : '';
                 $fila['items'][$i]['precio_numero'] = (float) ($curso['actual'] ?? 0);
                 $fila['items'][$i]['producto_id']   = (int) $curso['producto_id'];
+                $fila['items'][$i]['imagen']        = (int) ($datos['imagen_id'] ?? 0); // Sin portada: la imagen "not found".
+                $fila['items'][$i]['edad']          = (string) ($datos['edad'] ?? '');
             }
             $etapas ??= $fila;
         }

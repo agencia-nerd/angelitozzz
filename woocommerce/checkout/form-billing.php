@@ -150,7 +150,7 @@ $opciones_html = static function (array $args, string $actual): string {
 
 $tiene_prefijo = isset($campos_facturacion['billing_phone_prefijo'], $campos_facturacion['billing_phone']);
 ?>
-<section id="tus-datos" data-paso="datos" tabindex="-1" class="woocommerce-billing-fields flex scroll-mt-28 flex-col gap-7 focus:outline-none rounded-[12px] border border-[#bcb28a] bg-blanco/60 p-8 max-md:p-5" aria-labelledby="<?= esc_attr($id_titulo) ?>">
+<section id="tus-datos" data-checkout-paso="datos" tabindex="-1" class="woocommerce-billing-fields flex scroll-mt-28 flex-col gap-7 focus:outline-none rounded-[12px] border border-[#bcb28a] bg-blanco/60 p-8 max-md:p-5" aria-labelledby="<?= esc_attr($id_titulo) ?>">
     <?php get_template_part('template-parts/components/paso-titulo', null, ['id' => $id_titulo, 'numero' => 1, 'titulo' => __('Tus datos', 'angelitozzz')]); ?>
 
     <?php do_action('woocommerce_before_checkout_billing_form', $checkout); ?>

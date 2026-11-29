@@ -118,12 +118,12 @@ Contenido del diseño (del plugin, no campos): módulo "Recién Nacidos Go" con 
     - **Izquierda:** círculo blanco de 88 px con la luna y la estrella (SVG decorativo).
     - **Derecha:**
         - antetítulo "ANTES DE EMPEZAR" (14 px, frambuesa, espaciado);
-        - título "Bienvenida a Angelita Pro." (`h3`, 28 px, verde);
-        - texto "Tómate unos minutos para ver el video de introducción y descargar tu Plan de Sueño.";
-        - 3 pasos en pastillas blancas con número en círculo verde: "Mira el video", "Descarga tu plan", "Activa a Angelita". Son una lista ordenada (`<ol>`), no botones;
-        - nota en cursiva "Tus 2 semanas con Angelita empiezan cuando tú la actives, no hoy." (`--color-marca-suave`).
+        - título (`h3`, 28 px, verde), por defecto "Bienvenida a Angelita Pro.";
+        - descripción (respeta los saltos de línea), por defecto "Antes de empezar, tómate unos minutos para ver este video de introducción y descargar tu Plan de Sueño completo." y, en otra línea, "Cuando te sientas lista para iniciar la implementación, encontrarás el botón de activación de Angelita más abajo. Ese es el momento en que comienzan tus dos semanas de acompañamiento — no hoy, sino cuando tú decidas arrancar. Tómate el tiempo que necesites.";
+        - pasos en pastillas blancas con número en círculo verde, en su orden (por defecto "Mira el video", "Descarga tu plan", "Activa a Angelita"). Son una lista ordenada (`<ol>`), no botones; sin pasos no se imprime la lista;
+        - nota en cursiva (`--color-marca-suave`), por defecto "Tus 2 semanas con Angelita empiezan cuando tú la actives, no hoy."; vacía, no se imprime.
     - **Decoración:** nubes dormidas y destellos a la derecha, recortados por la tarjeta (`aria-hidden`).
-    - **Textos (propuesta):** fijos del tema, porque solo hay un curso de suscripción.
+    - **Textos (decisión del usuario, 2026-11-29):** salen del curso, de la tarjeta "Preámbulo de la primera lección" del constructor (`admin-constructor.md` → `paso-basico`), con `angelitozzz_cursos_preambulo()` del plugin (0.15.0). Un curso de suscripción que nunca lo guardó usa los textos por defecto de arriba; guardado sin título, no se muestra. El antetítulo "Antes de empezar" queda fijo en el tema.
     - **Valores sueltos:** 14/28/18/16/15 px, sin estilo de texto propio en Figma.
     - **Móvil (propuesta):** el círculo arriba, el texto debajo y los pasos uno por fila.
 - **Indicaciones del diseño:**
@@ -140,6 +140,7 @@ Contenido del diseño (del plugin, no campos): módulo "Recién Nacidos Go" con 
 - [x] Cumple los criterios comunes de `_shared.md`
 - [x] Solo aparece en la primera lección de Angelita Pro (curso de tipo `suscripcion`)
 - [x] Los pasos son una lista ordenada y la decoración no la leen los lectores de pantalla
+- [x] Los textos salen del preámbulo del curso; sin guardar, los de Angelita Pro por defecto (2026-11-29, probado por CLI)
 
 ## Sección: video
 

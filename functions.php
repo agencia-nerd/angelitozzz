@@ -24,6 +24,8 @@ require_once get_theme_file_path('/inc/query/motor.php');
 require_once get_theme_file_path('/inc/accordions.php');
 require_once get_theme_file_path('/inc/solucion.php');
 require_once get_theme_file_path('/inc/soluciones.php');
+require_once get_theme_file_path('/inc/soluciones-curso.php');
+require_once get_theme_file_path('/inc/soluciones-admin.php');
 require_once get_theme_file_path('/inc/tienda.php');
 require_once get_theme_file_path('/inc/busqueda.php');
 require_once get_theme_file_path('/inc/paginas-privadas.php');

@@ -24,43 +24,13 @@ return [
         'home_como_ayudarte' => [
             'titulo' => '¿Cómo puedo ayudarte?',
             'bajada' => 'Distintas formas de acompañarte, según lo que necesitas hoy.',
-            'items'  => [
-                [
-                    'imagen'         => '', // Sin imagen a propósito: la tarjeta usa la imagen por defecto.
-                    'etiqueta'       => 'Nuevo',
-                    'etiqueta_icono' => 'destellos',
-                    'titulo'         => 'Angelita Pro',
-                    'edad'           => '(4 a 24 meses)',
-                    'descripcion'    => "Tu coach de sueño con IA, disponible 24/7 por WhatsApp.\n\nPlan integral de sueño, respuestas inmediatas, sin turnos ni horarios.",
-                    'boton'          => ['title' => 'Quiero conocer a Angelita', 'url' => '/soluciones-de-sueno/angelita-pro/'],
-                ],
-                [
-                    'imagen'         => ['_file' => 'assets/img/home/ayudarte-asesoria-barbara.webp'],
-                    'etiqueta'       => 'Asesoría con Bárbara',
-                    'etiqueta_icono' => 'estrella',
-                    'titulo'         => 'A Dormir Por Fin',
-                    'edad'           => '(4 meses a 4 años)',
-                    'descripcion'    => "Bárbara diseña el plan para tu bebé y te acompaña durante 3 semanas.\n\nPara quien quiere la mano de Bárbara directamente.",
-                    'boton'          => ['title' => 'Quiero mi asesoría personal', 'url' => '/soluciones-de-sueno/a-dormir-por-fin/'],
-                ],
-                [
-                    'imagen'         => ['_file' => 'assets/img/home/ayudarte-recien-nacidos-go.webp'],
-                    'etiqueta'       => 'Curso Online',
-                    'etiqueta_icono' => 'ninguno',
-                    'titulo'         => 'Recién Nacidos Go',
-                    'edad'           => '(0 a 12 semanas)',
-                    'descripcion'    => "Entiende el sueño de tu recién nacido desde el día uno.\n\nVideos cortos, guías prácticas y bases sólidas para toda la etapa.",
-                    'boton'          => ['title' => 'Ver curso', 'url' => '/soluciones-de-sueno/recien-nacidos-go/'],
-                ],
-                [
-                    'imagen'         => ['_file' => 'assets/img/home/ayudarte-horarios-ideales.webp'],
-                    'etiqueta'       => 'Curso Online',
-                    'etiqueta_icono' => 'ninguno',
-                    'titulo'         => 'Cursos de Horarios Ideales',
-                    'edad'           => '(4 meses a 3 años)',
-                    'descripcion'    => "Aprende a crear el horario perfecto para tu bebé según su edad.\n\nDisponible para 4–9, 9–15 y 15–36 meses.",
-                    'boton'          => ['title' => 'Ver cursos', 'url' => '/soluciones-de-sueno/horarios-ideales/'],
-                ],
+            // Desde el 2026-11-29 las tarjetas son las soluciones (sus datos salen de cada landing y de su curso).
+            // '_item' = el id del elemento de inc/acf/seed/solucion.php, que se carga antes (tiene 'items').
+            'soluciones' => [
+                ['_item' => 'solucion-angelita-pro'],
+                ['_item' => 'solucion-a-dormir-por-fin'],
+                ['_item' => 'solucion-recien-nacidos-go'],
+                ['_item' => 'solucion-horarios-ideales'],
             ],
         ],
         'home_quien_soy' => [

@@ -230,12 +230,12 @@
                     "append": ""
                 },
                 {
-                    "key": "field_a20c5f91d9c50",
-                    "label": "Items",
-                    "name": "items",
+                    "key": "field_aad15fa669e6a",
+                    "label": "Soluciones",
+                    "name": "soluciones",
                     "aria-label": "",
-                    "type": "repeater",
-                    "instructions": "Tarjetas de cursos y servicios, en el orden en que se muestran. El diseño tiene 4",
+                    "type": "relationship",
+                    "instructions": "Soluciones que se muestran como tarjetas, en el orden en que las pongas. Cada tarjeta toma su nombre, imagen, etiqueta, edad, descripción y botón de su landing. Contenido: solucion",
                     "required": 1,
                     "conditional_logic": 0,
                     "wrapper": {
@@ -243,170 +243,25 @@
                         "class": "",
                         "id": ""
                     },
-                    "layout": "block",
-                    "pagination": 0,
+                    "post_type": [
+                        "solucion"
+                    ],
+                    "post_status": [
+                        "publish"
+                    ],
+                    "taxonomy": "",
+                    "filters": [
+                        "search"
+                    ],
+                    "elements": [
+                        "featured_image"
+                    ],
                     "min": 0,
                     "max": 0,
-                    "collapsed": "",
-                    "button_label": "Añadir fila",
-                    "rows_per_page": 20,
-                    "sub_fields": [
-                        {
-                            "key": "field_3af76e153dfcc",
-                            "label": "Imagen",
-                            "name": "imagen",
-                            "aria-label": "",
-                            "type": "image",
-                            "instructions": "Imagen de la tarjeta. Si se deja vacía se muestra la imagen por defecto. Recomendado: hasta 2000 px en el lado más largo, vertical.",
-                            "required": 0,
-                            "conditional_logic": 0,
-                            "wrapper": {
-                                "width": "",
-                                "class": "",
-                                "id": ""
-                            },
-                            "return_format": "array",
-                            "library": "all",
-                            "min_width": "",
-                            "min_height": "",
-                            "min_size": "",
-                            "max_width": "",
-                            "max_height": "",
-                            "max_size": "",
-                            "mime_types": "",
-                            "allow_in_bindings": 0,
-                            "preview_size": "medium"
-                        },
-                        {
-                            "key": "field_7afae8b724d91",
-                            "label": "Etiqueta",
-                            "name": "etiqueta",
-                            "aria-label": "",
-                            "type": "text",
-                            "instructions": "Etiqueta de la esquina de la imagen (Nuevo, Curso Online…). Si se deja vacía no se muestra.",
-                            "required": 0,
-                            "conditional_logic": 0,
-                            "wrapper": {
-                                "width": "",
-                                "class": "",
-                                "id": ""
-                            },
-                            "default_value": "",
-                            "maxlength": "",
-                            "allow_in_bindings": 0,
-                            "placeholder": "",
-                            "prepend": "",
-                            "append": ""
-                        },
-                        {
-                            "key": "field_02effbd8871b9",
-                            "label": "Etiqueta icono",
-                            "name": "etiqueta_icono",
-                            "aria-label": "",
-                            "type": "select",
-                            "instructions": "Ícono de la etiqueta. Opciones: ninguno, destellos, estrella",
-                            "required": 0,
-                            "conditional_logic": 0,
-                            "wrapper": {
-                                "width": "",
-                                "class": "",
-                                "id": ""
-                            },
-                            "choices": {
-                                "ninguno": "ninguno",
-                                "destellos": "destellos",
-                                "estrella": "estrella"
-                            },
-                            "default_value": false,
-                            "return_format": "value",
-                            "allow_in_bindings": 0,
-                            "multiple": 0,
-                            "allow_null": 0,
-                            "ui": 0,
-                            "ajax": 0,
-                            "placeholder": ""
-                        },
-                        {
-                            "key": "field_e983fa5f1aec5",
-                            "label": "Título",
-                            "name": "titulo",
-                            "aria-label": "",
-                            "type": "text",
-                            "instructions": "Nombre del curso o servicio.",
-                            "required": 1,
-                            "conditional_logic": 0,
-                            "wrapper": {
-                                "width": "",
-                                "class": "",
-                                "id": ""
-                            },
-                            "default_value": "",
-                            "maxlength": "",
-                            "allow_in_bindings": 0,
-                            "placeholder": "",
-                            "prepend": "",
-                            "append": ""
-                        },
-                        {
-                            "key": "field_f3e82e38f02fb",
-                            "label": "Edad",
-                            "name": "edad",
-                            "aria-label": "",
-                            "type": "text",
-                            "instructions": "Rango de edad, bajo el nombre.",
-                            "required": 0,
-                            "conditional_logic": 0,
-                            "wrapper": {
-                                "width": "",
-                                "class": "",
-                                "id": ""
-                            },
-                            "default_value": "",
-                            "maxlength": "",
-                            "allow_in_bindings": 0,
-                            "placeholder": "",
-                            "prepend": "",
-                            "append": ""
-                        },
-                        {
-                            "key": "field_b1f4cea8f73cf",
-                            "label": "Descripción",
-                            "name": "descripcion",
-                            "aria-label": "",
-                            "type": "textarea",
-                            "instructions": "Descripción de la tarjeta. Deja una línea en blanco para separar párrafos. Usa Enter para pasar a otra línea.",
-                            "required": 1,
-                            "conditional_logic": 0,
-                            "wrapper": {
-                                "width": "",
-                                "class": "",
-                                "id": ""
-                            },
-                            "default_value": "",
-                            "maxlength": "",
-                            "allow_in_bindings": 0,
-                            "placeholder": "",
-                            "rows": 4,
-                            "new_lines": ""
-                        },
-                        {
-                            "key": "field_7122b03b2023d",
-                            "label": "Botón",
-                            "name": "boton",
-                            "aria-label": "",
-                            "type": "link",
-                            "instructions": "Botón de la tarjeta: texto y destino",
-                            "required": 1,
-                            "conditional_logic": 0,
-                            "wrapper": {
-                                "width": "",
-                                "class": "",
-                                "id": ""
-                            },
-                            "return_format": "array",
-                            "allow_in_bindings": 0
-                        }
-                    ]
+                    "return_format": "id",
+                    "allow_in_bindings": 0,
+                    "bidirectional": 0,
+                    "bidirectional_target": []
                 }
             ]
         },
@@ -1094,5 +949,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1794253092
+    "modified": 1795979018
 }

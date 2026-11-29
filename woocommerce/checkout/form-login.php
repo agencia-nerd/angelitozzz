@@ -30,7 +30,7 @@ $campo     = 'flex flex-col gap-2'; // Campos en caja (src/css/checkout-campos.c
 $etiqueta  = 'text-cuerpo-s text-tinta';
 $entrada   = 'input-text campo-caja__control';
 ?>
-<section data-paso="cuenta" class="flex flex-col gap-5 rounded-[12px] border border-[#bcb28a] bg-blanco/60 p-8 max-md:p-5" aria-labelledby="<?= esc_attr($id_titulo) ?>">
+<section data-checkout-paso="cuenta" class="flex flex-col gap-5 rounded-[12px] border border-[#bcb28a] bg-blanco/60 p-8 max-md:p-5" aria-labelledby="<?= esc_attr($id_titulo) ?>">
     <div class="flex flex-col gap-1">
         <h2 id="<?= esc_attr($id_titulo) ?>" class="text-h5 text-marca"><?= esc_html__('¿Ya tienes cuenta?', 'angelitozzz') ?></h2>
         <p class="text-cuerpo-s text-tinta-suave"><?= esc_html__('Inicia sesión y tus datos se completan solos.', 'angelitozzz') ?></p>

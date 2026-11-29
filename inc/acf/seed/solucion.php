@@ -3,7 +3,7 @@ defined('ABSPATH') || exit;
 
 /*
  * Las 4 soluciones de sueño del diseño (specs/solucion.md y specs/soluciones-de-sueno.md).
- * Nombre = título; 'imagen' = imagen destacada (la foto de la tarjeta del listado): el motor no la lee,
+ * Nombre = título; 'imagen' = imagen destacada (foto de la tarjeta si la landing y su curso no tienen otra): el motor no la lee,
  * la pone inc/acf/fotos-destacadas.php una sola vez por solución.
  * El precio no es un campo: sale del producto de WooCommerce de cada curso (F5-b). Los cursos que vende
  * cada solución (solucion_compra_cursos) y el curso de cada etapa se ligan desde el admin.
@@ -41,8 +41,6 @@ return [
                     'whatsapp' => false,
                 ],
                 'solucion_tarjeta' => [
-                    'etiqueta' => 'Nuevo',
-                    'etiqueta_icono' => 'destellos',
                     'edad' => '(4 a 24 meses)',
                     'descripcion' => 'Tu coach de sueño con inteligencia artificial, entrenada con el método Angelitozzz. Disponible 24/7 por WhatsApp — sin turnos, sin horarios, sin esperas.',
                     'beneficios' => [
@@ -65,7 +63,7 @@ return [
                     'boton' => 'Quiero conocer a Angelita',
                 ],
                 'solucion_compra' => [
-                    'tipo' => 'suscripcion',
+                    'tipo' => 'unico', // Su curso es de suscripción (interruptor del constructor).
                     'descuentos' => [],
                 ],
                 'solucion_secciones' => [
@@ -253,8 +251,6 @@ return [
                     'whatsapp' => false,
                 ],
                 'solucion_tarjeta' => [
-                    'etiqueta' => 'Asesoría con Bárbara',
-                    'etiqueta_icono' => 'estrella',
                     'edad' => '(4 meses a 4 años)',
                     'descripcion' => 'Bárbara diseña el plan específico para tu bebé y te acompaña de cerca durante 3 semanas.',
                     'beneficios' => [
@@ -274,7 +270,7 @@ return [
                     'boton' => 'Quiero mi asesoría personal',
                 ],
                 'solucion_compra' => [
-                    'tipo' => 'directa',
+                    'tipo' => 'unico',
                     'descuentos' => [],
                 ],
                 'solucion_secciones' => [
@@ -507,8 +503,6 @@ return [
                     'whatsapp_texto' => '¿Tienes preguntas? Escríbeme por WhatsApp',
                 ],
                 'solucion_tarjeta' => [
-                    'etiqueta' => 'Curso Online',
-                    'etiqueta_icono' => 'ninguno',
                     'edad' => '(0 a 12 semanas)',
                     'descripcion' => 'Todo lo que necesitas saber para que tu recién nacido duerma mejor — técnicas suaves, rutinas claras y 100% compatible con la lactancia.',
                     'beneficios' => [
@@ -528,7 +522,7 @@ return [
                     'boton' => 'Ver curso',
                 ],
                 'solucion_compra' => [
-                    'tipo' => 'directa',
+                    'tipo' => 'unico',
                     'descuentos' => [],
                 ],
                 'solucion_secciones' => [
@@ -696,8 +690,6 @@ return [
                     'whatsapp' => false,
                 ],
                 'solucion_tarjeta' => [
-                    'etiqueta' => 'Curso Online',
-                    'etiqueta_icono' => 'ninguno',
                     'edad' => '(4 meses a 3 años)',
                     'descripcion' => 'Aprende a crear el horario ideal de sueño para tu bebé según su edad. Olvida las tablas genéricas y deja de adivinar.',
                     'beneficios' => [
@@ -738,42 +730,25 @@ return [
                             'modal_antetitulo' => 'Introducción al curso de Horarios',
                             'items' => [
                                 [
-                                    'edad' => '4 a 9 meses',
-                                    'imagen' => [
-                                        '_file' => 'assets/img/solucion/horarios-ideales/etapa-4-a-9-meses.webp',
-                                    ],
                                     'titulo' => 'Curso Para bebés de 4 a 9 meses',
                                     'texto' => '¿Sientes que tu bebé parece tener sueño todo el día pero duerme poco? Esta etapa es un laberinto de señales confusas. Aprenderás a identificar las ventanas de vigilia correctas, evitar el círculo vicioso de siestas cortas y descubrir el secreto de la última ventana del día para que las tres siestas funcionen como relojito. Todo lo que necesitas para descifrar el horario ideal — sin adivinar.',
                                     'modal_titulo' => 'Para bebés de 4 a 9 meses',
                                     'modal_texto' => '¿Sientes que tu bebé parece tener sueño todo el día pero igual duerme poco? En este curso aprenderás a priorizar las ventanas de vigilia y a evitar el círculo de siestas cortas y horarios caóticos. Descubre cómo lograr que las tres siestas funcionen como un reloj.',
                                     'modal_video' => '',
-                                    'modal_portada' => [
-                                        '_file' => 'assets/img/solucion/horarios-ideales/etapa-video-portada.webp',
-                                    ],
                                 ],
                                 [
-                                    'edad' => '9 a 15 meses',
-                                    'imagen' => [
-                                        '_file' => 'assets/img/solucion/horarios-ideales/etapa-9-a-15-meses.webp',
-                                    ],
                                     'titulo' => "Curso Para bebés de\n9 a 15 meses",
                                     'texto' => 'Los horarios cambiaron, tu bebé dejó la tercera siesta — y el caos amenaza con volver. Esta etapa viene cargada de cambios, crisis y confusión. Aprenderás a combinar ventanas de vigilia con los horarios ideales para su edad y su tanque de sueño — para que tus días fluyan mejor y tus noches vuelvan a ser tranquilas.',
                                     'modal_titulo' => 'Para bebés de 9 a 15 meses',
                                     'modal_texto' => '',
                                     'modal_video' => '',
-                                    'modal_portada' => '',
                                 ],
                                 [
-                                    'edad' => '15 a 36 meses',
-                                    'imagen' => [
-                                        '_file' => 'assets/img/solucion/horarios-ideales/etapa-15-a-36-meses.webp',
-                                    ],
                                     'titulo' => 'Curso Para bebés de 15 a 36 meses',
                                     'texto' => 'Bienvenida a la etapa de los mini exploradores que ya no quieren siestas y madrugan como si fueran gallos. Tu guía para las crisis de los 18 y 24 meses, entender qué hacer cuando la siesta desaparece y cómo reajustar los horarios cuando todo parece desbordarse. Más que horarios — claridad y calma.',
                                     'modal_titulo' => 'Para bebés de 15 a 36 meses',
                                     'modal_texto' => '',
                                     'modal_video' => '',
-                                    'modal_portada' => '',
                                 ],
                             ],
                         ],

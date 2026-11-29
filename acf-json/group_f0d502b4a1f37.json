@@ -24,7 +24,7 @@
                     "name": "etiqueta",
                     "aria-label": "",
                     "type": "text",
-                    "instructions": "Etiqueta blanca sobre el título (tipo de solución).",
+                    "instructions": "Etiqueta blanca sobre el título (tipo de solución). Es también la etiqueta de la esquina de la tarjeta en Inicio, el listado y los relacionados.",
                     "required": 0,
                     "conditional_logic": 0,
                     "wrapper": {
@@ -45,7 +45,7 @@
                     "name": "etiqueta_icono",
                     "aria-label": "",
                     "type": "select",
-                    "instructions": "Ícono de la etiqueta. Con ícono, la etiqueta pasa a fondo salvia, como \"Nuevo\" de Angelita Pro. Opciones: ninguno, destellos, estrella",
+                    "instructions": "Ícono de la etiqueta (en el hero y en las tarjetas). Con ícono, la etiqueta pasa a fondo salvia, como \"Nuevo\" de Angelita Pro. Opciones: ninguno, destellos, estrella",
                     "required": 0,
                     "conditional_logic": 0,
                     "wrapper": {
@@ -73,8 +73,8 @@
                     "name": "titular",
                     "aria-label": "",
                     "type": "textarea",
-                    "instructions": "Frase principal del hero (`h1`); el nombre de la solución es el título de la entrada. Para poner una parte en itálica, enciérrala con el marcador del estilo itálica. Usa Enter para pasar a otra línea.",
-                    "required": 1,
+                    "instructions": "Frase principal del hero (`h1`). Si la dejas vacía, se usa el nombre (el del curso en Curso único, el de la landing en Etapas). Para poner una parte en itálica, enciérrala con el marcador del estilo itálica. Usa Enter para pasar a otra línea.",
+                    "required": 0,
                     "conditional_logic": 0,
                     "wrapper": {
                         "width": "",
@@ -209,8 +209,8 @@
                     "name": "imagen",
                     "aria-label": "",
                     "type": "image",
-                    "instructions": "Foto de la tarjeta de compra; también se usa, suave, de fondo del hero. Recomendado: hasta 2000 px en el lado más largo, horizontal.",
-                    "required": 1,
+                    "instructions": "Solo en Etapas: foto de la tarjeta de compra, de las tarjetas y, suave, del fondo del hero. En Curso único se usa la \"Imagen de portada\" del curso. Recomendado: hasta 2000 px en el lado más largo, horizontal.",
+                    "required": 0,
                     "conditional_logic": 0,
                     "wrapper": {
                         "width": "",
@@ -353,61 +353,12 @@
             "layout": "block",
             "sub_fields": [
                 {
-                    "key": "field_d2345cee7ec5f",
-                    "label": "Etiqueta",
-                    "name": "etiqueta",
-                    "aria-label": "",
-                    "type": "text",
-                    "instructions": "Etiqueta de la esquina de la tarjeta, sin precio: el sitio le suma el precio del curso (\"Asesoría con Bárbara · $399\").",
-                    "required": 0,
-                    "conditional_logic": 0,
-                    "wrapper": {
-                        "width": "",
-                        "class": "",
-                        "id": ""
-                    },
-                    "default_value": "",
-                    "maxlength": "",
-                    "allow_in_bindings": 0,
-                    "placeholder": "",
-                    "prepend": "",
-                    "append": ""
-                },
-                {
-                    "key": "field_81bde1c5885bb",
-                    "label": "Etiqueta icono",
-                    "name": "etiqueta_icono",
-                    "aria-label": "",
-                    "type": "select",
-                    "instructions": "Ícono de la etiqueta. Opciones: ninguno, destellos, estrella",
-                    "required": 0,
-                    "conditional_logic": 0,
-                    "wrapper": {
-                        "width": "",
-                        "class": "",
-                        "id": ""
-                    },
-                    "choices": {
-                        "ninguno": "ninguno",
-                        "destellos": "destellos",
-                        "estrella": "estrella"
-                    },
-                    "default_value": false,
-                    "return_format": "value",
-                    "allow_in_bindings": 0,
-                    "multiple": 0,
-                    "allow_null": 0,
-                    "ui": 0,
-                    "ajax": 0,
-                    "placeholder": ""
-                },
-                {
                     "key": "field_1235f29206bf7",
                     "label": "Edad",
                     "name": "edad",
                     "aria-label": "",
                     "type": "text",
-                    "instructions": "Edades, bajo el nombre.",
+                    "instructions": "Solo en Etapas: edades, bajo el nombre. En Curso único se usa la \"Categoría (edad)\" del curso.",
                     "required": 0,
                     "conditional_logic": 0,
                     "wrapper": {
@@ -528,13 +479,40 @@
             "layout": "block",
             "sub_fields": [
                 {
+                    "key": "field_ffef02b7bb3ae",
+                    "label": "Tipo",
+                    "name": "tipo",
+                    "aria-label": "",
+                    "type": "select",
+                    "instructions": "Tipo de landing. Curso único: vende un curso y toma su nombre, portada y edad del administrador. Etapas: vende un curso por etapa (bloque Etapas) con nombre, imagen y edad propios. Opciones: unico, etapas",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "choices": {
+                        "unico": "unico",
+                        "etapas": "etapas"
+                    },
+                    "default_value": false,
+                    "return_format": "value",
+                    "allow_in_bindings": 0,
+                    "multiple": 0,
+                    "allow_null": 0,
+                    "ui": 0,
+                    "ajax": 0,
+                    "placeholder": ""
+                },
+                {
                     "key": "field_32eaf715576b2",
                     "label": "Cursos",
                     "name": "cursos",
                     "aria-label": "",
                     "type": "relationship",
-                    "instructions": "Cursos que vende esta solución. Con etapas, van aquí los cursos de todas las etapas (el plugin busca la solución de un curso solo en este campo). Contenido: curso. Mínimo: 1",
-                    "required": 1,
+                    "instructions": "Solo en Curso único: el curso que vende esta landing. En Etapas se llena solo al guardar con los cursos de las etapas. Contenido: curso. Máximo: 1",
+                    "required": 0,
                     "conditional_logic": 0,
                     "wrapper": {
                         "width": "",
@@ -554,40 +532,12 @@
                     "elements": [
                         "featured_image"
                     ],
-                    "min": 1,
-                    "max": 0,
+                    "min": 0,
+                    "max": 1,
                     "return_format": "id",
                     "allow_in_bindings": 0,
                     "bidirectional": 0,
                     "bidirectional_target": []
-                },
-                {
-                    "key": "field_ffef02b7bb3ae",
-                    "label": "Tipo",
-                    "name": "tipo",
-                    "aria-label": "",
-                    "type": "select",
-                    "instructions": "Cómo se compra. Opciones: directa, etapas, suscripcion",
-                    "required": 1,
-                    "conditional_logic": 0,
-                    "wrapper": {
-                        "width": "",
-                        "class": "",
-                        "id": ""
-                    },
-                    "choices": {
-                        "directa": "directa",
-                        "etapas": "etapas",
-                        "suscripcion": "suscripcion"
-                    },
-                    "default_value": false,
-                    "return_format": "value",
-                    "allow_in_bindings": 0,
-                    "multiple": 0,
-                    "allow_null": 0,
-                    "ui": 0,
-                    "ajax": 0,
-                    "placeholder": ""
                 },
                 {
                     "key": "field_ecac409c4bb75",
@@ -595,7 +545,7 @@
                     "name": "descuentos",
                     "aria-label": "",
                     "type": "repeater",
-                    "instructions": "Precio total al comprar varios cursos juntos (solo con etapas). El diseño tiene 2.",
+                    "instructions": "Solo en Etapas: precio total al comprar varios cursos juntos. El diseño tiene 2.",
                     "required": 0,
                     "conditional_logic": 0,
                     "wrapper": {
@@ -2076,53 +2026,6 @@
                                             "allow_in_bindings": 0
                                         },
                                         {
-                                            "key": "field_85be272c7fdb8",
-                                            "label": "Edad",
-                                            "name": "edad",
-                                            "aria-label": "",
-                                            "type": "text",
-                                            "instructions": "Edad corta, para el selector de edad.",
-                                            "required": 1,
-                                            "conditional_logic": 0,
-                                            "wrapper": {
-                                                "width": "",
-                                                "class": "",
-                                                "id": ""
-                                            },
-                                            "default_value": "",
-                                            "maxlength": "",
-                                            "allow_in_bindings": 0,
-                                            "placeholder": "",
-                                            "prepend": "",
-                                            "append": ""
-                                        },
-                                        {
-                                            "key": "field_81b408f0e9546",
-                                            "label": "Imagen",
-                                            "name": "imagen",
-                                            "aria-label": "",
-                                            "type": "image",
-                                            "instructions": "Foto de la tarjeta y del selector de edad. Recomendado: hasta 2000 px en el lado más largo, cuadrada.",
-                                            "required": 1,
-                                            "conditional_logic": 0,
-                                            "wrapper": {
-                                                "width": "",
-                                                "class": "",
-                                                "id": ""
-                                            },
-                                            "return_format": "array",
-                                            "library": "all",
-                                            "min_width": "",
-                                            "min_height": "",
-                                            "min_size": "",
-                                            "max_width": "",
-                                            "max_height": "",
-                                            "max_size": "",
-                                            "mime_types": "",
-                                            "allow_in_bindings": 0,
-                                            "preview_size": "medium"
-                                        },
-                                        {
                                             "key": "field_62d72790df0ef",
                                             "label": "Título",
                                             "name": "titulo",
@@ -2223,32 +2126,6 @@
                                             "width": "",
                                             "height": "",
                                             "allow_in_bindings": 0
-                                        },
-                                        {
-                                            "key": "field_ed02b672d5ae1",
-                                            "label": "Modal portada",
-                                            "name": "modal_portada",
-                                            "aria-label": "",
-                                            "type": "image",
-                                            "instructions": "Portada del video del modal. Recomendado: hasta 2000 px en el lado más largo, horizontal.",
-                                            "required": 0,
-                                            "conditional_logic": 0,
-                                            "wrapper": {
-                                                "width": "",
-                                                "class": "",
-                                                "id": ""
-                                            },
-                                            "return_format": "array",
-                                            "library": "all",
-                                            "min_width": "",
-                                            "min_height": "",
-                                            "min_size": "",
-                                            "max_width": "",
-                                            "max_height": "",
-                                            "max_size": "",
-                                            "mime_types": "",
-                                            "allow_in_bindings": 0,
-                                            "preview_size": "medium"
                                         }
                                     ]
                                 },
@@ -2558,5 +2435,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1795812101
+    "modified": 1795989373
 }

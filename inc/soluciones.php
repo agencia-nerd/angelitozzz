@@ -20,19 +20,24 @@ add_action('init', 'angelitozzz_solucion_refrescar_reglas', 99);
 
 /**
  * Argumentos de producto-card para una solución.
- * - 'completa' (listado): grupo solucion_tarjeta, con descripción y beneficios; la etiqueta lleva el precio del producto.
- * - 'corta' (relacionados): etiqueta e ícono del hero, edad con el precio y botón "Más información".
- * Nombre = título, foto = imagen destacada (sin foto, el componente usa la imagen "not found").
+ * - 'completa' (listado): con descripción y beneficios; la etiqueta lleva el precio del producto.
+ * - 'inicio' (¿Cómo puedo ayudarte?): con descripción, sin beneficios y sin precio, como en su diseño.
+ * - 'corta' (relacionados): edad con el precio y botón "Más información".
+ * Nombre, foto y edad según el Tipo de landing (inc/soluciones-curso.php); etiqueta e ícono, los del hero.
  * Sin ningún curso a la venta, la etiqueta de la esquina dice "En preparación" (sin ícono) en vez de la del cliente.
  */
 function angelitozzz_solucion_tarjeta_args(int $post_id, string $variante = 'completa'): array
 {
     $tarjeta = get_field('solucion_tarjeta', $post_id) ?: [];
+    $hero    = get_field('solucion_hero', $post_id) ?: [];
     $url     = (string) get_permalink($post_id);
     $args    = [
-        'imagen' => (int) get_post_thumbnail_id($post_id),
-        'titulo' => get_the_title($post_id),
+        'imagen'         => angelitozzz_solucion_imagen($post_id),
+        'titulo'         => angelitozzz_solucion_nombre($post_id),
+        'etiqueta_icono' => (string) ($hero['etiqueta_icono'] ?? 'ninguno'),
     ];
+    $edad_tarjeta = angelitozzz_solucion_edad($post_id);
+    $etiqueta     = trim((string) ($hero['etiqueta'] ?? ''));
     // Precio del producto de Woo de sus cursos (inc/woocommerce/precios.php).
     $precio     = function_exists('angelitozzz_solucion_precio')
         ? angelitozzz_solucion_precio($post_id)
@@ -44,17 +49,25 @@ function angelitozzz_solucion_tarjeta_args(int $post_id, string $variante = 'com
     $a_la_venta = function_exists('angelitozzz_solucion_a_la_venta') && angelitozzz_solucion_a_la_venta($post_id, $precio);
 
     if ($variante === 'corta') {
-        $hero = get_field('solucion_hero', $post_id) ?: [];
-        $edad = trim((string) ($tarjeta['edad'] ?? ''), '() ');
+        $edad = trim($edad_tarjeta, '() ');
         if ($precio['actual'] !== '') {
             $edad .= ($edad !== '' ? ' · ' : '') . ($precio['desde'] ? __('Desde', 'angelitozzz') . ' ' : '') . $precio['actual'];
         }
 
         return ($a_la_venta ? [] : $preparando) + $args + [
-            'etiqueta'       => (string) ($hero['etiqueta'] ?? ''),
-            'etiqueta_icono' => (string) ($hero['etiqueta_icono'] ?? 'ninguno'),
-            'edad'           => $edad,
-            'boton'          => ['title' => __('Más información', 'angelitozzz'), 'url' => $url],
+            'etiqueta' => $etiqueta,
+            'edad'     => $edad,
+            'boton'    => ['title' => __('Más información', 'angelitozzz'), 'url' => $url],
+        ];
+    }
+
+    $boton = ['title' => (string) ($tarjeta['boton'] ?? ''), 'url' => $url];
+    if ($variante === 'inicio') {
+        return ($a_la_venta ? [] : $preparando) + $args + [
+            'etiqueta'    => $etiqueta,
+            'edad'        => $edad_tarjeta,
+            'descripcion' => (string) ($tarjeta['descripcion'] ?? ''),
+            'boton'       => $boton,
         ];
     }
 
@@ -65,18 +78,16 @@ function angelitozzz_solucion_tarjeta_args(int $post_id, string $variante = 'com
 
     // Etiqueta del listado como en el diseño: "<etiqueta> · <precio>" ("Nuevo · $67", "Curso Online · Desde $37").
     // El precio nunca se escribe en el campo: sale del producto de Woo (precio de lanzamiento si lo hay, sin "antes").
-    $etiqueta = trim((string) ($tarjeta['etiqueta'] ?? ''));
     if ($precio['actual'] !== '') {
         $precio_texto = ($precio['desde'] ? __('Desde', 'angelitozzz') . ' ' : '') . $precio['actual'];
         $etiqueta     = $etiqueta !== '' ? $etiqueta . ' · ' . $precio_texto : $precio_texto;
     }
 
     return ($a_la_venta ? [] : $preparando) + $args + [
-        'etiqueta'       => $etiqueta,
-        'etiqueta_icono' => (string) ($tarjeta['etiqueta_icono'] ?? 'ninguno'),
-        'edad'           => (string) ($tarjeta['edad'] ?? ''),
-        'descripcion'    => (string) ($tarjeta['descripcion'] ?? ''),
-        'beneficios'     => $beneficios,
-        'boton'          => ['title' => (string) ($tarjeta['boton'] ?? ''), 'url' => $url],
+        'etiqueta'    => $etiqueta,
+        'edad'        => $edad_tarjeta,
+        'descripcion' => (string) ($tarjeta['descripcion'] ?? ''),
+        'beneficios'  => $beneficios,
+        'boton'       => $boton,
     ];
 }
