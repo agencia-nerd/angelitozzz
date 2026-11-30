@@ -1,9 +1,9 @@
 <?php
 
 /**
- * Lección · preámbulo de un curso de suscripción (specs/leccion.md → mensaje-angelita-pro, Figma 4205:98):
- * solo en la primera lección, arriba del video. Los textos salen del curso (tarjeta "Preámbulo de la primera
- * lección" del constructor) con angelitozzz_cursos_preambulo() del plugin; sin guardar, los de Angelita Pro.
+ * Lección · preámbulo (specs/leccion.md → mensaje-angelita-pro, Figma 4205:98): solo en la primera lección,
+ * arriba del video, si el curso tiene encendido "Incluye preámbulo" (plugin 0.16.0). Los textos salen del curso
+ * con angelitozzz_cursos_preambulo() del plugin; sin guardar, los de Angelita Pro.
  * "Antes de empezar" es fijo del tema.
  *
  * $args: curso_id.

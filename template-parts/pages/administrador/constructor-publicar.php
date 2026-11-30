@@ -47,12 +47,14 @@ $sin_dato   = __('Sin completar', 'angelitozzz');
 $filas = [
     ['etiqueta' => __('Título', 'angelitozzz'), 'valor' => (string) ($curso['titulo'] ?? ''), 'paso' => 1],
     ['etiqueta' => __('Categoría (edad)', 'angelitozzz'), 'valor' => (string) ($curso['edad'] ?? ''), 'paso' => 1],
-    // Interruptor "Suscripción" del paso 1 (antes, el select "Tipo").
+    // Select "Suscripción" del paso 1 (antes, el select "Tipo").
     ['etiqueta' => __('Suscripción', 'angelitozzz'), 'valor' => ($curso['tipo'] ?? '') === 'suscripcion' ? __('Sí', 'angelitozzz') : __('No', 'angelitozzz'), 'paso' => 1],
     ['etiqueta' => __('Precio', 'angelitozzz'), 'valor' => $precio, 'paso' => 1],
     ['etiqueta' => __('Precio de lanzamiento', 'angelitozzz'), 'valor' => $lanzamiento !== '' ? $lanzamiento : __('Sin precio de lanzamiento', 'angelitozzz'), 'paso' => 1],
     ['etiqueta' => __('Duración del acceso', 'angelitozzz'), 'valor' => $acceso, 'paso' => 1],
     ['etiqueta' => __('Incluye mes gratis en Mundo', 'angelitozzz'), 'valor' => !empty($curso['mes_mundo']) ? __('Sí', 'angelitozzz') : __('No', 'angelitozzz'), 'paso' => 1],
+    ['etiqueta' => __('Incluye "Activa a Angelita"', 'angelitozzz'), 'valor' => !empty($curso['con_activacion']) ? __('Sí', 'angelitozzz') : __('No', 'angelitozzz'), 'paso' => 1],
+    ['etiqueta' => __('Incluye preámbulo', 'angelitozzz'), 'valor' => !empty($curso['con_preambulo']) ? __('Sí', 'angelitozzz') : __('No', 'angelitozzz'), 'paso' => 1],
     [
         'etiqueta' => __('Contenido', 'angelitozzz'),
         'valor'    => implode(' · ', array_filter([

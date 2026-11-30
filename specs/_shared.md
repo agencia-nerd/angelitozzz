@@ -277,11 +277,18 @@ Cada componente vive en `template-parts/components/<nombre>.php` y recibe sus da
 - **Argumentos:** `campo` (string, requerido: id del campo de contraseña que vigila), `compacto` (bool, por defecto no: íconos de 20 px, título y reglas en `--text-cuerpo-s`, título en `--color-tinta-suave` y menos espacio; lo usa el checkout, 2026-11-27). Lista de 4 reglas en 2 × 2 (8 caracteres, 1 letra minúscula, 1 número, 1 letra mayúscula) con ícono de 30 px: cumplida check `#9cb09d`, pendiente ✕ `#f5a8a9`; cada regla dice su estado en texto para lectores ("cumplida" / "pendiente") y la lista se anuncia con `aria-live="polite"`. Las reglas que se muestran las da el plugin con `angelitozzz_cursos_reglas_contrasena()` (las mismas que valida el servidor, F3); el tema pone el texto de cada una y su comprobación en vivo. Una regla nueva del plugin sin texto en el tema se muestra con su clave y queda pendiente (2026-11-24). Sin el plugin, la lista no se muestra.
 - **Se usa en:** usuario-mi-perfil (Seguridad), crear-cuenta, recuperar-contrasena (nueva contraseña), checkout (contraseña de la cuenta nueva). Regla de todo el sitio (decisión del usuario, 2026-11-13).
 
+### banner-tarjeta
+
+- **Origen:** la tarjeta del componente Figma "Banner Mundo" (3586:1518), separada para reutilizarla (2026-11-29)
+- **Destino:** `template-parts/components/banner-tarjeta.php`
+- **Argumentos:** `imagen` (URL de un SVG o imagen fija del tema, decorativa, en el círculo de 96 px con borde dorado), `titulo` (string, requerido), `texto` (string, opcional, con `angelitozzz_highlight()`), `pie` (string, opcional, en cursiva), `boton` (string, requerido), `enlace` (string, requerido: sin enlace válido no imprime nada), `variante` (`leccion` | `confirmacion`, por defecto `leccion`). Degradado verde, `boton` claro sin flecha en pestaña nueva (`angelitozzz_link`). Responsive según su propio ancho (`@container`): desde 768 px de banner, logo, texto y botón en una fila; si no, el botón baja bajo el texto.
+- **Se usa en:** banner-mundo; leccion/activacion ("Activa a Angelita")
+
 ### banner-mundo
 
 - **Origen:** componente Figma "Banner Mundo" (3586:1518), en la primera lección (`leccion.md`)
 - **Destino:** `template-parts/components/banner-mundo.php`
-- **Argumentos:** `titulo` (string, opcional: si no viene, el de Ajustes del sitio), `texto` (string, opcional, ídem), `variante` (`leccion` | `confirmacion`, por defecto `leccion`). El enlace, el pie y el texto del botón salen siempre de `get_field('opciones_mes_gratis_mundo', 'option')`; sin enlace no imprime nada. Degradado verde, logo de Mundo de 96 px con borde dorado, `boton` claro sin flecha en pestaña nueva (`angelitozzz_link`).
+- **Argumentos:** `titulo` (string, opcional: si no viene, el de Ajustes del sitio), `texto` (string, opcional, ídem), `variante` (`leccion` | `confirmacion`, por defecto `leccion`). El enlace, el pie y el texto del botón salen siempre de `get_field('opciones_mes_gratis_mundo', 'option')`; sin enlace no imprime nada. Dibuja `banner-tarjeta` con el logo de Mundo.
 - **Se usa en:** leccion/banner-mundo (primera lección de los cursos con mes gratis); gracias/mes-gratis-mundo (`variante` `confirmacion`, título "Espera — hay algo más esperándote")
 
 ### confirmacion-tarjeta
