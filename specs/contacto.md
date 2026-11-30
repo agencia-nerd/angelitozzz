@@ -43,6 +43,7 @@
 - [x] Cumple los criterios comunes de `_shared.md`
 - [x] El título es el único `h1` de la página
 - [x] El selector de país del celular se puede cambiar, empieza en 🇵🇪 +51 y el número se guarda con su código
+- [ ] La lista de países tiene a Perú primero, después Latinoamérica en orden alfabético y al final Estados Unidos y España, sin títulos de grupo (la misma del checkout, `checkout.md`)
 - [x] Cada envío llega a Mailpit y queda guardado en el admin (nombre, email, celular, curso, mensaje, fecha)
 - [x] El enlace "políticas de privacidad" lleva a la página de privacidad de WordPress
 - [x] Las líneas de los campos y la casilla usan `--color-tinta`, sin el `#000000` suelto del diseño
