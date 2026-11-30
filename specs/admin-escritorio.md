@@ -33,8 +33,8 @@
 - **Destino:** `pages/template-administrador.php`, `template-parts/pages/administrador/escritorio.php`, `template-parts/components/cuenta-menu.php`
 - **Grupo:** ninguno
 - **Skill:** ninguna
-- **Comportamiento:** fondo crema, padding 120/135.
-    - **Menú:** `cuenta-menu` con `menu` `instructora` (458 px de ancho): "Hola," y el nombre, los ítems "Escritorio" (activo) y "Cursos", y "Cerrar sesión".
+- **Comportamiento:** fondo crema, padding 120/135 desde 1536 px (entre 1024 y 1535, 40 a los lados y 40 entre menú y contenido).
+    - **Menú:** `cuenta-menu` con `menu` `instructora` (458 px de ancho desde 1536 px; 340 desde 1280 y 300 desde 1024): "Hola," y el nombre, los ítems "Escritorio" (activo) y "Cursos", y "Cerrar sesión".
     - **"Crear nuevo curso":** arriba a la derecha, tarjeta verde de 173 × 94 (radio 15, ícono + en círculo blanco, texto blanco `--text-cuerpo-l`). Es un enlace a `/administrador/cursos/nuevo/`. Mismo estilo que `cuenta-pestanas`, en verde.
     - **"Resumen":** `h2`, `--text-cuerpo-xl`, verde. 3 tarjetas blancas (355 × 147, radio 15), cada una con número grande (`--text-h1`) y etiqueta:
         - "Estudiantes en total": usuarias distintas con al menos una inscripción, de cualquier estado;

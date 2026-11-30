@@ -23,7 +23,7 @@ if ($publicado && get_post_type($publicado) === 'curso' && get_post_status($publ
     $aviso = angelitozzz_cursos_aviso_publicado($publicado);
 }
 ?>
-<section class="mt-[37px] flex flex-col gap-8 max-md:mt-0" aria-labelledby="admin-cursos-titulo"
+<section class="@container mt-[37px] flex flex-col gap-8 max-md:mt-0" aria-labelledby="admin-cursos-titulo"
     data-admin-cursos
     data-api="<?= esc_url(rest_url('angelitozzz/v1/')) ?>"
     data-nonce="<?= esc_attr(wp_create_nonce('wp_rest')) ?>"
@@ -33,7 +33,7 @@ if ($publicado && get_post_type($publicado) === 'curso' && get_post_status($publ
     <div class="empty:hidden rounded-[15px] border border-acento bg-blanco p-5 text-cuerpo text-acento" role="alert" data-admin-error></div>
 
     <?php if ($cursos) : ?>
-        <ul class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-[repeat(3,minmax(0,355px))]" data-admin-cursos-lista>
+        <ul class="grid grid-cols-1 gap-5 @min-[520px]:grid-cols-2 @min-[800px]:grid-cols-[repeat(3,minmax(0,355px))]" data-admin-cursos-lista>
             <?php foreach ($cursos as $curso) : ?>
                 <li>
                     <?php get_template_part('template-parts/components/curso-admin-card', null, ['datos' => $curso]); ?>

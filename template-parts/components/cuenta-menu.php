@@ -37,9 +37,9 @@ $items = $menu === 'instructora'
         'pedidos'    => ['texto' => __('Historial de pedidos', 'angelitozzz'), 'url' => $url('pedidos'), 'icono' => 'menu-pedidos'],
     ];
 
-$ancho = $menu === 'instructora' ? 'lg:w-[458px]' : 'lg:w-[377px]';
+$ancho = $menu === 'instructora' ? 'lg:w-[300px] xl:w-[340px] 2xl:w-[458px]' : 'lg:w-[300px] xl:w-[340px] 2xl:w-[377px]';
 ?>
-<aside class="<?= esc_attr('flex shrink-0 flex-col gap-12 lg:min-h-[1140px] lg:border-r lg:border-tinta lg:pr-14 max-lg:gap-6 max-lg:border-b max-lg:border-neutro max-lg:pb-6 ' . $ancho) ?>">
+<aside class="<?= esc_attr('flex shrink-0 flex-col gap-12 lg:min-h-[1140px] lg:border-r lg:border-tinta lg:pr-8 2xl:pr-14 max-lg:gap-6 max-lg:border-b max-lg:border-neutro max-lg:pb-6 ' . $ancho) ?>">
     <div class="flex flex-col gap-10 max-lg:gap-2">
         <p class="text-cuerpo-s text-tinta" aria-hidden="true"><?= esc_html__('Hola,', 'angelitozzz') ?></p>
         <<?= $saludo ?> class="text-h1 text-marca max-md:text-h3">
@@ -53,7 +53,7 @@ $ancho = $menu === 'instructora' ? 'lg:w-[458px]' : 'lg:w-[377px]';
                 $es_activo = $clave === $activo;
                 ?>
                 <li>
-                    <a class="<?= esc_attr('flex h-[50px] items-center gap-[15px] rounded-[15px] pl-[18px] pr-6 whitespace-nowrap lg:w-[321px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca ' . ($es_activo ? 'bg-marca text-h5 text-blanco' : 'text-cuerpo-l text-tinta hover:bg-blanco')) ?>"
+                    <a class="<?= esc_attr('flex h-[50px] items-center gap-[15px] rounded-[15px] pl-[18px] pr-6 whitespace-nowrap lg:w-full lg:max-w-[321px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca ' . ($es_activo ? 'bg-marca text-h5 text-blanco' : 'text-cuerpo-l text-tinta hover:bg-blanco')) ?>"
                         href="<?= esc_url($item['url']) ?>"<?= $es_activo ? ' aria-current="page"' : '' ?>>
                         <span class="<?= esc_attr('flex size-9 shrink-0 items-center justify-center rounded-full ' . ($es_activo ? 'bg-blanco text-marca' : 'bg-etiqueta text-blanco')) ?>">
                             <?= angelitozzz_svg('cuenta/' . $item['icono'], 'size-6') // SVG fijo del tema. ?>
