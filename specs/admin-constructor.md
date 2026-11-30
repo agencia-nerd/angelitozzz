@@ -101,13 +101,13 @@
             - "Precio (USD)" (número con 2 decimales, mayor o igual a 0, requerido) y "Precio de lanzamiento (opcional)" (menor que el precio, o vacío).
         - "Duración del acceso" en la fila completa (select: 4 meses, 6 meses, 12 meses, Acceso ilimitado).
         - **Tarjeta "Lo que incluye la primera lección"** (decisión del usuario, 2026-11-29), entre "Información del curso" e "Imagen de portada": tres interruptores independientes entre sí y del select "Suscripción". Al apagar uno, sus campos se ocultan sin borrarse.
-            - **"Incluye mes gratis en Mundo Angelitozzz"** (`_angelitozzz_mes_mundo`): ayuda "Muestra el banner del mes gratis en la primera lección del curso y el bloque en la página de gracias y en el correo de la compra." Sin campos: el enlace y los textos del banner son los mismos para todos los cursos y se escriben una vez en Ajustes del sitio (`opciones.md` → `opciones_mes_gratis_mundo`).
+            - **"Incluye mes gratis en Mundo Angelitozzz"** (`_angelitozzz_mes_mundo`): ayuda "Muestra el banner del mes gratis en la primera lección del curso y el bloque en la página de gracias y en el correo de la compra." Campos (`_angelitozzz_mundo`, desde el 2026-11-30, plugin 0.17.0; antes eran los mismos para todos en Ajustes del sitio): "Enlace" (URL `https`, la prueba gratuita en nas.io; placeholder "https://nas.io/…"), "Título", "Texto" (área de texto), "Pie" (línea en cursiva) y "Texto del botón", en el mismo orden y con el mismo marcado que "Activa a Angelita". Valores por defecto, editables: "Tu mes gratis en Mundo Angelitozzz", "Incluido con tu curso: sesiones grupales en vivo con Bárbara todos los miércoles a las 10:00am (Perú/Colombia) y la videoteca de talleres.", "Si ya lo activaste, puedes ignorar este mensaje.", "Activar mi mes gratis" y enlace vacío. Se ve en la primera lección (`leccion.md` → `banner-mundo`), en gracias y en el correo de la compra.
             - **"Incluye el bloque \"Activa a Angelita\""** (`_angelitozzz_con_activacion` y `_angelitozzz_activacion`): campos "Título", "Texto" (área de texto), "Texto del botón" y "Enlace de WhatsApp" (URL `https`, el del chatbot, que entrega su equipo). Valores por defecto, editables: "¿Lista para empezar? Activa a Angelita", "Cuando quieras iniciar tus dos semanas de acompañamiento, escríbele a Angelita por WhatsApp. Ese día empiezan, no antes.", "Activar a Angelita" y enlace vacío. Se ve en la primera lección (`leccion.md` → `activacion`).
             - **"Incluye preámbulo"** (`_angelitozzz_con_preambulo` y `_angelitozzz_preambulo`): el mensaje de arriba del video en la primera lección (`leccion.md` → `mensaje-angelita-pro`). Campos: "Título", "Descripción" (área de texto; cada Enter es otra línea), "Pasos" (lista numerada con "Agregar paso" y "Quitar"; se ordena arrastrando el asa, como en el paso Contenido, y "Subir"/"Bajar" quedan para el teclado, visibles al recibir el foco, y para el celular, donde no hay asa; máximo 6) y "Nota final". Un curso que nunca guardó el preámbulo trae el texto de Angelita Pro.
         - **Avisos** (`role="status"`, en rojo `--color-acento` con un ícono "!"; no bloquean, lo decide Bárbara):
             - Suscripción = Sí y "Acceso ilimitado" (debajo del select Suscripción): "Un acceso ilimitado no vence, así que no se renueva. Elige 4, 6 o 12 meses."
             - Mes gratis encendido y Suscripción = Sí: "Este curso es de suscripción. Las suscripciones normalmente no incluyen el mes gratis en Mundo: te recomendamos no activarlo." (F5-c, 2026-11-19).
-            - Mes gratis encendido y sin enlace en Ajustes del sitio: "Falta el enlace del mes gratis en Ajustes del sitio: el banner no se mostrará."
+            - Mes gratis encendido y sin enlace: "Sin enlace, el banner no se mostrará." (desde el 2026-11-30; antes miraba el enlace de Ajustes del sitio).
             - "Activa a Angelita" encendido y sin enlace: "Sin enlace, el bloque no se mostrará."
             - Preámbulo encendido y sin título: "Sin título, el preámbulo no se mostrará."
         - **Sin "Estado":** el diseño lo tiene, pero se quita porque es el mismo dato que la "Visibilidad" del paso 3. Mientras no se publique, el curso queda en borrador.
@@ -131,7 +131,7 @@
 | Campo | Tipo | Descripción | Valor actual | Requerido |
 | ----- | ---- | ----------- | ------------ | --------- |
 
-Datos que guarda (del plugin, no ACF; `cursos-datos.md` → `curso`): título, extracto, imagen destacada, `_angelitozzz_edad`, `_angelitozzz_tipo`, `_angelitozzz_duracion_acceso`, `_angelitozzz_mes_mundo`, y precio normal y rebajado de su producto de Woo.
+Datos que guarda (del plugin, no ACF; `cursos-datos.md` → `curso`): título, extracto, imagen destacada, `_angelitozzz_edad`, `_angelitozzz_tipo`, `_angelitozzz_duracion_acceso`, `_angelitozzz_mes_mundo`, `_angelitozzz_mundo`, y precio normal y rebajado de su producto de Woo.
 
 **Criterios de aceptación**
 
@@ -142,7 +142,7 @@ Datos que guarda (del plugin, no ACF; `cursos-datos.md` → `curso`): título, e
 - [x] Los errores se anuncian y quedan asociados a su campo
 - [ ] El select "Suscripción" guarda `suscripcion` o `curso_online`, muestra "Sí" en un curso de suscripción y avisa con "Acceso ilimitado" (2026-11-29)
 - [ ] Los tres interruptores de "Lo que incluye la primera lección" se guardan cada uno por su cuenta, sin depender de Suscripción; al apagar uno se ocultan sus campos sin borrarse; el servidor guarda hasta 6 pasos y solo enlaces https (2026-11-29)
-- [ ] Cada aviso rojo aparece en su caso: ilimitado, Mundo con suscripción, Mundo sin enlace en Ajustes, "Activa a Angelita" sin enlace y preámbulo sin título (2026-11-29)
+- [ ] Cada aviso rojo aparece en su caso: ilimitado, Mundo con suscripción, Mundo sin enlace, "Activa a Angelita" sin enlace y preámbulo sin título (2026-11-29)
 
 ## Sección: paso-contenido
 

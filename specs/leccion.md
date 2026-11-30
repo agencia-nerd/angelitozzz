@@ -25,7 +25,7 @@
     - Nota Banner del mes gratis en Mundo (para desarrollo) a continuacion
     - Aplica a Recién Nacidos Go y a los 3 cursos de Horarios (Angelita Pro no incluye el mes gratis). Versión simple, según lo pedido por Bárbara en la Reunión 3 (reducir costos).
     - Correo de pedido de WooCommerce (el que llega por defecto o como sea lo conveniendo, en el proceso se decide si es woo u otro): se le agrega el bloque del mes gratis con el botón “Activar mi mes gratis en Mundo Angelitozzz”, basado en el “Email 1 — Confirmación inmediata” del Web Copy. Sin secuencia de recordatorios.
-    - Decidido en la F5-c (2026-11-19): es el correo "Procesando"/"Completado" de WooCommerce a la clienta, con el bloque que imprime `inc/woocommerce/correos.php` (textos y enlace de `opciones_mes_gratis_mundo`).
+    - Decidido en la F5-c (2026-11-19): es el correo "Procesando"/"Completado" de WooCommerce a la clienta, con el bloque que imprime `inc/woocommerce/correos.php` (textos y enlace de `opciones_mes_gratis_mundo`; desde el 2026-11-30, los de cada curso, `_angelitozzz_mundo`).
     - Página de confirmación de compra: bloque verde “Espera — hay algo más esperándote” con el mismo botón.
     - Dentro del curso: el banner de Mundo va solo en la primera lección de cada curso, siempre visible. Sin estados, sin “Ya lo activé” y sin guardar clics. En el resto de lecciones, el recordatorio es el texto de Bárbara (“Revisa tu correo…”).
     - No va en “Mi cuenta”.
@@ -201,7 +201,7 @@ Contenido del diseño (del plugin, no campos): módulo "Recién Nacidos Go" con 
     - **Logo:** de Mundo Angelitozzz, 96 px, con borde dorado `--color-estrella` (asset del tema).
     - **Textos:** título (`h3`, crema), texto (beige) y la línea en cursiva.
     - **Botón:** `boton` claro, sin flecha, con el enlace de la prueba gratuita en pestaña nueva (el helper de enlaces pone `rel` y el aviso).
-    - **Origen de los textos y el enlace:** Ajustes del sitio (`opciones.md` → `mes-gratis-mundo`). Sin enlace cargado, el banner no se muestra.
+    - **Origen de los textos y el enlace:** el curso (`_angelitozzz_mundo`, se editan en el constructor) con `angelitozzz_cursos_mundo( $curso_id )`, desde el 2026-11-30 (plugin 0.17.0; antes, Ajustes del sitio para todos). Sin enlace, el banner no se muestra.
     - **Decoración:** vector en la esquina superior derecha.
     - **Componente compartido:** la misma pieza sirve para la confirmación de compra con otro título (spec de gracias, pendiente).
     - **Móvil (propuesta):** el logo arriba, centrado, y el botón a todo el ancho.
@@ -212,7 +212,7 @@ Contenido del diseño (del plugin, no campos): módulo "Recién Nacidos Go" con 
 | Campo | Tipo | Descripción | Valor actual | Requerido |
 | ----- | ---- | ----------- | ------------ | --------- |
 
-Valores del diseño (campos en `opciones.md` → `mes-gratis-mundo`): título "Tu mes gratis en Mundo Angelitozzz", texto "Incluido con tu curso: sesiones grupales en vivo con Bárbara todos los miércoles a las 10:00am (Perú/Colombia) y la videoteca de talleres.", pie "Si ya lo activaste, puedes ignorar este mensaje.", botón "Activar mi mes gratis".
+Valores del diseño (textos por defecto del curso, `cursos-datos.md` → `_angelitozzz_mundo`): título "Tu mes gratis en Mundo Angelitozzz", texto "Incluido con tu curso: sesiones grupales en vivo con Bárbara todos los miércoles a las 10:00am (Perú/Colombia) y la videoteca de talleres.", pie "Si ya lo activaste, puedes ignorar este mensaje.", botón "Activar mi mes gratis".
 
 **Criterios de aceptación**
 
