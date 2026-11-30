@@ -23,9 +23,9 @@ $temario    = $plugin ? angelitozzz_cursos_temario($curso_id, $leccion_id) : [];
 $con_acceso = $plugin && is_user_logged_in() && angelitozzz_cursos_puede_ver_curso($curso_id, get_current_user_id());
 $primera    = $plugin && angelitozzz_cursos_es_primera_leccion($leccion_id);
 
-// Datos del curso que guarda el constructor (tipo y "Mes gratis en Mundo"), leídos del plugin.
+// "Mes gratis en Mundo" que guarda el constructor, leído del plugin (el preámbulo y "Activa a Angelita" los
+// decide cada uno con su propio interruptor).
 $datos_curso = $plugin && function_exists('angelitozzz_cursos_datos_curso') ? angelitozzz_cursos_datos_curso($curso_id) : [];
-$tipo_curso  = (string) ($datos_curso['tipo'] ?? '');
 $mes_mundo   = !empty($datos_curso['mes_mundo']);
 
 $completada = false;
@@ -57,7 +57,8 @@ $args_temario = ['temario' => $temario, 'con_acceso' => $con_acceso];
             </div>
 
             <?php
-            if ($primera && $tipo_curso === 'suscripcion') {
+            // Preámbulo: lo decide su interruptor en el constructor (angelitozzz_cursos_preambulo(), plugin 0.16.0).
+            if ($primera) {
                 get_template_part('template-parts/pages/leccion/mensaje-angelita-pro', null, ['curso_id' => $curso_id]);
             }
 
@@ -68,6 +69,11 @@ $args_temario = ['temario' => $temario, 'con_acceso' => $con_acceso];
             }
 
             get_template_part('template-parts/pages/leccion/pestanas', null, ['leccion_id' => $leccion_id]);
+
+            // "Activa a Angelita": debajo de las pestañas, como anuncia el preámbulo (encendido y con enlace).
+            if ($primera) {
+                get_template_part('template-parts/pages/leccion/activacion', null, ['curso_id' => $curso_id]);
+            }
             ?>
         </div>
 

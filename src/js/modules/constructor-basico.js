@@ -32,23 +32,27 @@ export function initConstructorBasico() {
     // Los botones de los pasos del preámbulo se manejan aparte (se agregan y se desactivan en los extremos).
     const botones = [...form.querySelectorAll('button')].filter((boton) => !boton.closest('[data-preambulo]'));
 
-    // ---------- Suscripción: avisos (no se bloquea) y preámbulo ----------
-    // Select "Suscripción" (name="tipo"): con "Acceso ilimitado" no hay nada que renovar; con el mes gratis en
-    // Mundo, se recomienda no activarlo. Con "Sí" se muestra el preámbulo; con "No" se oculta sin borrarlo.
+    // ---------- Suscripción y "Lo que incluye la primera lección": paneles y avisos (no se bloquea) ----------
+    // Los interruptores (mes gratis, "Activa a Angelita", preámbulo) no dependen de Suscripción. Al apagar uno, su
+    // panel se oculta sin borrar lo escrito. Los avisos rojos dicen qué falta para que se vea en la lección.
 
-    const mundo = form.elements.mes_mundo;
-    const avisoMundo = form.querySelector('[data-mundo-aviso-texto]');
-    const avisoIlimitado = form.querySelector('[data-ilimitado-aviso-texto]');
-    const suscripcion = form.elements.tipo;
-    const duracionAcceso = form.elements.duracion;
+    const el = form.elements;
     const preambulo = form.querySelector('[data-preambulo]');
-    const esSuscripcion = () => suscripcion?.value === 'suscripcion';
+    const mundoSinEnlace = form.querySelector('[data-mundo-sin-enlace]')?.dataset.mundoSinEnlace === '1';
+    const aviso = (dato, visible) => form.querySelector(`[data-aviso="${dato}"]`)?.classList.toggle('hidden', !visible);
     const sincronizarAvisos = () => {
-        avisoMundo?.classList.toggle('hidden', !(esSuscripcion() && mundo?.checked));
-        avisoIlimitado?.classList.toggle('hidden', !(esSuscripcion() && duracionAcceso?.value === '0'));
-        preambulo?.classList.toggle('hidden', !esSuscripcion());
+        const esSuscripcion = el.tipo?.value === 'suscripcion';
+        ['con_activacion', 'con_preambulo'].forEach((nombre) => {
+            form.querySelector(`[data-panel="${nombre}"]`)?.classList.toggle('hidden', !el[nombre]?.checked);
+        });
+        aviso('ilimitado', esSuscripcion && el.duracion?.value === '0');
+        aviso('mundo-suscripcion', esSuscripcion && el.mes_mundo?.checked);
+        aviso('mundo-enlace', mundoSinEnlace && el.mes_mundo?.checked);
+        aviso('activacion-enlace', el.con_activacion?.checked && !el.activacion_enlace?.value.trim());
+        aviso('preambulo-titulo', el.con_preambulo?.checked && !el.preambulo_titulo?.value.trim());
     };
-    [suscripcion, mundo, duracionAcceso].forEach((control) => control?.addEventListener('change', sincronizarAvisos));
+    ['tipo', 'duracion', 'mes_mundo', 'con_activacion', 'con_preambulo'].forEach((nombre) => el[nombre]?.addEventListener('change', sincronizarAvisos));
+    ['activacion_enlace', 'preambulo_titulo'].forEach((nombre) => el[nombre]?.addEventListener('input', sincronizarAvisos));
     sincronizarAvisos();
 
     // Pasos del preámbulo: número, nombres accesibles, Subir/Bajar desactivados en los extremos y tope. Se ordenan
@@ -328,7 +332,15 @@ export function initConstructorBasico() {
         descripcion: form.elements.descripcion.value,
         edad: form.elements.edad.value,
         tipo: form.elements.tipo.value,
-        // Siempre se envía (también con "No"): así se guarda tal cual y no se pierde al volver a "Sí".
+        // Lo de la primera lección se envía siempre (también apagado): se guarda tal cual y no se pierde al encenderlo.
+        con_activacion: Boolean(form.elements.con_activacion?.checked),
+        activacion: {
+            titulo: form.elements.activacion_titulo?.value ?? '',
+            texto: form.elements.activacion_texto?.value ?? '',
+            boton: form.elements.activacion_boton?.value ?? '',
+            enlace: form.elements.activacion_enlace?.value.trim() ?? '',
+        },
+        con_preambulo: Boolean(form.elements.con_preambulo?.checked),
         preambulo: {
             titulo: form.elements.preambulo_titulo?.value ?? '',
             descripcion: form.elements.preambulo_descripcion?.value ?? '',

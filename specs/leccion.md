@@ -5,7 +5,7 @@
 - **Plantilla:** `single-leccion.php`
 - **Tipo:** detalle
 - **Contenido:** leccion
-- **Secciones (en orden):** cabecera, temario, mensaje-angelita-pro, video, banner-mundo, pestanas
+- **Secciones (en orden):** cabecera, temario, mensaje-angelita-pro, video, banner-mundo, pestanas, activacion
 - **Skills usadas:** wp-helper (imágenes y enlaces), wp-accordion (temario en móvil). Datos y acceso del plugin `angelitozzz-cursos` (`cursos-datos.md`)
 - **Grupo ACF:** ninguno
 - **Ubicación:** tipo de contenido = leccion
@@ -113,7 +113,7 @@ Contenido del diseño (del plugin, no campos): módulo "Recién Nacidos Go" con 
 - **Destino:** `template-parts/pages/leccion/mensaje-angelita-pro.php`
 - **Grupo:** ninguno
 - **Skill:** ninguna
-- **Comportamiento:** solo en la primera lección de un curso de tipo `suscripcion` (Angelita Pro), arriba del video, como un mensaje.
+- **Comportamiento:** solo en la primera lección de un curso con "Incluye preámbulo" encendido en el constructor (desde el 2026-11-29; antes, de los cursos de tipo `suscripcion`), arriba del video, como un mensaje. Un curso que nunca guardó ese dato lo muestra si es de suscripción (Angelita Pro).
     - **Tarjeta:** horizontal, fondo `--color-fondo-rosa`, radio 24, padding 28/32, sombra `0 8px 24px #23454914`.
     - **Izquierda:** círculo blanco de 88 px con la luna y la estrella (SVG decorativo).
     - **Derecha:**
@@ -227,9 +227,10 @@ Valores del diseño (campos en `opciones.md` → `mes-gratis-mundo`): título "T
 - **Grupo:** ninguno
 - **Skill:** ninguna
 - **Comportamiento:** pestañas "Resumen" y "Materiales" bajo el video. Con `role="tablist"`, se recorren con las flechas del teclado y cambian sin recargar.
+    - **Qué pestañas salen (decisión del usuario, 2026-11-29):** la de lo que tenga la lección, nunca una vacía. Solo texto: "Resumen". Solo materiales: "Materiales". Los dos: "Resumen" y "Materiales". La lista de pestañas se ve también con una sola. Sin texto ni materiales: solo el título, sin pestañas. El título de la lección (`h2`) va arriba del primer panel (en Resumen si lo hay; si no, en Materiales).
     - **Pestaña activa:** fondo `#fafeff`, borde `#492343`, `--text-h5` verde, ícono documento.
     - **Pestaña inactiva:** blanca, borde `#dbdbdb`, ícono clip.
-    - **Sin JS:** se ven las dos secciones una debajo de la otra.
+    - **Sin JS:** se ven las secciones que haya, una debajo de la otra.
     - **Resumen:**
         - título de la lección (`h2`, `--text-h3`, verde);
         - su texto en `--text-cuerpo-l` con 14 px entre párrafos, con negritas, enlaces y emojis tal como vienen; el texto lo entrega el plugin con `angelitozzz_cursos_texto_leccion()`, ya filtrado con la lista permitida de `cursos-datos.md` y con `rel="noopener noreferrer"` en los enlaces con `target`.
@@ -240,7 +241,7 @@ Valores del diseño (campos en `opciones.md` → `mes-gratis-mundo`): título "T
         - **Centro:** el nombre ("Horarios 4 a 9 meses", `--text-rotulo`, verde) y "<tipo> · <tamaño>" ("PDF · 2,4 MB", "Word · 120 KB"; `--text-caption`, `--color-tinta-suave`; decisión 2026-11-13: tamaño, no páginas).
         - **Derecha:** "Descargar" en pastilla crema con borde beige. Es la dirección firmada del archivo con nombre accesible "Descargar <nombre>".
         - **Audio (propuesta):** además de "Descargar", un reproductor de audio del navegador debajo del nombre (`<audio controls preload="none" controlsList="nodownload">` con la misma dirección firmada, `aria-label` "Escuchar <nombre>"). El reproductor usa `url` (por pedazos) y "Descargar" usa `url_descarga`, que baja el MP3 entero con su nombre (decisión del usuario, 2026-11-26, plugin 0.10.2: por ejemplo, para tener un ruido blanco sin internet).
-    - **Sin materiales:** no se muestra la pestaña "Materiales".
+    - **Sin materiales:** no se muestra la pestaña "Materiales". **Sin texto:** no se muestra la pestaña "Resumen".
     - **Móvil (propuesta):** pestañas a todo el ancho y tarjetas de material con "Descargar" debajo del nombre.
 - **Indicaciones del diseño:**
     - nota: el PD (va dentro de resumen) es asi https://www.figma.com/design/FumWuCPT1PPDg5vBTYoufA/Benchmark-Angelitozzz?node-id=3901-7716&t=lySNWh2dFHTQgiTC-4
@@ -258,9 +259,29 @@ Contenido del diseño (del plugin, no campos): lección "Bienvenida" con 7 párr
 
 - [x] Cumple los criterios comunes de `_shared.md`
 - [x] Las pestañas son accesibles con teclado (`role="tab"`, `aria-selected`, `aria-controls`) y sin JS se ven ambas secciones
+- [x] Solo texto → Resumen; solo materiales → Materiales; los dos → las dos; nunca una pestaña vacía (2026-11-29, probado por CLI)
 - [x] Un párrafo que empieza con "PD:" sale con el estilo de cita, sin marcado especial en el texto guardado
 - [x] El texto de la lección no deja pasar HTML fuera de la lista permitida, tampoco lo que otro plugin agregue con `the_content`
 - [x] Cada "Descargar" es una descarga firmada (URL con nonce del plugin; el 403 sin acceso lo cubren las pruebas del plugin)
 - [x] Sin materiales no aparece la pestaña "Materiales"
 - [x] (4b, `cdp-leccion-video.mjs`) Cada material muestra el ícono y el texto de su tipo ("Word · 120 KB") y se descarga con su nombre
 - [x] (4b, `cdp-leccion-video.mjs`) Un material de audio se puede escuchar en la tarjeta sin descargarlo
+
+## Sección: activacion
+
+- **Origen:** pedido del usuario (2026-11-29): "Bloque \"Activa a Angelita\": debajo de la descripción del video 1. El botón lleva al WhatsApp del chatbot (enlace lo entrega el equipo del chatbot)". Sin frame en Figma: usa la tarjeta del banner de Mundo (decisión del usuario).
+- **Destino:** `template-parts/pages/leccion/activacion.php`, `template-parts/components/banner-tarjeta.php`
+- **Grupo:** ninguno
+- **Skill:** wp-helper
+- **Comportamiento:** solo en la primera lección de un curso con "Incluye el bloque \"Activa a Angelita\"" encendido y con enlace (`angelitozzz_cursos_activacion()` del plugin, 0.16.0), debajo de las pestañas Resumen / Materiales (el preámbulo dice "encontrarás el botón de activación de Angelita más abajo"). Componente `banner-tarjeta` con la luna de Angelita (`assets/img/leccion/angelita-luna.svg`) en el círculo; título, texto y botón salen del curso; el botón abre el WhatsApp del chatbot en pestaña nueva. Sin enlace no se muestra.
+- **Estado:** aplicado
+
+**Campos ACF**
+
+| Campo | Tipo | Descripción | Valor actual | Requerido |
+| ----- | ---- | ----------- | ------------ | --------- |
+
+**Criterios de aceptación**
+
+- [x] Cumple los criterios comunes de `_shared.md`
+- [x] Sale en la primera lección solo con el interruptor encendido y con enlace, debajo de las pestañas; el botón abre WhatsApp en pestaña nueva (2026-11-29, probado por CLI y en captura)
