@@ -288,7 +288,7 @@ Cada componente vive en `template-parts/components/<nombre>.php` y recibe sus da
 
 - **Origen:** componente Figma "Banner Mundo" (3586:1518), en la primera lección (`leccion.md`)
 - **Destino:** `template-parts/components/banner-mundo.php`
-- **Argumentos:** `titulo` (string, opcional: si no viene, el de Ajustes del sitio), `texto` (string, opcional, ídem), `variante` (`leccion` | `confirmacion`, por defecto `leccion`). El enlace, el pie y el texto del botón salen siempre de `get_field('opciones_mes_gratis_mundo', 'option')`; sin enlace no imprime nada. Dibuja `banner-tarjeta` con el logo de Mundo.
+- **Argumentos:** `mundo` (array, requerido: el mes gratis del curso con su título, texto, pie, botón y enlace, de `angelitozzz_cursos_mundo()` o `angelitozzz_cursos_mundo_de_pedido()`), `titulo` (string, opcional: reemplaza el del curso), `variante` (`leccion` | `confirmacion`, por defecto `leccion`). Sin `mundo` o sin enlace no imprime nada. Dibuja `banner-tarjeta` con el logo de Mundo. Desde el 2026-11-30 (plugin 0.17.0) ya no lee Ajustes del sitio.
 - **Se usa en:** leccion/banner-mundo (primera lección de los cursos con mes gratis); gracias/mes-gratis-mundo (`variante` `confirmacion`, título "Espera — hay algo más esperándote")
 
 ### confirmacion-tarjeta

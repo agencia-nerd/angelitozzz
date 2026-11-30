@@ -90,7 +90,7 @@ $campo_html = static function (string $nombre, string $texto, string $control, s
         // Avisos (no bloquean; constructor-basico.js los muestra u oculta al cambiar los controles; sin JS se ven si
         // ya venían así).
         $mundo_activo      = !empty($curso['mes_mundo']);
-        $mundo_enlace      = trim((string) ((get_field('opciones_mes_gratis_mundo', 'option') ?: [])['enlace'] ?? ''));
+        $mundo             = (array) ($curso['mundo'] ?? []);
         $preambulo         = (array) ($curso['preambulo'] ?? []);
         $con_preambulo     = !empty($curso['con_preambulo']);
         $activacion        = (array) ($curso['activacion'] ?? []);
@@ -202,19 +202,56 @@ $campo_html = static function (string $nombre, string $texto, string $control, s
     };
     $panel = 'flex flex-col gap-6 rounded-[16px] border border-neutro/60 p-6 max-md:p-4';
     ?>
-    <section class="<?= esc_attr($tarjeta) ?>" aria-labelledby="constructor-incluye-titulo" data-mundo-sin-enlace="<?= $mundo_enlace === '' ? '1' : '0' ?>">
+    <section class="<?= esc_attr($tarjeta) ?>" aria-labelledby="constructor-incluye-titulo">
         <div class="flex flex-col gap-2">
             <h2 id="constructor-incluye-titulo" class="<?= esc_attr($titulo_t) ?>"><?= esc_html__('Lo que incluye la primera lección', 'angelitozzz') ?></h2>
             <p class="<?= esc_attr($ayuda) ?>"><?= esc_html__('Enciende lo que quieras mostrar en la primera lección del curso. Al apagar uno, lo escrito no se borra.', 'angelitozzz') ?></p>
         </div>
 
         <?php
-        // 1. Mes gratis en Mundo: sin campos (el enlace y los textos están en Ajustes del sitio, iguales para todos).
+        // 1. Mes gratis en Mundo: enlace y textos de este curso (plugin 0.17.0; antes, Ajustes del sitio para todos).
         $interruptor_html('mes_mundo', __('Incluye mes gratis en Mundo Angelitozzz', 'angelitozzz'), $mundo_activo,
             __('Muestra el banner del mes gratis en la primera lección del curso y el bloque en la página de gracias y en el correo de la compra.', 'angelitozzz'),
             $aviso_html('mundo-suscripcion', $suscripcion && $mundo_activo, __('Este curso es de suscripción. Las suscripciones normalmente no incluyen el mes gratis en Mundo: te recomendamos no activarlo.', 'angelitozzz'))
-            . $aviso_html('mundo-enlace', $mundo_activo && $mundo_enlace === '', __('Falta el enlace del mes gratis en Ajustes del sitio: el banner no se mostrará.', 'angelitozzz'))
+            . $aviso_html('mundo-enlace', $mundo_activo && trim((string) ($mundo['enlace'] ?? '')) === '', __('Sin enlace, el banner no se mostrará.', 'angelitozzz'))
         );
+        ?>
+        <div class="<?= esc_attr($panel . ($mundo_activo ? '' : ' hidden')) ?>" data-panel="mes_mundo">
+            <?php
+            $campo_html('mundo_enlace', __('Enlace del mes gratis', 'angelitozzz'), sprintf(
+                '<input class="%1$s" id="constructor-mundo-enlace" name="mundo_enlace" type="url" inputmode="url" autocomplete="off" value="%2$s" placeholder="%3$s" aria-describedby="constructor-mundo-enlace-ayuda constructor-mundo-enlace-error">',
+                esc_attr($campo),
+                esc_attr((string) ($mundo['enlace'] ?? '')),
+                esc_attr__('https://nas.io/…', 'angelitozzz')
+            ), __('La prueba gratuita de Mundo Angelitozzz. Tiene que empezar con https://', 'angelitozzz'));
+            $campo_html('mundo_titulo', __('Título', 'angelitozzz'), sprintf(
+                '<input class="%1$s" id="constructor-mundo-titulo" name="mundo_titulo" type="text" maxlength="200" autocomplete="off" value="%2$s" aria-describedby="constructor-mundo-titulo-error">',
+                esc_attr($campo),
+                esc_attr((string) ($mundo['titulo'] ?? ''))
+            ));
+            $campo_html('mundo_texto', __('Texto', 'angelitozzz'), sprintf(
+                '<textarea class="%1$s min-h-[88px] resize-y" id="constructor-mundo-texto" name="mundo_texto" rows="3" aria-describedby="constructor-mundo-texto-error">%2$s</textarea>',
+                esc_attr($campo),
+                esc_textarea((string) ($mundo['texto'] ?? ''))
+            ));
+            ?>
+            <div class="grid grid-cols-1 gap-x-5 gap-y-6 md:grid-cols-2">
+                <?php
+                $campo_html('mundo_pie', __('Pie (en cursiva)', 'angelitozzz'), sprintf(
+                    '<input class="%1$s" id="constructor-mundo-pie" name="mundo_pie" type="text" maxlength="200" autocomplete="off" value="%2$s" aria-describedby="constructor-mundo-pie-error">',
+                    esc_attr($campo),
+                    esc_attr((string) ($mundo['pie'] ?? ''))
+                ));
+                $campo_html('mundo_boton', __('Texto del botón', 'angelitozzz'), sprintf(
+                    '<input class="%1$s" id="constructor-mundo-boton" name="mundo_boton" type="text" maxlength="80" autocomplete="off" value="%2$s" aria-describedby="constructor-mundo-boton-error">',
+                    esc_attr($campo),
+                    esc_attr((string) ($mundo['boton'] ?? ''))
+                ));
+                ?>
+            </div>
+        </div>
+
+        <?php
 
         // 2. "Activa a Angelita": título, texto, botón y enlace del WhatsApp del chatbot.
         $interruptor_html('con_activacion', __('Incluye el bloque "Activa a Angelita"', 'angelitozzz'), $con_activacion,

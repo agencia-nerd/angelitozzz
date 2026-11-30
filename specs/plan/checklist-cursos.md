@@ -518,6 +518,15 @@ Decisión de la clienta y del usuario (2026-11-27): la clienta tiene sus videos 
     - No se corrió `/security-review` del diff: revisa cambios sin commitear y todo ya estaba en `main`. Lo cubre la auditoría completa de la F7.
 - [x] **8. Cierre:** Solución, Lección y Administrador: constructor vuelven a `aplicado` (`_index.md`); Cursos: modelo de datos sigue en `aprobado` por lo que solo se comprueba en producción.
 
+### Mes gratis en Mundo por curso (2026-11-30, plugin 0.17.0)
+
+Pedido del usuario: el mes gratis se edita en cada curso, como "Activa a Angelita", y no en Ajustes del sitio. Decisiones: el grupo `opciones_mes_gratis_mundo` se quita (la migración 5 copia lo que había a los cursos con el interruptor encendido); en gracias y en el correo sale un bloque por enlace distinto, con los textos del primer curso.
+
+- [x] Plugin: `_angelitozzz_mundo`, `angelitozzz_cursos_mundo()`, `angelitozzz_cursos_mundo_de_pedido()`, constructor y REST, migración 5 y pruebas.
+- [x] Tema: specs (`opciones`, `admin-constructor`, `cursos-datos`, `leccion`, `gracias`, `_shared`), `acf-json` regenerado, `banner-mundo`, lección, gracias, correo y panel del constructor.
+- [ ] PHPUnit y PHPCS del plugin (el entorno de pruebas de esta PC falta: `instalar.mjs --instalar`).
+- [x] Probado en el Local por el usuario (2026-11-30), con una cuenta existente y una nueva: 2 cursos del mismo enlace dan un bloque, 2 de enlaces distintos dan dos, y el regalo solo lo muestra en la primera lección de quien lo recibe. Gracias lee el curso al cargarse (un cambio de enlace se ve al recargar); el correo lleva el enlace del momento del pago.
+
 ## F6 · Pagos y Angelita Pro
 
 - [ ] Openpay en modo prueba (sandbox, cargo Directo) con las compras de la verificación. El webhook se prueba en producción: Openpay no llega a `angelitozzz.local`, y en Directo el pedido se marca pagado en la misma petición, sin esperarlo.
@@ -643,7 +652,7 @@ Decisión de la clienta y del usuario (2026-11-27): la clienta tiene sus videos 
 - [ ] Cuenta de Bárbara en producción: usuaria propia con su correo y rol administradora (no la de la agencia). Con ella entra a `/wp-admin/` (contenido) y a `/administrador/` (cursos)
 - [ ] Texto real de Términos y condiciones y de Políticas de privacidad (hoy con relleno; lo pone el usuario). En producción, crear las dos páginas y elegirlas en WooCommerce → Ajustes → Avanzado y en Ajustes → Privacidad
 - [ ] Logo del sitio en Apariencia → Personalizar → Identidad del sitio (decisión del usuario, 2026-11-17: no se carga desde `inc/acf/sitio.php`)
-- [ ] Ajustes del sitio: enlace del mes gratis en Mundo (nas.io), número de WhatsApp y URLs de las redes de la clienta; cursos de cada solución en `solucion_compra_cursos` (en las etapas, también el de cada etapa). También la URL de Instagram del botón "Síguenos" de Inicio (`home_seccion_instagram_boton`, hoy con `#`, pendiente)
+- [ ] Enlace del mes gratis en Mundo (nas.io) **en cada curso con el mes gratis**, desde el constructor (plugin 0.17.0; antes estaba en Ajustes del sitio). Ajustes del sitio: número de WhatsApp y URLs de las redes de la clienta; cursos de cada solución en `solucion_compra_cursos` (en las etapas, también el de cada etapa). También la URL de Instagram del botón "Síguenos" de Inicio (`home_seccion_instagram_boton`, hoy con `#`, pendiente)
 - [ ] Nota del hero de Angelita Pro: hoy dice "7 días de prueba completa", pero los 7 días son la garantía de devolución (F6, 2026-11-26). Bárbara la cambia en el admin, por ejemplo a "7 días de garantía"
 - [ ] Color de los correos: WooCommerce → Ajustes → Correos sigue con el morado de Woo (se vio en el aviso de renovación, 2026-11-26). Poner los colores de la marca (p. ej. base `#234549`)
 - [x] Fluent SMTP instalado y activo en el Local (2026-11-25). En el Local los correos los recibe Mailpit

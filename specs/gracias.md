@@ -17,7 +17,7 @@
     - Qué secciones se ven según el pedido: solo cursos para ella → `confirmacion` y `mes-gratis-mundo`; solo regalos → `regalo-listo` (una tarjeta por regalo) sin `mes-gratis-mundo`; pedido mixto → las tres, en ese orden. Pago pendiente o fallido, o pedido cancelado o reembolsado → solo `confirmacion` en su estado.
     - El primer título visible es el `h1` de la página (el de `confirmacion` o, si no hay, el de la primera tarjeta de regalo); los siguientes son `h2`. Título SEO "Gracias por tu compra | Angelitozzz", con `noindex` (lo pone Woo).
     - Toda compra tiene cuenta (`checkout.md`), así que la alumna llega con su sesión iniciada; Woo además comprueba la clave del pedido en la URL.
-    - Sin campos ACF propios: los textos son fijos del tema (text domain `angelitozzz`); el banner usa `opciones.md` → `mes-gratis-mundo`.
+    - Sin campos ACF propios: los textos son fijos del tema (text domain `angelitozzz`); el banner usa el mes gratis de cada curso (`cursos-datos.md` → `_angelitozzz_mundo`).
     - Fondo crema `--color-fondo`, tarjetas centradas con 32 px entre ellas. Cintillo, header y footer salen de `header.php` y `footer.php`. Sin frame móvil: el móvil es una propuesta.
 - **Estado:** aplicado
 
@@ -95,7 +95,7 @@ Verificado en la F5-c (2026-11-19, en el Local):
 - **Destino:** `template-parts/components/banner-mundo.php`
 - **Grupo:** ninguno
 - **Skill:** wp-helper
-- **Comportamiento:** componente `banner-mundo` con `variante` `confirmacion` y el título "Espera — hay algo más esperándote" (`h2`); el texto, el pie, el botón y el enlace salen de `opciones_mes_gratis_mundo` (`opciones.md`), y el enlace abre en pestaña nueva con `angelitozzz_link`. Se muestra solo si el pedido está pagado y tiene al menos un curso que no es regalo y que incluye el mes gratis (el interruptor `mes_mundo` del constructor, que decide Bárbara; decisión del usuario, 2026-11-19, con `angelitozzz_cursos_pedido_con_mundo()`). Quien recibe un regalo ve el banner en su primera lección (`leccion.md`). El correo del pedido lleva el mismo bloque con la misma regla (`inc/woocommerce/correos.php`). Sin enlace en Ajustes del sitio no se imprime. Ancho igual al de las tarjetas (720 px). Móvil: el del componente.
+- **Comportamiento:** componente `banner-mundo` con `variante` `confirmacion` y el título "Espera — hay algo más esperándote" (`h2`); el texto, el pie, el botón y el enlace salen del curso (`_angelitozzz_mundo`, desde el 2026-11-30), y el enlace abre en pestaña nueva con `angelitozzz_link`. Se muestra solo si el pedido está pagado y tiene al menos un curso que no es regalo y que incluye el mes gratis con enlace (el interruptor `mes_mundo` del constructor, que decide Bárbara; decisión del usuario, 2026-11-19). Un bloque por cada enlace distinto con `angelitozzz_cursos_mundo_de_pedido()`: si varios cursos comparten el enlace, un solo bloque con los textos del primero (decisión del usuario, 2026-11-30). Quien recibe un regalo ve el banner en su primera lección (`leccion.md`). El correo del pedido lleva el mismo bloque con la misma regla (`inc/woocommerce/correos.php`). Un curso sin enlace no da bloque. Ancho igual al de las tarjetas (720 px). Móvil: el del componente.
 - **Estado:** aplicado
 
 **Campos ACF**

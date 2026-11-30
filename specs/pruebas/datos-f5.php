@@ -380,6 +380,10 @@ $curso = function (string $titulo, string $tipo, int $meses, bool $mundo, array 
     update_post_meta($id, '_angelitozzz_tipo', $tipo);
     update_post_meta($id, '_angelitozzz_duracion_acceso', $meses);
     update_post_meta($id, '_angelitozzz_mes_mundo', $mundo);
+    // Mes gratis por curso (plugin 0.17.0): enlace de prueba para que se vea el banner, gracias y el correo.
+    if ($mundo) {
+        update_post_meta($id, '_angelitozzz_mundo', array_merge(angelitozzz_cursos_mundo_defecto(), ['enlace' => 'https://nas.io/prueba-angelitozzz']));
+    }
     update_post_meta($id, '_angelitozzz_modulos', $modulos);
     $ids['cursos'][] = $id;
     return $id;
@@ -542,8 +546,8 @@ echo "código del regalo: ", wp_json_encode(array_map(static fn($id) => get_the_
 $para_pruebas = [
     'gracias'         => [],
     'codigos'         => array_map(static fn($id) => get_the_title($id), $ids['cupones']),
-    // Sin enlace del mes gratis en Ajustes del sitio, el banner de Mundo no se imprime (banner-mundo.php).
-    'mundo_con_enlace' => trim((string) ((get_field('opciones_mes_gratis_mundo', 'option') ?: [])['enlace'] ?? '')) !== '',
+    // Los cursos de prueba con mes gratis llevan su enlace (plugin 0.17.0), así que el banner de Mundo se imprime.
+    'mundo_con_enlace' => true,
 ];
 foreach ($ids['pedidos_por_estado'] as $clave => $pedido_id) {
     $para_pruebas['gracias'][$clave] = wc_get_order($pedido_id)->get_checkout_order_received_url();

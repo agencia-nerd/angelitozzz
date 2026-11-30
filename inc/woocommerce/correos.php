@@ -6,9 +6,9 @@
  *
  * Solo en los correos a la clienta de pedido pagado ("Procesando" y "Completado"), antes del detalle
  * del pedido. Los datos salen del plugin angelitozzz-cursos (angelitozzz_cursos_regalos_de_pedido y
- * angelitozzz_cursos_pedido_con_mundo: Mundo solo si hay un curso propio que lo incluye, nunca por un
- * regalo); los textos de Mundo, de Ajustes del sitio, y sin enlace no se imprime. HTML con estilos en
- * línea (los clientes de correo no leen el CSS del tema) y versión de texto plano.
+ * angelitozzz_cursos_mundo_de_pedido: Mundo solo por cursos propios que lo incluyen con enlace, nunca por
+ * un regalo; un bloque por enlace distinto, con el enlace y los textos de cada curso desde la 0.17.0). HTML
+ * con estilos en línea (los clientes de correo no leen el CSS del tema) y versión de texto plano.
  */
 
 defined('ABSPATH') || exit;
@@ -33,9 +33,9 @@ function angelitozzz_correo_bloques_pedido($order, $sent_to_admin, $plain_text, 
     }
 
     $regalos = function_exists('angelitozzz_cursos_regalos_de_pedido') ? angelitozzz_cursos_regalos_de_pedido($order) : [];
-    $mundo   = function_exists('angelitozzz_cursos_pedido_con_mundo') && angelitozzz_cursos_pedido_con_mundo($order)
-        ? angelitozzz_correo_datos_mundo()
-        : null;
+    $mundo   = function_exists('angelitozzz_cursos_mundo_de_pedido')
+        ? array_values(array_filter(array_map('angelitozzz_correo_datos_mundo', angelitozzz_cursos_mundo_de_pedido($order))))
+        : [];
 
     if ($plain_text) {
         angelitozzz_correo_texto_plano($regalos, $mundo);
@@ -45,13 +45,14 @@ function angelitozzz_correo_bloques_pedido($order, $sent_to_admin, $plain_text, 
 }
 
 /**
- * Textos de Mundo de Ajustes del sitio, o null si falta el enlace o el botón.
+ * Textos de un bloque de Mundo (el mes gratis de un curso, del plugin) listos para el correo, o null si falta
+ * el enlace o el botón.
  *
+ * @param array<string, string> $opciones titulo, texto, pie, boton y enlace.
  * @return array{enlace: string, titulo: string, texto: string, pie: string, boton: string}|null
  */
-function angelitozzz_correo_datos_mundo(): ?array
+function angelitozzz_correo_datos_mundo(array $opciones): ?array
 {
-    $opciones = function_exists('get_field') ? (get_field('opciones_mes_gratis_mundo', 'option') ?: []) : [];
     $enlace   = trim((string) ($opciones['enlace'] ?? ''));
     $boton    = trim((string) ($opciones['boton'] ?? ''));
 
@@ -59,7 +60,7 @@ function angelitozzz_correo_datos_mundo(): ?array
         return null;
     }
 
-    // El texto es un textarea con marcadores de color: en el correo va sin colores y con sus saltos.
+    // El texto puede traer marcadores de color: en el correo va sin colores y con sus saltos.
     $texto = (string) ($opciones['texto'] ?? '');
     $texto = trim(wp_strip_all_tags(preg_replace('#<br\s*/?>#i', "\n", angelitozzz_highlight($texto))));
 
@@ -84,9 +85,9 @@ function angelitozzz_correo_url_canje(): string
  * Versión HTML.
  *
  * @param array<int, array{titulo: string, codigo: string}> $regalos Regalos.
- * @param array<string, string>|null                       $mundo   Textos de Mundo.
+ * @param array<int, array<string, string>>                $bloques Bloques de Mundo.
  */
-function angelitozzz_correo_html(array $regalos, ?array $mundo): void
+function angelitozzz_correo_html(array $regalos, array $bloques): void
 {
     $marca = '#234549';
     $nota  = '#6b6b6b';
@@ -113,7 +114,7 @@ function angelitozzz_correo_html(array $regalos, ?array $mundo): void
         <?php
     }
 
-    if ($mundo) {
+    foreach ($bloques as $mundo) {
         ?>
         <div style="margin:0 0 24px;padding:24px;border-radius:12px;background:<?= esc_attr($marca) ?>;color:#f8f6f1;text-align:center;">
             <?php if ($mundo['titulo'] !== '') : ?>
@@ -135,9 +136,9 @@ function angelitozzz_correo_html(array $regalos, ?array $mundo): void
  * Versión de texto plano.
  *
  * @param array<int, array{titulo: string, codigo: string}> $regalos Regalos.
- * @param array<string, string>|null                       $mundo   Textos de Mundo.
+ * @param array<int, array<string, string>>                $bloques Bloques de Mundo.
  */
-function angelitozzz_correo_texto_plano(array $regalos, ?array $mundo): void
+function angelitozzz_correo_texto_plano(array $regalos, array $bloques): void
 {
     foreach ($regalos as $regalo) {
         echo esc_html(mb_strtoupper(__('¡Tu regalo está listo!', 'angelitozzz'))) . "\n\n";
@@ -149,7 +150,7 @@ function angelitozzz_correo_texto_plano(array $regalos, ?array $mundo): void
         echo "==========\n\n";
     }
 
-    if ($mundo) {
+    foreach ($bloques as $mundo) {
         if ($mundo['titulo'] !== '') {
             echo esc_html(mb_strtoupper($mundo['titulo'])) . "\n\n";
         }

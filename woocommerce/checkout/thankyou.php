@@ -123,11 +123,13 @@ defined('ABSPATH') || exit;
             wc_get_template('checkout/order-received.php', ['order' => $order]);
         }
 
-        // Mes gratis en Mundo: pedido pagado con al menos un curso propio que lo incluye ("Mes gratis en
-        // Mundo" del constructor; Angelita Pro no). Los regalos no lo llevan: quien lo recibe lo ve en su
-        // primera lección.
-        if ($pagado && $cursos && function_exists('angelitozzz_cursos_pedido_con_mundo') && angelitozzz_cursos_pedido_con_mundo($order)) {
+        // Mes gratis en Mundo: pedido pagado con cursos propios que lo incluyen con enlace (constructor, plugin
+        // 0.17.0). Un bloque por enlace distinto, con los textos del primer curso. Los regalos no lo llevan: quien
+        // lo recibe lo ve en su primera lección.
+        $bloques_mundo = $pagado && $cursos && function_exists('angelitozzz_cursos_mundo_de_pedido') ? angelitozzz_cursos_mundo_de_pedido($order) : [];
+        foreach ($bloques_mundo as $mundo) {
             get_template_part('template-parts/components/banner-mundo', null, [
+                'mundo'    => $mundo,
                 'titulo'   => __('Espera — hay algo más esperándote', 'angelitozzz'),
                 'variante' => 'confirmacion',
             ]);

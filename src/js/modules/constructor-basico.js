@@ -38,21 +38,20 @@ export function initConstructorBasico() {
 
     const el = form.elements;
     const preambulo = form.querySelector('[data-preambulo]');
-    const mundoSinEnlace = form.querySelector('[data-mundo-sin-enlace]')?.dataset.mundoSinEnlace === '1';
     const aviso = (dato, visible) => form.querySelector(`[data-aviso="${dato}"]`)?.classList.toggle('hidden', !visible);
     const sincronizarAvisos = () => {
         const esSuscripcion = el.tipo?.value === 'suscripcion';
-        ['con_activacion', 'con_preambulo'].forEach((nombre) => {
+        ['mes_mundo', 'con_activacion', 'con_preambulo'].forEach((nombre) => {
             form.querySelector(`[data-panel="${nombre}"]`)?.classList.toggle('hidden', !el[nombre]?.checked);
         });
         aviso('ilimitado', esSuscripcion && el.duracion?.value === '0');
         aviso('mundo-suscripcion', esSuscripcion && el.mes_mundo?.checked);
-        aviso('mundo-enlace', mundoSinEnlace && el.mes_mundo?.checked);
+        aviso('mundo-enlace', el.mes_mundo?.checked && !el.mundo_enlace?.value.trim());
         aviso('activacion-enlace', el.con_activacion?.checked && !el.activacion_enlace?.value.trim());
         aviso('preambulo-titulo', el.con_preambulo?.checked && !el.preambulo_titulo?.value.trim());
     };
     ['tipo', 'duracion', 'mes_mundo', 'con_activacion', 'con_preambulo'].forEach((nombre) => el[nombre]?.addEventListener('change', sincronizarAvisos));
-    ['activacion_enlace', 'preambulo_titulo'].forEach((nombre) => el[nombre]?.addEventListener('input', sincronizarAvisos));
+    ['mundo_enlace', 'activacion_enlace', 'preambulo_titulo'].forEach((nombre) => el[nombre]?.addEventListener('input', sincronizarAvisos));
     sincronizarAvisos();
 
     // Pasos del preámbulo: número, nombres accesibles, Subir/Bajar desactivados en los extremos y tope. Se ordenan
@@ -351,6 +350,13 @@ export function initConstructorBasico() {
         precio_lanzamiento: form.elements.precio_lanzamiento.value,
         duracion: form.elements.duracion.value,
         mes_mundo: form.elements.mes_mundo.checked,
+        mundo: {
+            titulo: form.elements.mundo_titulo?.value ?? '',
+            texto: form.elements.mundo_texto?.value ?? '',
+            pie: form.elements.mundo_pie?.value ?? '',
+            boton: form.elements.mundo_boton?.value ?? '',
+            enlace: form.elements.mundo_enlace?.value.trim() ?? '',
+        },
     });
 
     const irA = (url) => {

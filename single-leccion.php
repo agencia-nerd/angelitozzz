@@ -23,10 +23,9 @@ $temario    = $plugin ? angelitozzz_cursos_temario($curso_id, $leccion_id) : [];
 $con_acceso = $plugin && is_user_logged_in() && angelitozzz_cursos_puede_ver_curso($curso_id, get_current_user_id());
 $primera    = $plugin && angelitozzz_cursos_es_primera_leccion($leccion_id);
 
-// "Mes gratis en Mundo" que guarda el constructor, leído del plugin (el preámbulo y "Activa a Angelita" los
-// decide cada uno con su propio interruptor).
-$datos_curso = $plugin && function_exists('angelitozzz_cursos_datos_curso') ? angelitozzz_cursos_datos_curso($curso_id) : [];
-$mes_mundo   = !empty($datos_curso['mes_mundo']);
+// "Mes gratis en Mundo" del curso (interruptor, enlace y textos del constructor; plugin 0.17.0). Null si no lo
+// incluye o no tiene enlace. El preámbulo y "Activa a Angelita" los decide cada uno con su propio interruptor.
+$mundo = $primera && function_exists('angelitozzz_cursos_mundo') ? angelitozzz_cursos_mundo($curso_id) : null;
 
 $completada = false;
 foreach ($temario as $modulo) {
@@ -64,8 +63,8 @@ $args_temario = ['temario' => $temario, 'con_acceso' => $con_acceso];
 
             get_template_part('template-parts/pages/leccion/video', null, ['leccion_id' => $leccion_id]);
 
-            if ($primera && $mes_mundo) {
-                get_template_part('template-parts/components/banner-mundo', null, ['variante' => 'leccion']);
+            if ($mundo) {
+                get_template_part('template-parts/components/banner-mundo', null, ['mundo' => $mundo, 'variante' => 'leccion']);
             }
 
             get_template_part('template-parts/pages/leccion/pestanas', null, ['leccion_id' => $leccion_id]);
