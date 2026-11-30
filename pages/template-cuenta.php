@@ -19,7 +19,7 @@ get_header();
 ?>
 
 <main id="main-content" class="bg-fondo">
-    <div class="mx-auto flex max-w-[1920px] gap-[60px] px-[135px] py-30 max-xl:px-10 max-lg:flex-col max-lg:gap-8 max-md:px-4 max-md:py-10">
+    <div class="mx-auto flex max-w-[1920px] gap-10 px-10 py-30 2xl:gap-[60px] 2xl:px-[135px] max-lg:flex-col max-lg:gap-8 max-md:px-4 max-md:py-10">
         <?php if (!$plugin) : ?>
             <h1 class="sr-only"><?= esc_html__('Mi cuenta', 'angelitozzz') ?></h1>
             <p class="text-cuerpo text-tinta"><?= esc_html__('Tu cuenta no está disponible por ahora. Vuelve a intentarlo más tarde.', 'angelitozzz') ?></p>

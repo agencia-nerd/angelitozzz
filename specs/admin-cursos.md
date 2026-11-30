@@ -44,7 +44,7 @@
     - **Estructura:**
         - **Menú:** `cuenta-menu` con `menu` `instructora`, "Cursos" activo.
         - **"Crear nuevo curso":** igual que en el escritorio, arriba a la derecha.
-        - **Grilla:** 3 columnas de 355 px (separación 20) del componente `curso-admin-card`. Todos los cursos, publicados y borradores; los borradores llevan la `etiqueta` "Borrador" sobre la foto (propuesta: el diseño no muestra estados). Más recientes primero; paginación (números) con más de 12.
+        - **Grilla:** 3 columnas de hasta 355 px (separación 20) del componente `curso-admin-card`. Las columnas dependen del ancho que le queda a la lista, no de la pantalla (`@container`): 3 desde 800 px, 2 desde 520 y 1 por debajo. Todos los cursos, publicados y borradores; los borradores llevan la `etiqueta` "Borrador" sobre la foto (propuesta: el diseño no muestra estados). Más recientes primero; paginación (números) con más de 12.
     - **Tarjeta (`curso-admin-card`):**
         - **Contenido:**
             - portada 190 px (`object-cover`, imagen destacada; sin imagen, la "not found");
