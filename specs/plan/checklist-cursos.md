@@ -527,6 +527,16 @@ Pedido del usuario: el mes gratis se edita en cada curso, como "Activa a Angelit
 - [ ] PHPUnit y PHPCS del plugin (el entorno de pruebas de esta PC falta: `instalar.mjs --instalar`).
 - [x] Probado en el Local por el usuario (2026-11-30), con una cuenta existente y una nueva: 2 cursos del mismo enlace dan un bloque, 2 de enlaces distintos dan dos, y el regalo solo lo muestra en la primera lección de quien lo recibe. Gracias lee el curso al cargarse (un cambio de enlace se ve al recargar); el correo lleva el enlace del momento del pago.
 
+
+### Países del celular (2026-11-30, plugin 0.17.1)
+
+Pedido del usuario: la lista exacta de 22 países que pasó, en una sola lista con bandera y código y **sin títulos de grupo** (no quiere "Latinoamérica" / "Otros países" en los selects): Perú primero; Argentina, Bolivia, Brasil, Chile, Colombia, Costa Rica, Cuba, Ecuador, El Salvador, Guatemala, Honduras, México, Nicaragua, Panamá, Paraguay, Puerto Rico, República Dominicana, Uruguay y Venezuela; al final Estados Unidos y España. Brasil y Cuba son nuevos; las claves de antes no cambian.
+
+- [x] Plugin: `angelitozzz_cursos_prefijos_telefono()` con los 22 y "+1" viejo → EE. UU.; pruebas en `test-checkout.php`.
+- [x] Tema: `inc/helpers/paises.php` con la misma lista (los selects de Contacto, coach y checkout no cambian); specs `checkout.md`, `contacto.md`, `opciones.md`.
+- [ ] PHPUnit y PHPCS del plugin (mismo entorno pendiente que arriba).
+- [ ] Probado en el Local: Contacto, modal del coach y checkout con 🇧🇷 +55 y 🇺🇸 +1.
+
 ## F6 · Pagos y Angelita Pro
 
 - [ ] Openpay en modo prueba (sandbox, cargo Directo) con las compras de la verificación. El webhook se prueba en producción: Openpay no llega a `angelitozzz.local`, y en Directo el pedido se marca pagado en la misma petición, sin esperarlo.
