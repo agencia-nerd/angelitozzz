@@ -8,6 +8,10 @@ initHeaderScroll();
 initTestimoniosSlider();
 initCarruselTarjetas();
 
+if (document.querySelector('.fondo-nubes')) {
+    import('./modules/fondo-nubes.js').then(({ initFondoNubes }) => initFondoNubes()).catch(console.error);
+}
+
 if (document.querySelector('form[data-form]')) {
     import('./modules/form.js').then(({ initForms }) => initForms()).catch(console.error);
 }

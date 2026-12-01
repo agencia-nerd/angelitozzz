@@ -36,6 +36,7 @@ if ($nombre === '' || $texto === '') {
         <?= angelitozzz_image($foto, [
             'class'        => 'aspect-square size-full object-cover',
             'alt_fallback' => $nombre,
+            'fallback'     => get_theme_file_uri('assets/img/ayudarte-imagen-not-found.webp'),
         ]) ?>
     </div>
     <div class="flex min-w-0 flex-1 flex-col gap-2.5">

@@ -743,116 +743,6 @@
                     "append": ""
                 },
                 {
-                    "key": "field_f4d7992de1a83",
-                    "label": "Items",
-                    "name": "items",
-                    "aria-label": "",
-                    "type": "repeater",
-                    "instructions": "Testimonios del slider de Inicio (independientes de otras páginas). El diseño tiene 5",
-                    "required": 1,
-                    "conditional_logic": 0,
-                    "wrapper": {
-                        "width": "",
-                        "class": "",
-                        "id": ""
-                    },
-                    "layout": "block",
-                    "pagination": 0,
-                    "min": 0,
-                    "max": 0,
-                    "collapsed": "",
-                    "button_label": "Añadir fila",
-                    "rows_per_page": 20,
-                    "sub_fields": [
-                        {
-                            "key": "field_8b9f88da87ebb",
-                            "label": "Texto",
-                            "name": "texto",
-                            "aria-label": "",
-                            "type": "textarea",
-                            "instructions": "Texto del testimonio, con sus comillas.",
-                            "required": 1,
-                            "conditional_logic": 0,
-                            "wrapper": {
-                                "width": "",
-                                "class": "",
-                                "id": ""
-                            },
-                            "default_value": "",
-                            "maxlength": "",
-                            "allow_in_bindings": 0,
-                            "placeholder": "",
-                            "rows": 4,
-                            "new_lines": ""
-                        },
-                        {
-                            "key": "field_ef937f1dbb5d8",
-                            "label": "Autora",
-                            "name": "autora",
-                            "aria-label": "",
-                            "type": "text",
-                            "instructions": "Nombre de quien da el testimonio.",
-                            "required": 1,
-                            "conditional_logic": 0,
-                            "wrapper": {
-                                "width": "",
-                                "class": "",
-                                "id": ""
-                            },
-                            "default_value": "",
-                            "maxlength": "",
-                            "allow_in_bindings": 0,
-                            "placeholder": "",
-                            "prepend": "",
-                            "append": ""
-                        },
-                        {
-                            "key": "field_ce4144abac361",
-                            "label": "Detalle",
-                            "name": "detalle",
-                            "aria-label": "",
-                            "type": "text",
-                            "instructions": "Edad del bebé, bajo el nombre.",
-                            "required": 0,
-                            "conditional_logic": 0,
-                            "wrapper": {
-                                "width": "",
-                                "class": "",
-                                "id": ""
-                            },
-                            "default_value": "",
-                            "maxlength": "",
-                            "allow_in_bindings": 0,
-                            "placeholder": "",
-                            "prepend": "",
-                            "append": ""
-                        },
-                        {
-                            "key": "field_9222d9b28bf28",
-                            "label": "Estrellas",
-                            "name": "estrellas",
-                            "aria-label": "",
-                            "type": "number",
-                            "instructions": "Cantidad de estrellas, de 1 a 5",
-                            "required": 0,
-                            "conditional_logic": 0,
-                            "wrapper": {
-                                "width": "",
-                                "class": "",
-                                "id": ""
-                            },
-                            "default_value": "",
-                            "min": "",
-                            "max": "",
-                            "allow_in_bindings": 0,
-                            "placeholder": "",
-                            "step": "",
-                            "prepend": "",
-                            "append": ""
-                        }
-                    ]
-                },
-                {
                     "key": "field_32472f8fcfb2a",
                     "label": "Botón",
                     "name": "boton",
@@ -949,5 +839,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1795979018
+    "modified": 1796164557
 }
