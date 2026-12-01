@@ -200,7 +200,7 @@ $fila_modulo = static function (array $modulo, int $numero, bool $abierto) use (
                 <p class="break-words text-cuerpo-s text-marca" data-descargable-texto></p>
                 <div class="flex items-center gap-3">
                     <progress class="barra-progreso min-w-0 flex-1" max="100" value="0" data-descargable-progreso>0 %</progress>
-                    <button class="inline-flex cursor-pointer items-center justify-center whitespace-nowrap rounded-full border-[1.5px] border-marca px-4 py-2 text-cuerpo-s text-marca focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca"
+                    <button class="inline-flex cursor-pointer items-center justify-center whitespace-nowrap rounded-full border-[1.5px] border-marca boton-hover-borde px-4 py-2 text-cuerpo-s text-marca focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca"
                         type="button" data-descargable-cancelar><?= esc_html__('Cancelar', 'angelitozzz') ?></button>
                 </div>
             </div>

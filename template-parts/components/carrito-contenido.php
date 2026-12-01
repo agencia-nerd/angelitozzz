@@ -66,7 +66,7 @@ $presentes = implode(',', array_map(static fn($item) => $item['producto_id'] . (
                             <p class="text-caption text-tinta-suave"><?= esc_html($sugerida['detalle']) ?></p>
                         <?php endif; ?>
                     </div>
-                    <button type="button" class="inline-flex shrink-0 cursor-pointer items-center whitespace-nowrap rounded-full border-[1.5px] border-marca py-[14px] pl-[28px] pr-[24px] text-rotulo text-marca focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca disabled:cursor-default disabled:opacity-50" data-carrito-agregar data-productos="<?= esc_attr(implode(',', $sugerida['productos'])) ?>">
+                    <button type="button" class="inline-flex shrink-0 cursor-pointer items-center whitespace-nowrap rounded-full border-[1.5px] border-marca boton-hover-borde py-[14px] pl-[28px] pr-[24px] text-rotulo text-marca focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca disabled:cursor-default disabled:opacity-50" data-carrito-agregar data-productos="<?= esc_attr(implode(',', $sugerida['productos'])) ?>">
                         <?= esc_html__('Agregar', 'angelitozzz') ?>
                         <span class="sr-only"><?= esc_html($sugerida['nombre']) ?></span>
                     </button>

@@ -30,7 +30,7 @@ angelitozzz_modal_start('editar-modulo', [
         <p class="text-caption text-acento empty:hidden" id="modulo-titulo-error" role="alert" data-error-de="titulo"></p>
     </div>
     <div class="flex flex-none justify-end gap-4 border-t border-neutro px-8 py-5 max-sm:flex-col-reverse max-sm:px-4">
-        <button class="inline-flex cursor-pointer items-center justify-center gap-[10px] whitespace-nowrap rounded-full border-[1.5px] border-marca px-[28px] py-[14px] text-rotulo text-marca focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca"
+        <button class="inline-flex cursor-pointer items-center justify-center gap-[10px] whitespace-nowrap rounded-full border-[1.5px] border-marca boton-hover-borde px-[28px] py-[14px] text-rotulo text-marca focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca"
             type="button" data-modulo-cancelar><?= esc_html__('Cancelar', 'angelitozzz') ?></button>
         <?php get_template_part('template-parts/components/boton', null, [
             'texto'  => __('Guardar módulo', 'angelitozzz'),

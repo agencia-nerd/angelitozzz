@@ -84,7 +84,7 @@ $pastilla_normal = $pastilla . ' bg-blanco text-marca hover:bg-neutro';
                     name="q"
                     value="<?= esc_attr($buscado) ?>"
                     placeholder="<?= esc_attr($placeholder) ?>">
-                <button class="shrink-0 rounded-full bg-acento px-5 py-2.5 text-rotulo-s text-blanco transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca" type="submit">
+                <button class="shrink-0 rounded-full bg-acento boton-hover px-5 py-2.5 text-rotulo-s text-blanco focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca" type="submit">
                     <?= esc_html($boton) ?>
                 </button>
             </div>

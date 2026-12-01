@@ -37,10 +37,10 @@ if ($texto === '') {
 $link['title'] = $texto;
 
 $variantes = [
-    'frambuesa'  => 'bg-acento text-blanco focus-visible:outline-marca',
-    'verde'      => 'bg-marca text-fondo focus-visible:outline-marca',
-    'secundario' => 'border-[1.5px] border-marca text-marca focus-visible:outline-marca',
-    'claro'      => 'bg-fondo text-marca focus-visible:outline-fondo',
+    'frambuesa'  => 'bg-acento text-blanco boton-hover focus-visible:outline-marca',
+    'verde'      => 'bg-marca text-fondo boton-hover focus-visible:outline-marca',
+    'secundario' => 'border-[1.5px] border-marca text-marca boton-hover-borde focus-visible:outline-marca',
+    'claro'      => 'bg-fondo text-marca boton-hover focus-visible:outline-fondo',
 ];
 $clases = trim(implode(' ', [
     'inline-flex items-center gap-[10px] rounded-full py-[14px] pl-[28px] pr-[24px] text-rotulo whitespace-nowrap',

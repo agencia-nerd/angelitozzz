@@ -77,11 +77,11 @@ $destello = static fn(string $nombre): string => get_theme_file_uri('assets/img/
 
                 <?php if ($varias) : ?>
                     <div class="mt-5 flex justify-center gap-4">
-                        <button type="button" class="flex size-12 items-center justify-center rounded-full border-[1.5px] border-marca text-marca focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca" data-slider-anterior>
+                        <button type="button" class="flex size-12 cursor-pointer items-center justify-center rounded-full border-[1.5px] border-marca text-marca transition-colors duration-200 hover:bg-marca hover:text-fondo motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca" data-slider-anterior>
                             <span class="sr-only"><?= esc_html__('Anterior', 'angelitozzz') ?></span>
                             <svg class="size-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15.83 10H4.17M10 15.83 4.17 10 10 4.17" /></svg>
                         </button>
-                        <button type="button" class="flex size-12 items-center justify-center rounded-full border-[1.5px] border-marca text-marca focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca" data-slider-siguiente>
+                        <button type="button" class="flex size-12 cursor-pointer items-center justify-center rounded-full border-[1.5px] border-marca text-marca transition-colors duration-200 hover:bg-marca hover:text-fondo motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca" data-slider-siguiente>
                             <span class="sr-only"><?= esc_html__('Siguiente', 'angelitozzz') ?></span>
                             <svg class="size-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.17 10h11.66M10 4.17 15.83 10 10 15.83" /></svg>
                         </button>
