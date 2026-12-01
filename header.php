@@ -96,9 +96,14 @@ $cuenta_html = '<a' . ($attrs_cuenta !== '' ? $attrs_cuenta : ' class="' . esc_a
                         <?php get_template_part('template-parts/components/carrito-cuenta'); ?>
                     </a>
 
-                    <button type="button" class="flex size-[46px] items-center justify-center rounded-full border border-neutro bg-blanco text-marca focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca lg:hidden" aria-expanded="false" aria-controls="menu-movil" data-menu-toggle>
+                    <button type="button" class="group flex size-[46px] items-center justify-center rounded-full border border-neutro bg-blanco text-marca focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca lg:hidden" aria-expanded="false" aria-controls="menu-movil" data-menu-toggle>
                         <span class="sr-only"><?= esc_html__('Menú', 'angelitozzz') ?></span>
-                        <svg class="size-[22px]" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M3.67 6.42h14.66M3.67 11h14.66M3.67 15.58h14.66" /></svg>
+                        <svg class="size-[22px]" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" aria-hidden="true" focusable="false">
+                            <?php // Abierto (aria-expanded="true"): la raya de arriba y la de abajo bajan/suben al centro y giran (X); la del medio se recoge. ?>
+                            <path class="origin-[11px_11px] transition-[transform,opacity,scale] duration-300 ease-out [transform-box:view-box] group-aria-expanded:[transform:rotate(45deg)_translateY(4.58px)] motion-reduce:transition-none" d="M3.67 6.42h14.66" />
+                            <path class="origin-[11px_11px] transition-[transform,opacity,scale] duration-300 ease-out [transform-box:view-box] group-aria-expanded:scale-x-0 group-aria-expanded:opacity-0 motion-reduce:transition-none" d="M3.67 11h14.66" />
+                            <path class="origin-[11px_11px] transition-[transform,opacity,scale] duration-300 ease-out [transform-box:view-box] group-aria-expanded:[transform:rotate(-45deg)_translateY(-4.58px)] motion-reduce:transition-none" d="M3.67 15.58h14.66" />
+                        </svg>
                     </button>
                 </div>
             </div>
