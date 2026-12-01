@@ -22,16 +22,9 @@ Avance del plan de cursos: LMS a medida en el plugin `angelitozzz-cursos`, con c
     - **2026-11-30, plugin 0.18.0:** "Activa a Angelita" según el Figma 3639:1652 y botones del constructor con "Lleva a" (enlace, WhatsApp o WhatsApp coach); migración 6 (tema PR #107, plugin PR #30).
     - **2026-11-30, plugin 0.17.0 y 0.17.1:** mes gratis de Mundo por curso (migración 5) y los 22 países del celular.
     - **2026-11-27, plugin 0.13.1 a 0.13.3:** checkout por pasos, "Nombres" y "Apellidos" separados.
-- **Falta probar en el Local** (con datos de prueba: `datos-f5.php crear`):
-    - una lección con Vimeo, en un navegador con ventana (F5-e, bloque 3), y pedirle a la clienta los videos y la privacidad de Vimeo;
-    - "Activa a Angelita" dentro de una lección real con el interruptor encendido (`leccion.md`);
-    - el temario de la lección: cada módulo se pliega, el de la lección actual abre al cargar y su avance cambia al marcar (`leccion.md`);
-    - el fin del video con un archivo privado (evento `ended`, `leccion.md`);
-    - en el constructor (`admin-constructor.md`, 2026-11-29): el select "Suscripción", los tres interruptores de "Lo que incluye la primera lección" y cada aviso rojo;
-    - los países en Contacto, el modal del coach, Ajustes del sitio y el checkout (🇧🇷 +55 y 🇺🇸 +1), y las cajas, el celular, la casilla y la tarjeta de estado del formulario de Contacto (`contacto.md`, `opciones.md`);
-    - el teclado del número de documento en un celular;
+- **Falta probar en el Local** (con datos de prueba: `datos-f5.php crear`). El 2026-12-01 el usuario probó y dio por buenos: la lección con Vimeo, "Activa a Angelita" en una lección real, el temario, el constructor (select "Suscripción", interruptores y avisos), el teclado del documento en el celular, la sincronización de ACF de las descripciones de WhatsApp, el formulario de Contacto (países, cajas, celular, casilla y estado) y el fin del video con un archivo privado. Queda:
+    - pedirle a la clienta los videos y la privacidad de Vimeo (la lección con Vimeo ya la revisó el usuario con ventana, 2026-12-01);
     - los correos en Gmail y Outlook, y una compra del sandbox de punta a punta (boleta, cuenta creada, bienvenida, regalo).
-    - Comprobar en ACF que las descripciones nuevas de `opciones_contacto_whatsapp` y `_whatsapp_coach` están sincronizadas.
 - **F6, lo que queda:** la respuesta de Openpay sobre 3D Secure en su sandbox de Perú (error 1000); en producción, las credenciales reales, el webhook y la compra de $1. Hecho en el sandbox: compra, etapas, cupón, regalo, rechazos, reintento sin recargar (0.11.1), renovación manual de Angelita Pro (0.12.0) y reembolsos.
 - **F7 (cierre):** QA, auditoría de seguridad en producción y `/security-review` final, manual (wp-manual), SEO (wp-seo y Yoast), contenido real de la clienta, configuración del servidor y deploy. El detalle está en la sección F7.
 - **Datos de prueba del Local: borrados (2026-11-27).** El curso de prueba "tes" (ID 981, en la papelera, sin lecciones, inscripciones ni pedidos) se borró el 2026-12-01 con su producto (982) y su portada (983).
@@ -363,7 +356,7 @@ Plan aprobado el 2026-11-19, en 2 bloques. Decisiones del usuario: avisos del co
 Decisión del usuario (2026-11-25): los videos de las lecciones dejan Vimeo y se suben al sitio, protegidos como los PDF; los materiales aceptan más tipos que PDF; hay un apartado "Archivos privados" en `/wp-admin/`, aparte de Medios; los videos de venta de las landings pasan a ser archivos públicos de ACF. Una rama por bloque y el plan de cada uno aprobado antes.
 
 **Decisiones:**
-- **Subida:** por partes (unos 10 MB); si un archivo pasa el tope de su tipo, advertencia en rojo sin bloqueo. La web no optimiza nada, tampoco las imágenes. El video se prepara antes con HandBrake (va en el manual de la clienta).
+- **Subida:** por partes (unos 10 MB); si un archivo pasa el tope de su tipo, advertencia en rojo sin bloqueo. La web no optimiza nada, tampoco las imágenes. Al subir un video pesado, la web solo recomienda optimizarlo, sin nombrar programas (2026-12-01).
 - **Entrega:** por pedazos (HTTP Range, 206) con PHP, sin X-Sendfile.
 - **Protección:** dirección firmada por alumna, lección o curso y sesión, que vence a las 4 horas y se renueva al recargar. En cada pedido se comprueban la sesión y la inscripción. Para la alumna inscrita: sin descarga ni clic derecho, sin caché y marca de agua con su correo. Sin límite de sesiones por cuenta.
 - **Tipos:** video MP4 y WebM (solo como video de lección); materiales PDF, docx, xlsx, pptx, JPG, PNG, WebP y MP3. **Sin SVG.**
@@ -659,7 +652,7 @@ Pedido del usuario: la lista exacta de 22 países que pasó, en una sola lista c
             - 2 verificadores por candidato (fases 3 y 5).
             - En el plugin, con 9 candidatos, hicieron falta 36 agentes.
 - [ ] Revisión de seguridad final (`/security-review` de todo el plugin y las plantillas)
-- [ ] Manual de la clienta con wp-manual (incluye el administrador de cursos). También cómo preparar un video con HandBrake (MP4 H.264, 720p o 1080p, "Web Optimized"), cómo usar "Archivos privados". **Desde la F5-e (2026-11-27):** cómo pegar el enlace de Vimeo en una lección ("Enlace de Vimeo", "Video conectado") y en el video de una landing (campo de Vimeo, público), y cómo dejar cada video de los cursos en Vimeo con "Ocultar de Vimeo" y "Solo en dominios específicos" con el dominio del sitio, para que un enlace copiado no sirva fuera de la web
+- [ ] Manual de la clienta con wp-manual (incluye el administrador de cursos). También cómo usar "Archivos privados" (sin guía de HandBrake: decisión del usuario, 2026-12-01). **Desde la F5-e (2026-11-27):** cómo pegar el enlace de Vimeo en una lección ("Enlace de Vimeo", "Video conectado") y en el video de una landing (campo de Vimeo, público), y cómo dejar cada video de los cursos en Vimeo con "Ocultar de Vimeo" y "Solo en dominios específicos" con el dominio del sitio, para que un enlace copiado no sirva fuera de la web
 - [ ] Cuenta de Bárbara en producción: usuaria propia con su correo y rol administradora (no la de la agencia). Con ella entra a `/wp-admin/` (contenido) y a `/administrador/` (cursos)
 - [ ] Texto real de Términos y condiciones y de Políticas de privacidad (hoy con relleno; lo pone el usuario). En producción, crear las dos páginas y elegirlas en WooCommerce → Ajustes → Avanzado y en Ajustes → Privacidad
 - [ ] Logo del sitio en Apariencia → Personalizar → Identidad del sitio (decisión del usuario, 2026-11-17: no se carga desde `inc/acf/sitio.php`)

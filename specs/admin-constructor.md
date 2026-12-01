@@ -157,9 +157,9 @@ Datos que guarda (del plugin, no ACF; `cursos-datos.md` → `curso`): título, e
 - [x] Una portada que no es jpg, png o webp (por su contenido, no por la extensión) o que supera el tamaño no se sube
 - [x] Guardar crea o actualiza el producto de Woo oculto con los precios
 - [x] Los errores se anuncian y quedan asociados a su campo
-- Por probar (`plan/checklist-cursos.md` → "Dónde vamos" → "Falta probar en el Local"): El select "Suscripción" guarda `suscripcion` o `curso_online`, muestra "Sí" en un curso de suscripción y avisa con "Acceso ilimitado" (2026-11-29)
-- Por probar (`plan/checklist-cursos.md` → "Dónde vamos" → "Falta probar en el Local"): Los tres interruptores de "Lo que incluye la primera lección" se guardan cada uno por su cuenta, sin depender de Suscripción; al apagar uno se ocultan sus campos sin borrarse; el servidor guarda hasta 6 pasos y solo enlaces https (2026-11-29)
-- Por probar (`plan/checklist-cursos.md` → "Dónde vamos" → "Falta probar en el Local"): Cada aviso rojo aparece en su caso: ilimitado, Mundo con suscripción, Mundo sin enlace, "Activa a Angelita" sin enlace y preámbulo sin título (2026-11-29)
+- [x] El select "Suscripción" guarda `suscripcion` o `curso_online`, muestra "Sí" en un curso de suscripción y avisa con "Acceso ilimitado" (2026-11-29) (probado por el usuario, 2026-12-01)
+- [x] Los tres interruptores de "Lo que incluye la primera lección" se guardan cada uno por su cuenta, sin depender de Suscripción; al apagar uno se ocultan sus campos sin borrarse; el servidor guarda hasta 6 pasos y solo enlaces https (2026-11-29) (probado por el usuario, 2026-12-01)
+- [x] Cada aviso rojo aparece en su caso: ilimitado, Mundo con suscripción, Mundo sin enlace, "Activa a Angelita" sin enlace y preámbulo sin título (2026-11-29) (probado por el usuario, 2026-12-01)
 - [x] "Lleva a" (2026-11-30, plugin 0.18.0, probado por CDP sin guardar):
     - "Un enlace" muestra Enlace y oculta Mensaje; un WhatsApp hace lo contrario.
     - El aviso de enlace sale y se quita al escribirlo.
@@ -239,7 +239,7 @@ Contenido del diseño (ejemplo): "Módulo 1 · Bienvenida" con "Conoce a Bárbar
             - **De a uno por vez** (2026-11-25, por los procesos del hosting): en toda la página sube un archivo a la vez; los demás muestran "En espera: <nombre>" hasta su turno. Cerrar o descartar la lección cancela lo que se estaba subiendo; lo que ya terminó queda sin usar en "Archivos privados".
             - **Con video:** la portada (cuadro tomado del video) en el recuadro, "Video listo" y "<nombre> · Duración: 08:24 · se detecta sola", más "Cambiar video" (vuelve a mostrar los dos botones) y "Quitar video". Quitarlo solo lo desvincula: sigue en "Archivos privados".
             - **Advertencia de peso:** si el video pasa el tope (500 MB), la advertencia en rojo de `cursos-datos.md` → `archivos-privados`, con `role="alert"`, debajo de la barra; la subida sigue.
-            - **Recomendación de calidad:** si el video pasa de 1080p o de unos 15 MB por minuto, el aviso en ámbar de `cursos-datos.md` → `archivos-privados` (720p o 1080p con HandBrake), con `role="status"`; la subida sigue.
+            - **Recomendación de calidad:** si el video pasa de 1080p o de unos 15 MB por minuto, el aviso en ámbar de `cursos-datos.md` → `archivos-privados` (optimizarlo antes de subirlo), con `role="status"`; la subida sigue.
             - **Errores** (`role="alert"`): tipo no permitido "Ese archivo no es un video MP4 o WebM."; corte de la subida tras 3 reintentos "No pudimos terminar de subir el video. Revisa tu conexión e inténtalo de nuevo.".
         - **"Descripción de la lección":** ayuda "Es el texto que la mamá ve debajo del video. Se edita como un documento.".
             - Editor liviano con solo Negrita, Cursiva, Lista y Enlace (propuesta: Tiptap con esas 4 extensiones, instalado con pnpm), con barra crema.

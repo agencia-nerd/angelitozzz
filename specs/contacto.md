@@ -43,12 +43,12 @@
 - [x] Cumple los criterios comunes de `_shared.md`
 - [x] El título es el único `h1` de la página
 - [x] El selector de país del celular se puede cambiar, empieza en 🇵🇪 +51 y el número se guarda con su código
-- Por probar (`plan/checklist-cursos.md` → "Dónde vamos" → "Falta probar en el Local"): La lista de países tiene a Perú primero, después Latinoamérica en orden alfabético y al final Estados Unidos y España, sin títulos de grupo (la misma del checkout, `checkout.md`)
+- [x] La lista de países tiene a Perú primero, después Latinoamérica en orden alfabético y al final Estados Unidos y España, sin títulos de grupo (la misma del checkout, `checkout.md`) (probado por el usuario, 2026-12-01)
 - [x] Cada envío llega a Mailpit y queda guardado en el admin (nombre, email, celular, curso, mensaje, fecha)
 - [x] El enlace "políticas de privacidad" lleva a la página de privacidad de WordPress
-- Por probar (`plan/checklist-cursos.md` → "Dónde vamos" → "Falta probar en el Local"): Los campos son cajas como las del checkout: foco con borde y anillo de la marca, error con borde frambuesa y su mensaje con "!" (2026-11-30)
-- Por probar (`plan/checklist-cursos.md` → "Dónde vamos" → "Falta probar en el Local"): El celular es una sola caja con el selector de país a la izquierda; el foco o el error del país o del número pintan toda la caja
-- Por probar (`plan/checklist-cursos.md` → "Dónde vamos" → "Falta probar en el Local"): La casilla de privacidad se llena con la marca y muestra el check al marcarla; el estado del envío sale como tarjeta verde o frambuesa
+- [x] Los campos son cajas como las del checkout: foco con borde y anillo de la marca, error con borde frambuesa y su mensaje con "!" (2026-11-30) (probado por el usuario, 2026-12-01)
+- [x] El celular es una sola caja con el selector de país a la izquierda; el foco o el error del país o del número pintan toda la caja (probado por el usuario, 2026-12-01)
+- [x] La casilla de privacidad se llena con la marca y muestra el check al marcarla; el estado del envío sale como tarjeta verde o frambuesa (probado por el usuario, 2026-12-01)
 
 ## Sección: seccion-de-cta
 

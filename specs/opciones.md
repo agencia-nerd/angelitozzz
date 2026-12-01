@@ -73,7 +73,7 @@
 - [x] Cumple los criterios comunes de `_shared.md`
 - [x] El envío es un `<button type="submit">`, no un enlace
 - [x] Cada inscripción queda guardada y se lee en el admin (nombre, WhatsApp, edad del bebé, email, fecha)
-- Por probar (`plan/checklist-cursos.md` → "Dónde vamos" → "Falta probar en el Local"): El código de país del WhatsApp empieza en 🇵🇪 +51, sigue con Latinoamérica en orden alfabético y al final Estados Unidos y España, sin títulos de grupo (la misma lista del checkout, `checkout.md`)
+- [x] El código de país del WhatsApp empieza en 🇵🇪 +51, sigue con Latinoamérica en orden alfabético y al final Estados Unidos y España, sin títulos de grupo (la misma lista del checkout, `checkout.md`) (probado por el usuario, 2026-12-01)
 - [x] Al enviar, el modal muestra la pantalla de gracias sin recargar
 
 ## Sección: modal-coach-gracias
