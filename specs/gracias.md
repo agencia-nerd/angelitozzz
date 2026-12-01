@@ -67,7 +67,7 @@ Se verifica en la F5, con WooCommerce conectado:
     - `boton` frambuesa con flecha "Copiar código" (`<button type="button">`): copia el código al portapapeles y avisa "Código copiado" en una región `aria-live="polite"`; el texto del botón vuelve a "Copiar código" a los 2 segundos. Sin la API del portapapeles (sitio sin https, como el Local) copia con el método clásico del navegador (F5-c); sin JavaScript, el código se puede seleccionar a mano.
     - Nota (`--text-nota`, `--color-tinta-suave`): "El código es válido por 6 meses desde la compra. El acceso al curso empieza el día del canje.".
     - Pago pendiente o fallido: no se muestra (el código aún no existe).
-    - El mismo código llega en el correo del pedido (F5).
+    - El mismo código llega a quien compra en un correo aparte, "Código de regalo", uno por regalo (plugin 0.19.0, `correos.md` → 3; antes iba dentro del correo del pedido).
     - Móvil (propuesta): como `confirmacion`; el código va siempre en una línea, sin partirse: con el formato `ANGZ-XXXX-XXXX-XXXX` (plugin 0.7.4) la letra baja con el ancho de la pantalla (`min(28px, 5,2vw)`, unos 20 px a 390 px de ancho) y el padding lateral pasa a 16 px (2026-11-24).
 - **Indicaciones del diseño:**
     - nota: cuando alguien regala el curso.
@@ -95,7 +95,7 @@ Verificado en la F5-c (2026-11-19, en el Local):
 - **Destino:** `template-parts/components/banner-mundo.php`
 - **Grupo:** ninguno
 - **Skill:** wp-helper
-- **Comportamiento:** componente `banner-mundo` con `variante` `confirmacion` y el título "Espera — hay algo más esperándote" (`h2`); el texto, el pie, el botón y el enlace salen del curso (`_angelitozzz_mundo`, desde el 2026-11-30), y el enlace abre en pestaña nueva con `angelitozzz_link`. Se muestra solo si el pedido está pagado y tiene al menos un curso que no es regalo y que incluye el mes gratis con enlace (el interruptor `mes_mundo` del constructor, que decide Bárbara; decisión del usuario, 2026-11-19). Un bloque por cada enlace distinto con `angelitozzz_cursos_mundo_de_pedido()`: si varios cursos comparten el enlace, un solo bloque con los textos del primero (decisión del usuario, 2026-11-30). Quien recibe un regalo ve el banner en su primera lección (`leccion.md`). El correo del pedido lleva el mismo bloque con la misma regla (`inc/woocommerce/correos.php`). Un curso sin enlace no da bloque. Ancho igual al de las tarjetas (720 px). Móvil: el del componente.
+- **Comportamiento:** componente `banner-mundo` con `variante` `confirmacion` y el título "Espera — hay algo más esperándote" (`h2`); el texto, el pie, el botón y el enlace salen del curso (`_angelitozzz_mundo`, desde el 2026-11-30), y el enlace abre en pestaña nueva con `angelitozzz_link`. Se muestra solo si el pedido está pagado y tiene al menos un curso que no es regalo y que incluye el mes gratis con enlace (el interruptor `mes_mundo` del constructor, que decide Bárbara; decisión del usuario, 2026-11-19). Un bloque por cada enlace distinto con `angelitozzz_cursos_mundo_de_pedido()`: si varios cursos comparten el enlace, un solo bloque con los textos del primero (decisión del usuario, 2026-11-30). Quien recibe un regalo ve el banner en su primera lección (`leccion.md`). El correo del pedido (la boleta, `correos.md` → 1) lleva el mismo bloque con la misma regla, después del botón "Ver mi pedido" (`inc/woocommerce/correos.php`). Un curso sin enlace no da bloque. Ancho igual al de las tarjetas (720 px). Móvil: el del componente.
 - **Estado:** aplicado
 
 **Campos ACF**

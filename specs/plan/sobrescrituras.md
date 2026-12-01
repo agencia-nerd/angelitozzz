@@ -30,6 +30,15 @@ Reglas:
 | `woocommerce/checkout/review-order.php` | `woocommerce/templates/checkout/review-order.php` | 11.2.2 | Resumen con el componente `resumen-compra` | conectada (F5-b) |
 | `woocommerce/checkout/form-coupon.php` | `woocommerce/templates/checkout/form-coupon.php` | 9.8.0 | Cupón como formulario aparte en la columna derecha, siempre visible | conectada (F5-b) |
 | `woocommerce/checkout/thankyou.php` | `woocommerce/templates/checkout/thankyou.php` | 11.2.0 | Gracias: confirmación, regalo listo y banner de Mundo (`gracias.md`) | conectada (F5-b) |
+| `woocommerce/emails/email-header.php` | `woocommerce/templates/emails/email-header.php` | 10.7.0 | Caja de todos los correos: logo sobre crema y banda del título según el correo (`correos.md` → "Estructura común") | conectada (correos, 2026-12-01) |
+| `woocommerce/emails/email-footer.php` | `woocommerce/templates/emails/email-footer.php` | 10.4.0 | Pie verde con el texto del pie, el WhatsApp de Ajustes del sitio y, en los de compra, por qué le llegó | conectada (correos, 2026-12-01) |
+| `woocommerce/emails/customer-processing-order.php` | `woocommerce/templates/emails/customer-processing-order.php` | 10.4.0 | Boleta: título con el nombre, pedido, fecha y texto según lo comprado (`correos.md` → 1) | conectada (correos, 2026-12-01) |
+| `woocommerce/emails/customer-completed-order.php` | `woocommerce/templates/emails/customer-completed-order.php` | 10.4.0 | Boleta, igual que la de "Procesando" | conectada (correos, 2026-12-01) |
+| `woocommerce/emails/email-order-details.php` | `woocommerce/templates/emails/email-order-details.php` | 11.2.0 | Resumen en tarjeta crema: cursos, subtotal, descuento, total y método de pago al final (todos los correos de pedido) | conectada (correos, 2026-12-01) |
+| `woocommerce/emails/email-addresses.php` | `woocommerce/templates/emails/email-addresses.php` | 11.3.0 | "Datos de facturación": nombre, correo, documento y celular con su código | conectada (correos, 2026-12-01) |
+| `woocommerce/emails/customer-new-account.php` | `woocommerce/templates/emails/customer-new-account.php` | 10.9.0 | Cuenta creada (`correos.md` → 4) | conectada (correos, 2026-12-01) |
+
+Los estilos de los correos no sobrescriben `email-styles.php`: se suman con el filtro `woocommerce_email_styles` (`inc/correos.php`), que también pinta las plantillas de correo del plugin `angelitozzz-cursos` (clases `az-*`). Las versiones de texto plano de Woo no se sobrescriben: salen con sus textos.
 
 ## Ajustes a plugins de terceros sin tocar sus archivos
 

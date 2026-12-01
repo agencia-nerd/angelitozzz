@@ -3,7 +3,8 @@
 - **Resumen:** Los 10 correos que el sitio manda a la clienta (compra, cursos, cuenta y formularios), con el diseño de Figma. Este archivo mapea cada uno: qué lo dispara, quién lo envía hoy, qué falta y qué hay que decidir. No es una página: no tiene plantilla de página ni grupo ACF.
 - **Fuente:** `figma:correos` (enlaces en `specs/figma/enlaces/correos.md`). Frames de 600 px de ancho, sin versión móvil (en el móvil el correo se encoge al ancho de la pantalla).
 - **Analizado:** 2026-11-30, con capturas de los 10 frames y el código del tema y del plugin 0.18.0.
-- **Estado:** pendiente (por revisar: hay decisiones abiertas al final)
+- **Aplicado:** 2026-12-01, tema y plugin 0.19.0. Lo que cambió respecto del análisis está en "Cómo quedó", al final.
+- **Estado:** aplicado
 
 ## Checklist
 
@@ -22,17 +23,19 @@
 
 Avance de cada correo:
 
-- [ ] 0. Estructura común (cabecera, pie, estilos) en `woocommerce/emails/`
-- [ ] 1. Boleta de compra
-- [ ] 2. Bienvenida al curso
-- [ ] 3. Código de regalo
-- [ ] 4. Cuenta creada
-- [ ] 5. Restablecer contraseña
-- [ ] 6. Contraseña actualizada
-- [ ] 7. Curso completado
-- [ ] 8. Acceso por vencer
-- [ ] 9. Recibimos tu mensaje (Contacto)
-- [ ] 10. Suscripción al blog
+- [x] 0. Estructura común (cabecera, pie, estilos) en `woocommerce/emails/`
+- [x] 1. Boleta de compra
+- [x] 2. Bienvenida al curso
+- [x] 3. Código de regalo
+- [x] 4. Cuenta creada
+- [x] 5. Restablecer contraseña
+- [x] 6. Contraseña actualizada
+- [x] 7. Curso completado
+- [x] 8. Acceso por vencer
+- [x] 9. Recibimos tu mensaje (Contacto)
+- [x] 10. Suscripción al blog
+- [ ] Revisar en Gmail y Outlook reales (en el Local solo se vio en Mailpit y en Chrome)
+- [ ] Una compra real en el sandbox: boleta, cuenta creada, bienvenida y, con regalo, el código
 
 ## Estructura común
 
@@ -171,6 +174,55 @@ Tomadas (usuario, 2026-11-30):
 - **Angelita Pro:** la renovación es manual. El aviso de 7 días antes usa el diseño de "Acceso por vencer" con el botón "Renovar"; el aviso cuando ya venció ("Tu acceso venció", hasta 3 días después) usa la misma caja.
 - **Boleta, fila del celular:** igual que las demás filas (sin fondo rosa ni negrita).
 
-Abiertas:
+- **Curso completado:** para todo curso con lecciones, sea del tipo que sea (todo genérico); un curso sin lecciones no lo manda.
+- **Acceso por vencer:** genérico. Todo curso con fecha de vencimiento avisa 7 días antes. Si el curso se puede renovar, el botón es "Renovar" y también se avisa al vencer; si no, el botón es "Ir a mi curso", con la tarjeta de Mundo, y solo se avisa antes.
 
-1. **Curso completado:** ¿también para Angelita Pro y asesorías? Propuesta: para todo curso con lecciones (online y Angelita Pro); las asesorías no tienen lecciones que completar.
+## Cómo se implementa (plan aprobado el 2026-11-30)
+
+- **Plugin `angelitozzz-cursos` (0.19.0):** decide cuándo se manda cada correo y con qué datos. Bienvenida, código de regalo, contraseña actualizada, curso completado y acceso por vencer son correos de WooCommerce (clases `WC_Email`, `includes/correos/`), con plantillas en `templates/emails/` del plugin que usan clases de estilo (`az-*`) sin colores propios. Bárbara los ve en WooCommerce → Ajustes → Correos (asunto, encabezado y contenido adicional).
+- **Tema:** la caja y los colores. `woocommerce/emails/` sobrescribe la cabecera, el pie, los estilos (que pintan las clases `az-*`), la boleta (pedido en proceso y completado) y la cuenta nueva. Las respuestas de contacto y newsletter salen de `inc/correos.php` con vistas en `template-parts/correos/`.
+- **Regalo:** el botón "Canjear mi regalo" va a `/canjear-regalo/` sin el código en la URL: el plugin nunca pone el código en una URL (`regalos.php`), así que la persona lo copia del correo.
+
+## Cómo quedó (2026-12-01)
+
+Cambios respecto del análisis y del plan:
+
+- **Estilos:** no se sobrescribe `email-styles.php`. Los estilos de la marca se suman a los de Woo con el filtro `woocommerce_email_styles` (`inc/correos.php`), que también pinta las plantillas del plugin.
+- **Banda del título:** las decoraciones van en una fila arriba del título (destello a la izquierda y luna a la derecha; en el regalo, estrella dorada y destello). Los clientes de correo no permiten superponerlas al título como en Figma. La bienvenida suma la estrella rosa abajo a la derecha. Los PNG de `assets/img/correos/` tienen fondo transparente y van a 2x. No pasan por img-webp.
+- **Logo:** el de los ajustes de correo de Woo; si no hay, el de Personalizar si es PNG o JPG (hoy lo es); si no, `assets/img/correos/correo-logo.png`.
+- **Pie:** usa el "Texto del pie" de WooCommerce → Ajustes → Correos. Mientras siga el de fábrica, sale "Angelitozzz · Soluciones de sueño infantil". El WhatsApp sale de `opciones_contacto_whatsapp` como enlace. La línea "Recibiste este correo porque realizaste una compra en <dominio>" sale en los correos de pedido a la clienta, en la bienvenida y en el regalo.
+- **Boleta:**
+    - El título es "¡Gracias por tu compra, <nombre>!" dentro del cuerpo. El "Encabezado" de los ajustes de Woo no se usa.
+    - El texto cambia si hay más de un curso, si el pedido es solo de regalos o si es mixto.
+    - El método de pago es el título de la pasarela.
+    - "Total" pasa a "Total pagado" para la clienta.
+    - El "×1" de la cantidad no se muestra.
+    - El "contenido adicional" de fábrica de Woo no sale (si se escribe uno, sí).
+    - Las versiones de texto plano de Woo no se sobrescriben.
+    - El resumen y la facturación son los mismos en todos los correos de pedido. Los del equipo conservan "Resumen del pedido" con el número y el enlace al pedido.
+- **Cuenta creada:** el asunto es "Tu cuenta en Angelitozzz está lista" y el título "¡Tu cuenta está lista!", mientras no se cambien en los ajustes de Woo.
+- **Correos del plugin:** son 8 en WooCommerce → Ajustes → Correos.
+    - Los de las fichas 2, 3, 5, 6, 7 y 8; "Acceso vencido" es uno aparte de "Acceso por vencer", para que cada uno tenga su asunto.
+    - Uno nuevo, "Confirmar el correo nuevo", que antes salía en texto plano.
+    - Los 8 tienen la casilla "Activar", marcada por defecto, como los correos de Woo (decisión del usuario, 2026-12-01: si alguien del equipo desactiva uno, es su decisión). Si se desactiva "Restablecer contraseña", sale el texto plano de WordPress y recuperar la contraseña sigue funcionando. Si se desactiva "Código de regalo", el código solo se ve en la página de gracias. Si se desactiva "Confirmar el correo nuevo", el cambio de correo no se completa.
+    - La vista previa de los ajustes de Woo usa datos de ejemplo.
+- **Bienvenida:**
+    - Espera a que termine el cambio de estado del pedido, así la boleta llega antes.
+    - Sale solo en la primera inscripción de esa alumna en ese curso: no al renovar ni al volver a comprar después de vencer.
+    - Al canjear un regalo, llega a quien lo canjea.
+    - El paso 3 de "Cómo empezar" quedó genérico: "Avanza a tu ritmo: tu progreso se guarda en cada lección.".
+    - La firma lleva la foto de Bárbara: la pone el tema con el filtro `angelitozzz_cursos_correo_firma`.
+- **Código de regalo:** "Válido por N meses" sale de `ANGELITOZZZ_CURSOS_REGALO_MESES` (6).
+- **Restablecer y confirmar el correo nuevo:** llevan además el enlace escrito debajo del botón ("Si el botón no funciona…"), por si el cliente de correo bloquea el botón.
+- **Contraseña actualizada:** se quitó el aviso de WordPress al administrador por cada contraseña recuperada.
+- **Curso completado:** sale una vez por curso (meta `_angelitozzz_completado_aviso`), aunque desmarque y vuelva a marcar. Si el curso no vence, la tarjeta dice "tu acceso no vence".
+- **Contacto:** el saludo usa solo el primer nombre, sin puntos, para que no se pueda escribir un dominio. Cada dirección recibe una sola respuesta cada 12 horas (transitorio `angelitozzz_ar_<md5>`); lo mismo vale para el newsletter.
+- **Newsletter:** "Leer el último artículo" lleva a la entrada más reciente; sin entradas, a la página del blog.
+
+Verificación (2026-12-01, en el Local):
+
+- Plugin: 286 pruebas (12 nuevas en `tests/test-correos.php`) y PHPCS en 0.
+- Tema: `php -l` y `check.mjs` de wp-woocommerce sin errores ni avisos.
+- Los 12 correos llegaron a Mailpit.
+- `cdp-formularios.mjs` pasa y las dos respuestas llegan a Mailpit.
+- Capturas en Chrome comparadas con Figma.

@@ -13,7 +13,12 @@ Avance del plan de cursos: LMS a medida en el plugin `angelitozzz-cursos`, con c
 - **2026-11-27, rediseño del checkout por pasos** (tema) **y plugin 0.13.2 y 0.13.3** (etiquetas sin dos puntos, mensajes sin "Facturación" y los 20 países del celular, iguales a los formularios del sitio): login en tarjeta fija, tarjetas "1 · Tus datos" y "2 · Pago", columna derecha fija, errores bajo cada campo, avisos de Woo con estilo y Openpay con el aspecto del sitio (`specs/checkout.md`). Probado por CDP y por el usuario en el sandbox (pago, rechazo y nuevo pago sin recargar). Falta probar en un celular el teclado del número de documento.
 - **`check.mjs`:** design-import 1.41.0 marca 6 avisos en `_shared.md` (componentes como `testimonios-slider`). Ya estaban antes de la auditoría y están por revisar. Con la versión anterior daba 0.
 - **Datos de prueba del Local: borrados (2026-11-27).** Antes, `cdp-renovar.mjs` pasó entero con una alumna nueva (`renovar`). Después se borraron `renovar-borrar`, `tienda-borrar` (con los pedidos de los productos de prueba, también los de la cuenta del usuario), `borrar` y el curso 1386 que dejó `cdp-constructor.mjs` (lección, producto, portada y 5 archivos privados), y la copia `app/public/zz-datos-f5.php`. Comprobado: sin usuarias `@angelitozzz.local`, sin opciones `angelitozzz_prueba*`, sin productos "(prueba)", pedidos, archivos privados ni inscripciones. Queda un curso en borrador "tes" (ID 981) que no es de los scripts: decidir si se borra antes de migrar la base.
-- **2026-11-30, plugin 0.18.0: "Activa a Angelita" según el Figma 3639:1652 y botones con "Lleva a"** (pendiente de commit del usuario; tema `feat/activa-angelita-figma`, plugin `feat/botones-lleva-a`).
+- **2026-12-01, plugin 0.19.0: los 10 correos con el diseño de Figma** (`specs/correos.md`; pendiente de commit del usuario).
+    - **Tema:** la caja de todos los correos (`woocommerce/emails/` y `inc/correos.php`), la boleta, la cuenta creada y las respuestas de contacto y newsletter.
+    - **Plugin:** 8 correos de WooCommerce (`includes/correos.php`): bienvenida, código de regalo aparte, contraseña actualizada, curso completado, acceso por vencer y vencido (para todo curso que vence), restablecer y confirmar el correo nuevo.
+    - **Verificación:** 286 pruebas, PHPCS en 0 y `check.mjs` de wp-woocommerce sin avisos. Los 12 correos llegaron a Mailpit y `cdp-formularios.mjs` pasa.
+    - **Falta:** verlos en Gmail y Outlook, y una compra del sandbox de punta a punta (F7 → QA).
+- **2026-11-30, plugin 0.18.0: "Activa a Angelita" según el Figma 3639:1652 y botones con "Lleva a"** (el usuario ya lo subió: tema PR #107, plugin PR #30).
     - El bloque nuevo tiene ícono de WhatsApp, título, texto, botón claro, enlace secundario subrayado y nota en cursiva (`leccion.md` → `activacion`). Ya no usa `banner-tarjeta`.
     - Cada botón del constructor (el de Mundo y los dos de "Activa a Angelita") tiene "Lleva a": un enlace, el WhatsApp o el WhatsApp coach de Ajustes del sitio, más un mensaje opcional.
         - Por defecto, el botón principal de "Activa a Angelita" va al WhatsApp y el secundario al coach. Mundo sigue con su enlace de nas.io.
@@ -673,7 +678,7 @@ Pedido del usuario: la lista exacta de 22 países que pasó, en una sola lista c
 - [ ] Logo del sitio en Apariencia → Personalizar → Identidad del sitio (decisión del usuario, 2026-11-17: no se carga desde `inc/acf/sitio.php`)
 - [ ] Enlace del mes gratis en Mundo (nas.io) **en cada curso con el mes gratis**, desde el constructor (plugin 0.17.0; antes estaba en Ajustes del sitio). Ajustes del sitio: número de WhatsApp y URLs de las redes de la clienta; cursos de cada solución en `solucion_compra_cursos` (en las etapas, también el de cada etapa). También la URL de Instagram del botón "Síguenos" de Inicio (`home_seccion_instagram_boton`, hoy con `#`, pendiente)
 - [ ] Nota del hero de Angelita Pro: hoy dice "7 días de prueba completa", pero los 7 días son la garantía de devolución (F6, 2026-11-26). Bárbara la cambia en el admin, por ejemplo a "7 días de garantía"
-- [ ] Color de los correos: WooCommerce → Ajustes → Correos sigue con el morado de Woo (se vio en el aviso de renovación, 2026-11-26). Poner los colores de la marca (p. ej. base `#234549`)
+- [x] Color de los correos: WooCommerce → Ajustes → Correos sigue con el morado de Woo (se vio en el aviso de renovación, 2026-11-26). Poner los colores de la marca (p. ej. base `#234549`) Hecho (2026-12-01) con los correos de Figma: la caja del tema (`woocommerce/emails/`, `inc/correos.php`) pinta todos los correos de Woo y del plugin con la marca, sin depender de los colores de los ajustes (`specs/correos.md`).
 - [x] Fluent SMTP instalado y activo en el Local (2026-11-25). En el Local los correos los recibe Mailpit
 - [ ] Fluent SMTP en producción: configurar su conexión (las claves van en su pantalla, no en el repo) y mandar un correo de prueba (pedido, regalo, recuperar contraseña y formularios)
 - [ ] Yoast SEO (más adelante, decisión del usuario, 2026-11-25)
@@ -723,5 +728,6 @@ Las herramientas para probar en el Local (datos de prueba, pruebas en Chrome y c
   En producción, además, que la caché del hosting no sirva una de esas páginas desde caché.
 - [ ] Constructor: una alumna no puede usar la API ni ver el administrador
 - [ ] Avance y materiales en la lección; banner de Mundo solo en la primera lección
-- [ ] Correo de pedido con el bloque de Mundo y sin él (regalo) (2026-11-19 en el Local: ok)
+- [ ] Correo de pedido (la boleta, `correos.md` → 1) con el bloque de Mundo y sin él; el código de cada regalo llega en su correo aparte (2026-12-01 en el Local, por CLI y Mailpit: ok)
+- [ ] Correos de cursos en una compra real del sandbox: boleta, cuenta creada y bienvenida (en ese orden); regalo; canje; curso completado; acceso por vencer de un curso online y de Angelita Pro. Y un correo de cada tipo visto en Gmail y en Outlook
 - [ ] Prueba de actualización: Woo y Openpay actualizados en el Local, plantillas al día en Woo → Estado y en `specs/plan/sobrescrituras.md`
