@@ -12,7 +12,8 @@
  *
  * El original (templates/checkout/form-login.php) imprime woocommerce_login_form() (templates/global/form-login.php):
  * aquí va ese formulario con el diseño y sus ganchos woocommerce_login_form_start, woocommerce_login_form y
- * woocommerce_login_form_end, el nonce woocommerce-login y el botón `login`.
+ * woocommerce_login_form_end, el nonce woocommerce-login y el botón `login`. El título pasa por el filtro
+ * woocommerce_checkout_login_message, como el aviso "Returning customer?" del original.
  *
  * @see https://woocommerce.com/document/template-structure/
  * @package Angelitozzz
@@ -32,7 +33,7 @@ $entrada   = 'input-text campo-caja__control';
 ?>
 <section data-checkout-paso="cuenta" class="flex flex-col gap-5 rounded-[12px] border border-[#bcb28a] bg-blanco/60 p-8 max-md:p-5" aria-labelledby="<?= esc_attr($id_titulo) ?>">
     <div class="flex flex-col gap-1">
-        <h2 id="<?= esc_attr($id_titulo) ?>" class="text-h5 text-marca"><?= esc_html__('¿Ya tienes cuenta?', 'angelitozzz') ?></h2>
+        <h2 id="<?= esc_attr($id_titulo) ?>" class="text-h5 text-marca"><?= wp_kses_post(apply_filters('woocommerce_checkout_login_message', esc_html__('¿Ya tienes cuenta?', 'angelitozzz'))) ?></h2>
         <p class="text-cuerpo-s text-tinta-suave"><?= esc_html__('Inicia sesión y tus datos se completan solos.', 'angelitozzz') ?></p>
     </div>
 

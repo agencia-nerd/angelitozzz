@@ -40,11 +40,18 @@ $carrito = WC()->cart;
         $product_name   = apply_filters('woocommerce_cart_item_name', $cart_item_name, $cart_item, $cart_item_key);
         $regalo         = function_exists('angelitozzz_cursos_linea_carrito_es_regalo') && angelitozzz_cursos_linea_carrito_es_regalo($cart_item);
 
+        // Cantidad del original: el diseño no la muestra (cada curso se vende una vez), salvo que sea más de 1
+        // o que un plugin cambie el texto por defecto.
+        $cantidad_defecto = ' <strong class="product-quantity">' . sprintf('&times;&nbsp;%s', esc_html($cart_item['quantity'])) . '</strong>';
+        $cantidad         = (string) apply_filters('woocommerce_checkout_cart_item_quantity', $cantidad_defecto, $cart_item, $cart_item_key);
+
         $items[] = [
-            'tipo'   => $regalo ? __('Curso de regalo', 'angelitozzz') : __('Curso', 'angelitozzz'),
+            'tipo'     => $regalo ? __('Curso de regalo', 'angelitozzz') : __('Curso', 'angelitozzz'),
             // El componente escapa el nombre: sin el HTML que pueda traer el filtro (enlaces).
-            'nombre' => wp_strip_all_tags((string) $product_name),
-            'precio' => (string) apply_filters('woocommerce_cart_item_subtotal', $carrito->get_product_subtotal($_product, $cart_item['quantity']), $cart_item, $cart_item_key),
+            'nombre'   => wp_strip_all_tags((string) $product_name),
+            'precio'   => (string) apply_filters('woocommerce_cart_item_subtotal', $carrito->get_product_subtotal($_product, $cart_item['quantity']), $cart_item, $cart_item_key),
+            'clase'    => (string) apply_filters('woocommerce_cart_item_class', 'cart_item', $cart_item, $cart_item_key),
+            'cantidad' => ($cantidad !== $cantidad_defecto || $cart_item['quantity'] > 1) ? $cantidad : '',
         ];
     }
 
