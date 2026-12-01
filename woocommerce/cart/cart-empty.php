@@ -6,7 +6,8 @@
  * Sobrescribe woocommerce/templates/cart/cart-empty.php. Conserva woocommerce_cart_is_empty (también imprime
  * los avisos, p. ej. "se quitó el curso"); su mensaje por defecto (wc_empty_cart_message) lo quita
  * inc/woocommerce/plantillas.php para que no salga dos veces. El botón "Volver a la tienda" del original lo
- * reemplaza el del diseño, con la misma URL filtrada: inc/tienda.php la manda a Soluciones de sueño.
+ * reemplaza el del diseño, con la misma URL y el mismo texto filtrados (woocommerce_return_to_shop_redirect y
+ * woocommerce_return_to_shop_text): inc/tienda.php manda la URL a Soluciones de sueño.
  * La plantilla no imprime <main>: lo pone la página.
  *
  * @see     https://woocommerce.com/document/template-structure/
@@ -26,7 +27,7 @@ defined('ABSPATH') || exit;
         <?php get_template_part('template-parts/components/boton', null, [
             'enlace'   => [
                 'url'   => apply_filters('woocommerce_return_to_shop_redirect', wc_get_page_permalink('shop')),
-                'title' => __('Ver soluciones de sueño', 'angelitozzz'),
+                'title' => apply_filters('woocommerce_return_to_shop_text', __('Ver soluciones de sueño', 'angelitozzz')),
             ],
             'variante' => 'frambuesa',
             'clase'    => 'max-md:justify-center',

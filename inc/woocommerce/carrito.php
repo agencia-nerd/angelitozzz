@@ -51,7 +51,7 @@ function angelitozzz_carrito_items(): array
 
 /**
  * Subtotal del drawer: productos más los cargos del carrito (el descuento por etapas es un cargo negativo,
- * inc/woocommerce/descuentos.php). Los cupones se ven en el carrito y en el checkout.
+ * el plugin angelitozzz-cursos, includes/descuentos.php, con la escala de inc/woocommerce/descuentos.php). Los cupones se ven en el carrito y en el checkout.
  */
 function angelitozzz_carrito_subtotal(): string
 {

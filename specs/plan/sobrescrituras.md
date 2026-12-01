@@ -21,14 +21,14 @@ Reglas:
 | Archivo del tema | Original | Versión del original | Motivo | Estado |
 | --- | --- | --- | --- | --- |
 | `woocommerce/cart/cart.php` | `woocommerce/templates/cart/cart.php` | 11.3.0 | Carrito del diseño: filas con papelera, sin cantidad, y `resumen-compra` (`carrito.md`) | conectada (F5-b) |
-| `woocommerce/cart/cart-empty.php` | `woocommerce/templates/cart/cart-empty.php` | 7.0.1 | Carrito vacío con botón a Soluciones de sueño | conectada (F5-b) |
+| `woocommerce/cart/cart-empty.php` | `woocommerce/templates/cart/cart-empty.php` | 7.0.1 | Carrito vacío con botón a Soluciones de sueño. El texto del botón pasa por `woocommerce_return_to_shop_text` y la URL por `woocommerce_return_to_shop_redirect` (2026-12-01) | conectada (F5-b) |
 | `woocommerce/checkout/form-checkout.php` | `woocommerce/templates/checkout/form-checkout.php` | 9.4.0 | Dos columnas del diseño; "Pagar ahora" en la columna derecha con `form=` (`checkout.md`) | conectada (F5-b) |
 | `woocommerce/checkout/form-login.php` | `woocommerce/templates/checkout/form-login.php` | 10.0.0 | "Iniciar sesión" siempre visible, no plegado | conectada (F5-b) |
 | `woocommerce/checkout/form-billing.php` | `woocommerce/templates/checkout/form-billing.php` | 3.6.0 | Solo los campos del diseño, subrayados (los define el plugin `angelitozzz-cursos`); correo y contraseña sin sesión | conectada (F5-b) |
 | `woocommerce/checkout/payment.php` | `woocommerce/templates/checkout/payment.php` | 10.9.0 | Caja "Método de pago" con los logos de tarjetas; términos, nonce y ganchos del botón dentro de `#payment` | conectada (F5-b) |
 | `woocommerce/checkout/terms.php` | `woocommerce/templates/checkout/terms.php` | 3.4.0 | Texto de privacidad y casilla de términos con el estilo del diseño (los textos son los de Woo) | conectada (F5-b) |
 | `woocommerce/checkout/review-order.php` | `woocommerce/templates/checkout/review-order.php` | 11.2.2 | Resumen con el componente `resumen-compra` | conectada (F5-b) |
-| `woocommerce/checkout/form-coupon.php` | `woocommerce/templates/checkout/form-coupon.php` | 9.8.0 | Cupón como formulario aparte en la columna derecha, siempre visible | conectada (F5-b) |
+| `woocommerce/checkout/form-coupon.php` | `woocommerce/templates/checkout/form-coupon.php` | 9.8.0 | Cupón como formulario aparte en la columna derecha, siempre visible. Sin el aviso plegado del original; su filtro `woocommerce_checkout_coupon_message` se conserva en el texto de la etiqueta (por defecto "Código de descuento", 2026-12-01) | conectada (F5-b) |
 | `woocommerce/checkout/thankyou.php` | `woocommerce/templates/checkout/thankyou.php` | 11.2.0 | Gracias: confirmación, regalo listo y banner de Mundo (`gracias.md`) | conectada (F5-b) |
 | `woocommerce/emails/email-header.php` | `woocommerce/templates/emails/email-header.php` | 10.7.0 | Caja de todos los correos: logo sobre crema y banda del título según el correo (`correos.md` → "Estructura común") | conectada (correos, 2026-12-01) |
 | `woocommerce/emails/email-footer.php` | `woocommerce/templates/emails/email-footer.php` | 10.4.0 | Pie verde con el texto del pie, el WhatsApp de Ajustes del sitio y, en los de compra, por qué le llegó | conectada (correos, 2026-12-01) |

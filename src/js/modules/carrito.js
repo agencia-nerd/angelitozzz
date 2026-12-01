@@ -111,8 +111,9 @@ async function aplicarCupon(formulario) {
     if (boton) boton.disabled = true;
     try {
         const html = await (await enviar('apply_coupon', { security: formulario.dataset.seguridad, coupon_code: codigo })).text();
-        const avisos = document.createElement('div');
-        avisos.innerHTML = html; // Avisos de Woo (wc_print_notices): solo se lee su texto.
+        // Avisos de Woo (wc_print_notices): solo se lee su texto. DOMParser arma un documento inerte (no corre
+        // scripts ni carga imágenes), a diferencia de innerHTML en un elemento de la página.
+        const avisos = new DOMParser().parseFromString(html, 'text/html').body;
         if (mensaje) mensaje.textContent = avisos.textContent.replace(/\s+/g, ' ').trim();
         await refrescar();
     } catch (error) {
