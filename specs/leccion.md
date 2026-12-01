@@ -6,7 +6,7 @@
 - **Tipo:** detalle
 - **Contenido:** leccion
 - **Secciones (en orden):** cabecera, temario, mensaje-angelita-pro, video, banner-mundo, pestanas, activacion
-- **Skills usadas:** wp-helper (imágenes y enlaces), wp-accordion (temario en móvil). Datos y acceso del plugin `angelitozzz-cursos` (`cursos-datos.md`)
+- **Skills usadas:** wp-helper (imágenes y enlaces), wp-accordion (temario en móvil y módulos plegables). Datos y acceso del plugin `angelitozzz-cursos` (`cursos-datos.md`)
 - **Grupo ACF:** ninguno
 - **Ubicación:** tipo de contenido = leccion
 - **Padre:** ninguno
@@ -76,16 +76,18 @@
 ## Sección: temario
 
 - **Origen:** `specs/figma/lectura/leccion/seccion-entera.ref.txt` (temario 4176:27857)
-- **Destino:** `template-parts/pages/leccion/temario.php`, `template-parts/accordions/leccion-temario.php`
+- **Destino:** `template-parts/pages/leccion/temario.php`, `template-parts/pages/leccion/modulo.php`, `template-parts/accordions/leccion-modulos.php`, `template-parts/accordions/leccion-temario.php`
 - **Grupo:** ninguno
 - **Skill:** wp-accordion
 - **Comportamiento:** columna izquierda de 458 px (60 px de separación con el contenido).
     - **Encabezado:** ícono de libros y "Contenido del curso" (`h2`, verde).
     - **Módulos:** cada uno con su cabecera verde (título en blanco, `--text-h5`, 50 px, radio 15) y debajo sus lecciones en orden. El diseño tiene un solo módulo con el nombre del curso.
+    - **Módulos plegables (propuesta, 2026-11-30):** cada módulo con título es un `<details>` de wp-accordion (`leccion-modulos`): la cabecera verde es el `summary`, con un `h3` y un chevron blanco. Al cargar solo está abierto el módulo de la lección actual (o el único, si el curso tiene uno); se pueden abrir varios a la vez. Con más de un módulo, la cabecera del módulo actual lleva un aro `#9ec0c0`. Las lecciones sin módulo van como lista suelta.
+    - **Avance del módulo (propuesta):** con acceso, junto al chevron va "completadas/total" (`3/12`), decorativo (`aria-hidden`: el estado de cada lección ya se lee en su fila). "Marcar como completo" lo actualiza sin recargar en las dos copias del temario.
     - **Fila de lección** (50 px, enlace a la lección): ícono de video, título cortado con "…" (el título completo va en `title` y es el texto del enlace), duración (`m:ss`, de `_angelitozzz_duracion`) y círculo de estado de 24 px:
         - completada: check relleno `#9cb09d`;
         - pendiente: círculo vacío con borde `#9ec0c0`;
-        - actual: fondo `#fafeff`, título verde y `aria-current="page"`.
+        - actual: fondo `#fafeff`, título verde en seminegrita, borde `#9ec0c0` y barra verde de 4 px a la izquierda (propuesta, 2026-11-30), y `aria-current="page"`.
     - **Al final:** los materiales del curso ("PDF Recién Nacidos Go"), con el ícono de su tipo y el de descarga, sin duración ni check. Son direcciones firmadas (`cursos-datos.md` → `acceso`). Desde el 2026-11-25 pueden ser de cualquier tipo de material, no solo PDF. El ícono lo elige `angelitozzz_icono_material()` (`inc/leccion.php`) por la clase y la extensión del material: documento (PDF y Word, el `pdf.svg` del diseño), hoja (Excel), presentación (PowerPoint), imagen o audio; los cuatro últimos son propuesta (`assets/img/leccion/tipo-*.svg`, el mismo círculo del diseño).
     - **Sin compra** (vista previa, propuesta): las lecciones que no son de vista previa se muestran con un candado y sin enlace, y los materiales del curso no se muestran.
     - **Datos:** salen de `angelitozzz_cursos_temario()`.
@@ -106,6 +108,7 @@ Contenido del diseño (del plugin, no campos): módulo "Recién Nacidos Go" con 
 - [x] Un título largo se corta con "…" y sigue completo para lectores de pantalla
 - [x] El PDF del curso solo se descarga con acceso
 - [x] En móvil el temario es un `<details>` de wp-accordion sobre el video
+- [ ] Cada módulo se pliega; el de la lección actual abre al cargar y su avance cambia al marcar una lección
 
 ## Sección: mensaje-angelita-pro
 

@@ -3,7 +3,7 @@
  * un formulario a la acción angelitozzz_completar_leccion del plugin (marca o desmarca y vuelve). Con JS se
  * cancela ese envío y se llama a la ruta REST del plugin (POST marca, DELETE desmarca) con el nonce
  * wp_rest; con la respuesta se actualiza sin recargar el botón (aria-pressed), el check de la lección en
- * las dos copias del temario y su texto para lectores, y se anuncia el avance del curso (aria-live). Si
+ * las dos copias del temario y su texto para lectores, el avance "x/y" de cada módulo plegable, y se anuncia el avance del curso (aria-live). Si
  * falla, vuelve al estado anterior y muestra el error (role="alert"). Los textos vienen traducidos en
  * data-* del botón.
  */
@@ -28,6 +28,13 @@ export function initLeccionCompletar() {
             });
             document.querySelectorAll(`[data-leccion-estado-texto="${id}"]`).forEach((texto) => {
                 texto.textContent = completada ? t.textoCompletada : t.textoPendiente;
+            });
+            // Avance de cada módulo plegable ("3/12"), en las dos copias del temario.
+            document.querySelectorAll('[data-temario-modulo]').forEach((modulo) => {
+                const avance = modulo.querySelector('[data-temario-avance]');
+                if (!avance) return;
+                const hechas = modulo.querySelectorAll('[data-leccion-estado][data-completada="true"]').length;
+                avance.textContent = `${hechas}/${avance.dataset.total}`;
             });
         };
 
