@@ -7,7 +7,7 @@
  * Los campos son los grupos solucion_hero, solucion_compra y solucion_secciones (wp-acf); los relacionados,
  * angelitozzz_query_related() (wp-query). El precio de la landing y de cada etapa sale del producto de Woo de
  * cada curso (inc/woocommerce/precios.php); los botones de compra agregan esos productos al carrito y abren el
- * drawer (src/js/modules/carrito.js).
+ * drawer (src/js/modules/carrito.js). En Venta por WhatsApp el precio es el de la landing y el botón abre WhatsApp.
  */
 
 defined('ABSPATH') || exit;
@@ -31,10 +31,16 @@ if (function_exists('angelitozzz_solucion_con_precio')) {
     $bloques = angelitozzz_solucion_con_precio($bloques, $precio['actual']);
 }
 
-// Tipo de landing: `etapas` (selector de edad) o `unico` (agrega su curso al carrito).
+// Tipo de landing: `etapas` (selector de edad), `unico` (agrega su curso al carrito) o `whatsapp` (enlace a WhatsApp).
 $tipo = angelitozzz_solucion_tipo_compra(get_the_ID());
-// Sin ningún curso a la venta: "Próximamente" en el hero y la galería, sin precio, regalo, cupón ni modales de compra.
-$a_la_venta = function_exists('angelitozzz_solucion_a_la_venta') && angelitozzz_solucion_a_la_venta(get_the_ID(), $precio);
+// Venta por WhatsApp: el botón de compra es un enlace (sin número en Ajustes, null).
+$enlace_compra = $tipo === 'whatsapp'
+    ? angelitozzz_solucion_whatsapp_compra(get_the_ID(), (string) ($hero['boton'] ?? ''))
+    : null;
+// Sin ningún curso a la venta (o, en WhatsApp, sin precio o sin número): "Próximamente" en el hero y la galería, sin
+// precio, regalo, cupón ni modales de compra.
+$a_la_venta = function_exists('angelitozzz_solucion_a_la_venta') && angelitozzz_solucion_a_la_venta(get_the_ID(), $precio)
+    && ($tipo !== 'whatsapp' || $enlace_compra);
 // Venta directa: el botón de compra agrega los productos y abre el drawer; con etapas abre el selector.
 $datos_compra = $tipo !== 'etapas' && $precio['productos']
     ? ['data-solucion-agregar' => '', 'data-productos' => implode(',', $precio['productos'])]
@@ -49,6 +55,8 @@ $contexto = [
     'modal_compra' => angelitozzz_solucion_modal_compra($tipo),
     'boton_compra' => (string) ($hero['boton'] ?? ''),
     'datos_compra' => $datos_compra,
+    // Venta por WhatsApp: el hero y la galería usan este enlace en vez de abrir un modal; sin regalo, canje ni cupón.
+    'enlace_compra' => $enlace_compra,
     // "Regalar este curso": los mismos productos, marcados como regalo (plugin angelitozzz-cursos). Con etapas
     // abre el selector de edad en modo regalo (solucion-compra.js): las etapas marcadas van como regalo.
     'datos_regalo' => $datos_compra

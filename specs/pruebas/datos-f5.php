@@ -274,7 +274,8 @@ if ($accion === 'tienda' || $accion === 'tienda-borrar') {
     foreach (get_posts(['post_type' => 'solucion', 'post_status' => 'publish', 'posts_per_page' => -1]) as $solucion) {
         // Tipo de landing (angelitozzz_solucion_tipo_compra(), inc/soluciones-curso.php).
         $tipo = angelitozzz_solucion_tipo_compra((int) $solucion->ID);
-        if ($tipo !== 'etapas' && isset($precios[$solucion->post_name])) {
+        // Venta por WhatsApp no tiene curso (precio manual en la landing).
+        if ($tipo === 'unico' && isset($precios[$solucion->post_name])) {
             $poner($solucion->ID, 'solucion_compra_cursos', [(string) $curso(...$precios[$solucion->post_name])]);
         }
         if ($tipo === 'etapas') {

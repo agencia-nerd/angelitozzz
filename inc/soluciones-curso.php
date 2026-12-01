@@ -6,6 +6,8 @@
  * Cada landing tiene su Tipo de landing (solucion_compra_tipo):
  * - `unico` (Curso único): vende un curso. Nombre, portada y edad salen del curso del administrador.
  * - `etapas`: vende un curso por etapa (bloque `etapas`). Nombre, imagen y edad son de la landing.
+ * - `whatsapp` (Venta por WhatsApp): sin curso ni carrito. Nombre, imagen y edad de la landing, como en Etapas;
+ *   precio manual (inc/woocommerce/precios.php) y botón a WhatsApp (inc/solucion.php).
  * Inicio, el listado, los relacionados y el drawer leen estas funciones; nunca tienen datos propios.
  *
  * El curso se lee solo con angelitozzz_cursos_datos_curso() del plugin angelitozzz-cursos (0.14.2).
@@ -15,13 +17,13 @@
 defined('ABSPATH') || exit;
 
 /**
- * Tipo de landing: `etapas` o `unico`. Una landing sin tipo guardado (anterior al campo) es `etapas` si
+ * Tipo de landing: `etapas`, `unico` o `whatsapp`. Una landing sin tipo guardado (anterior al campo) es `etapas` si
  * tiene un bloque `etapas` con cursos.
  */
 function angelitozzz_solucion_tipo_compra(int $post_id): string
 {
     $tipo = (string) ((get_field('solucion_compra', $post_id) ?: [])['tipo'] ?? '');
-    if ($tipo === 'etapas' || $tipo === 'unico') {
+    if (in_array($tipo, ['etapas', 'unico', 'whatsapp'], true)) {
         return $tipo;
     }
     return angelitozzz_solucion_cursos_etapas($post_id) ? 'etapas' : 'unico';
@@ -59,8 +61,8 @@ function angelitozzz_solucion_curso_principal(int $post_id): array
 }
 
 /**
- * Nombre de la solución en las tarjetas: el "Título del curso" en Curso único; el de la landing en Etapas
- * (o si el curso no está).
+ * Nombre de la solución en las tarjetas: el "Título del curso" en Curso único; el de la landing en Etapas y
+ * Venta por WhatsApp (o si el curso no está).
  */
 function angelitozzz_solucion_nombre(int $post_id): string
 {

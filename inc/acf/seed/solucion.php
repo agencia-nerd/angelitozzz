@@ -245,9 +245,9 @@ return [
                     'imagen' => [
                         '_file' => 'assets/img/solucion/a-dormir-por-fin/hero-foto.webp',
                     ],
-                    'boton' => 'Comprar ahora',
+                    'boton' => 'Adquirir ahora',
                     'nota' => '7 días de prueba completa',
-                    'regalo' => true,
+                    'regalo' => false, // Venta por WhatsApp: sin regalo.
                     'whatsapp' => false,
                 ],
                 'solucion_tarjeta' => [
@@ -270,7 +270,9 @@ return [
                     'boton' => 'Quiero mi asesoría personal',
                 ],
                 'solucion_compra' => [
-                    'tipo' => 'unico',
+                    'tipo' => 'whatsapp', // Asesoría personalizada: sin curso, se vende por WhatsApp.
+                    'precio' => 399,
+                    'whatsapp_mensaje' => 'Hola Bárbara, quiero adquirir la asesoría A Dormir Por Fin',
                     'descuentos' => [],
                 ],
                 'solucion_secciones' => [

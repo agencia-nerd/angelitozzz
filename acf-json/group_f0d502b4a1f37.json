@@ -209,7 +209,7 @@
                     "name": "imagen",
                     "aria-label": "",
                     "type": "image",
-                    "instructions": "Solo en Etapas: foto de la tarjeta de compra, de las tarjetas y, suave, del fondo del hero. En Curso único se usa la \"Imagen de portada\" del curso. Recomendado: hasta 2000 px en el lado más largo, horizontal.",
+                    "instructions": "Solo en Etapas y Venta por WhatsApp: foto de la tarjeta de compra, de las tarjetas y, suave, del fondo del hero. En Curso único se usa la \"Imagen de portada\" del curso. Recomendado: hasta 2000 px en el lado más largo, horizontal.",
                     "required": 0,
                     "conditional_logic": 0,
                     "wrapper": {
@@ -235,7 +235,7 @@
                     "name": "boton",
                     "aria-label": "",
                     "type": "text",
-                    "instructions": "Texto del botón de compra (agrega al carrito, o abre el selector de edad en Horarios Ideales).",
+                    "instructions": "Texto del botón de compra (agrega al carrito, abre el selector de edad en Horarios Ideales o abre WhatsApp en Venta por WhatsApp).",
                     "required": 1,
                     "conditional_logic": 0,
                     "wrapper": {
@@ -358,7 +358,7 @@
                     "name": "edad",
                     "aria-label": "",
                     "type": "text",
-                    "instructions": "Solo en Etapas: edades, bajo el nombre. En Curso único se usa la \"Categoría (edad)\" del curso.",
+                    "instructions": "Solo en Etapas y Venta por WhatsApp: edades, bajo el nombre. En Curso único se usa la \"Categoría (edad)\" del curso.",
                     "required": 0,
                     "conditional_logic": 0,
                     "wrapper": {
@@ -484,7 +484,7 @@
                     "name": "tipo",
                     "aria-label": "",
                     "type": "select",
-                    "instructions": "Tipo de landing. Curso único: vende un curso y toma su nombre, portada y edad del administrador. Etapas: vende un curso por etapa (bloque Etapas) con nombre, imagen y edad propios. Opciones: unico, etapas",
+                    "instructions": "Tipo de landing. Curso único: vende un curso y toma su nombre, portada y edad del administrador. Etapas: vende un curso por etapa (bloque Etapas) con nombre, imagen y edad propios. Venta por WhatsApp: sin curso ni carrito; el botón abre WhatsApp y el precio se escribe a mano. Opciones: unico, etapas, whatsapp",
                     "required": 1,
                     "conditional_logic": 0,
                     "wrapper": {
@@ -494,7 +494,8 @@
                     },
                     "choices": {
                         "unico": "unico",
-                        "etapas": "etapas"
+                        "etapas": "etapas",
+                        "whatsapp": "whatsapp"
                     },
                     "default_value": false,
                     "return_format": "value",
@@ -538,6 +539,73 @@
                     "allow_in_bindings": 0,
                     "bidirectional": 0,
                     "bidirectional_target": []
+                },
+                {
+                    "key": "field_576265f299e08",
+                    "label": "Precio",
+                    "name": "precio",
+                    "aria-label": "",
+                    "type": "number",
+                    "instructions": "Solo en Venta por WhatsApp: precio en USD (sin el signo). Se muestra en el hero y en las tarjetas, y reemplaza {precio} en los textos. Vacío: \"Próximamente\".",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "min": "",
+                    "max": "",
+                    "allow_in_bindings": 0,
+                    "placeholder": "",
+                    "step": "",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_d20bf59c9bc63",
+                    "label": "Precio antes",
+                    "name": "precio_antes",
+                    "aria-label": "",
+                    "type": "number",
+                    "instructions": "Solo en Venta por WhatsApp: precio normal en USD si el de arriba es de lanzamiento (\"antes $…\"). Vacío o menor: no se muestra.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "min": "",
+                    "max": "",
+                    "allow_in_bindings": 0,
+                    "placeholder": "",
+                    "step": "",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_18d5130c7aeb0",
+                    "label": "Whatsapp mensaje",
+                    "name": "whatsapp_mensaje",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "Solo en Venta por WhatsApp: mensaje con el que se abre WhatsApp al pulsar el botón de compra. Vacío: \"Hola, quiero adquirir [nombre de la solución]\". El número es el de Ajustes del sitio → Contacto → WhatsApp.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "allow_in_bindings": 0,
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": ""
                 },
                 {
                     "key": "field_ecac409c4bb75",
@@ -2435,5 +2503,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1795989373
+    "modified": 1796108019
 }
