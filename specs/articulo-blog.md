@@ -43,7 +43,7 @@
 
 - [x] Cumple los criterios comunes de `_shared.md`
 - [x] El `h1` es el título de la entrada y es el único de la página
-- [x] El avatar es el de WordPress (`get_avatar()`), sin imagen fija ni campo ACF
+- [x] El avatar es el de WordPress (`get_avatar()`), sin imagen fija ni campo ACF; la foto se sube en Usuarios → Perfil → "Foto de perfil" (`inc/avatar-local.php`) y Gravatar queda solo de respaldo
 - [x] El tiempo de lectura cambia al alargar o acortar el contenido de la entrada (no hay campo para escribirlo)
 - [x] La imagen grande es la imagen destacada, carga con `eager` y no se imprime nada si la entrada no tiene una
 - [x] "Blog" y la categoría de las migas de pan llevan a la página del blog y al archivo de la categoría
@@ -100,7 +100,7 @@
 **Criterios de aceptación**
 
 - [x] Cumple los criterios comunes de `_shared.md`
-- [x] El avatar y la biografía cambian al editar el perfil del usuario en WordPress; sin biografía, el párrafo no se imprime
+- [x] El avatar ("Foto de perfil") y la biografía cambian al editar el perfil del usuario en WordPress; sin biografía, el párrafo no se imprime
 - [x] "Conoce a Bárbara" lleva a `/conoce-a-barbara/`; "Ver soluciones de sueño" lleva a `/soluciones-de-sueno/`
 - [x] La tarjeta no tiene alto fijo: una biografía larga la hace crecer sin cortar el texto
 
