@@ -11,7 +11,7 @@ defined('ABSPATH') || exit;
  * (/%postname%/ y base de categoría vacía o "categoria"): no pisa lo que se elija desde
  * Ajustes → Enlaces permanentes.
  */
-const ANGELITOZZZ_ENLACES_VERSION = '6';
+const ANGELITOZZZ_ENLACES_VERSION = '7';
 
 function angelitozzz_enlaces_permanentes()
 {
@@ -52,13 +52,44 @@ add_action('init', 'angelitozzz_enlaces_permanentes', 20);
  */
 function angelitozzz_enlaces_taxonomias(array $args, string $taxonomia): array
 {
-    if ($taxonomia === 'categoria_testimonio' && is_array($args['rewrite'] ?? null)) {
-        $args['rewrite']['with_front'] = false;
+    if ($taxonomia === 'categoria_testimonio') {
+        $args = angelitozzz_enlaces_sin_frente($args);
     }
 
     return $args;
 }
 add_filter('register_taxonomy_args', 'angelitozzz_enlaces_taxonomias', 10, 2);
+
+/**
+ * Tampoco lo llevan las soluciones (/soluciones-de-sueno/<slug>/) ni los testimonios
+ * (/testimonios/): ACF los registra con with_front y quedarían bajo /blog/.
+ */
+function angelitozzz_enlaces_tipos(array $args, string $tipo): array
+{
+    if (in_array($tipo, ['solucion', 'testimonio'], true)) {
+        $args = angelitozzz_enlaces_sin_frente($args);
+    }
+
+    return $args;
+}
+add_filter('register_post_type_args', 'angelitozzz_enlaces_tipos', 10, 2);
+
+/**
+ * Quita el frente (/blog/) de los argumentos de registro. ACF puede mandar `rewrite` como
+ * array, como `true` o vacío: si no es `false`, queda un array con `with_front` en false.
+ */
+function angelitozzz_enlaces_sin_frente(array $args): array
+{
+    if (($args['rewrite'] ?? true) === false) {
+        return $args;
+    }
+
+    $rewrite = is_array($args['rewrite'] ?? null) ? $args['rewrite'] : [];
+    $rewrite['with_front'] = false;
+    $args['rewrite'] = $rewrite;
+
+    return $args;
+}
 
 /**
  * Los enlaces viejos redirigen (301) a la URL actual:
