@@ -36,7 +36,7 @@
     - **Metadatos:**
         - `_angelitozzz_edad`: texto ("0 a 12 semanas"), "Categoría (edad)".
         - `_angelitozzz_tipo`: `suscripcion` o `curso_online`, el interruptor "Suscripción" del paso 1 (encendido = `suscripcion`). Hasta el 2026-11-29 era el select "Tipo" con `asesoria` también: un curso guardado con `asesoria` se lee como no suscripción, sin migración. Solo `suscripcion` cambia algo (renovación, mensaje de Angelita Pro en la primera lección).
-        - `_angelitozzz_duracion_acceso`: meses, 4, 6, 12 o 0 = ilimitado.
+        - `_angelitozzz_duracion_acceso`: meses, 4, 6, 12 o 0 = ilimitado. Sin duración o con un valor fuera de la lista, el curso no inscribe (nota en el pedido); antes se tomaba como ilimitado (plugin 0.21.1, refuerzo de la auditoría 2026-12-01).
         - `_angelitozzz_producto_id`: su producto de Woo (sección `puente-woo`).
         - `_angelitozzz_modulos`: lista ordenada de módulos `[{id, titulo}]`; `id` es un identificador estable que no cambia al renombrar o reordenar.
         - `_angelitozzz_mes_mundo`: sí/no, "Incluye mes gratis en Mundo" (lo marca Bárbara en el constructor): muestra el banner de Mundo en la primera lección del curso (`leccion.md`) y el bloque en gracias y en el correo. Lo decide solo este interruptor, también en una suscripción (`_angelitozzz_tipo` = `suscripcion`): el constructor solo avisa que las suscripciones normalmente no lo incluyen (decisión del usuario, 2026-11-19). Se lee con `angelitozzz_cursos_incluye_mundo()`.
@@ -325,6 +325,7 @@
         - Si la línea es un regalo, no inscribe: genera el código (sección `regalo`).
     - **Reembolso o cancelación:**
         - Con `woocommerce_order_status_refunded` y `woocommerce_order_status_cancelled`, todas las inscripciones del pedido pasan a `cancelada`.
+        - También cuando un pedido pagado vuelve a pendiente, en espera o fallido, va a la papelera o se borra; sus códigos de regalo se anulan. Si vuelve a pagado o se restaura, el acceso y el código vuelven (plugin 0.21.1, refuerzo de la auditoría 2026-12-01).
         - Con un reembolso parcial (`woocommerce_order_refunded`), solo las líneas reembolsadas del todo, por cantidad o por monto. Un reembolso solo de importe que no se asigna a ninguna línea no quita accesos: para devolver un curso, el reembolso se hace desde la línea del pedido.
     - **Pedido sin clienta** (no debería pasar: el checkout exige cuenta): no inscribe y lo registra como error.
     - **Inscripción fallida** (plugin 0.6.1): cada línea que no se pudo inscribir deja una nota en el pedido y una línea en el registro, con la usuaria y el curso. Si falló porque otra inscripción del mismo curso tenía el bloqueo, se reintenta una vez a los 5 minutos (Action Scheduler, `angelitozzz_cursos_reintentar_pedido`), solo si el pedido sigue pagado.
