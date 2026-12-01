@@ -57,8 +57,9 @@
     - **Errores:** si la petición falla, vuelve al estado anterior y muestra un aviso con `role="alert"`.
     - **Sin JS:** el botón envía un formulario normal (`admin-post.php`, con nonce) y vuelve a la lección.
     - **Vista previa sin comprar:** el botón no se muestra.
-    - **Diseño:** no tiene barra de progreso ni anterior/siguiente; no se agregan.
+    - **Diseño:** no tiene barra de progreso ni anterior/siguiente; no se agregan. El paso a la lección siguiente está en la capa de fin del video (sección `video` → "Fin del video"), que marca la lección con este mismo botón (`marcarLeccion()` de `leccion-completar.js`).
     - **Móvil (propuesta):** el título pasa a `--text-h3` y el botón queda debajo, a todo el ancho.
+    - **De 1024 a 1279 px (propuesta, 2026-11-30):** el título pasa a `--text-h3` y el botón mide 220 px (también el ancho máximo de su error), para que no se encimen en la columna más angosta.
 - **Estado:** aplicado
 
 **Campos ACF**
@@ -79,7 +80,7 @@
 - **Destino:** `template-parts/pages/leccion/temario.php`, `template-parts/pages/leccion/modulo.php`, `template-parts/accordions/leccion-modulos.php`, `template-parts/accordions/leccion-temario.php`
 - **Grupo:** ninguno
 - **Skill:** wp-accordion
-- **Comportamiento:** columna izquierda de 458 px (60 px de separación con el contenido).
+- **Comportamiento:** columna izquierda de 458 px (60 px de separación con el contenido). De 1024 a 1279 px (propuesta, 2026-11-30): 340 px con 40 px de separación y "Contenido del curso" en `--text-h3`, para que el contenido no quede en ~475 px; desde 1280 px, lo del diseño.
     - **Encabezado:** ícono de libros y "Contenido del curso" (`h2`, verde).
     - **Módulos:** cada uno con su cabecera verde (título en blanco, `--text-h5`, 50 px, radio 15) y debajo sus lecciones en orden. El diseño tiene un solo módulo con el nombre del curso.
     - **Módulos plegables (propuesta, 2026-11-30):** cada módulo con título es un `<details>` de wp-accordion (`leccion-modulos`): la cabecera verde es el `summary`, con un `h3` y un chevron blanco. Al cargar solo está abierto el módulo de la lección actual (o el único, si el curso tiene uno); se pueden abrir varios a la vez. Con más de un módulo, la cabecera del módulo actual lleva un aro `#9ec0c0`. Las lecciones sin módulo van como lista suelta.
@@ -148,7 +149,7 @@ Contenido del diseño (del plugin, no campos): módulo "Recién Nacidos Go" con 
 ## Sección: video
 
 - **Origen:** `specs/figma/lectura/leccion/seccion-entera.ref.txt` (reproductor 4176:28055)
-- **Destino:** `template-parts/pages/leccion/video.php`, `src/js/modules/video-leccion.js`, `src/css/leccion-video.css`
+- **Destino:** `template-parts/pages/leccion/video.php`, `src/js/modules/video-leccion.js`, `src/css/leccion-video.css` (la lección siguiente la calcula `single-leccion.php`)
 - **Grupo:** ninguno
 - **Skill:** ninguna
 - **Comportamiento:** marco de 1033 × 567 (proporción 16:9, radio 15).
@@ -166,6 +167,20 @@ Contenido del diseño (del plugin, no campos): módulo "Recién Nacidos Go" con 
         - Cambiar de proveedor sigue tocando solo `includes/video.php` del plugin.
     - **Cómo está hecho (4b, 2026-11-26):** el plugin entrega el reproductor ya armado (`[data-angelitozzz-video]` con el `<video>`, `[data-angelitozzz-video-marca]` y `[data-angelitozzz-video-pantalla]`); el tema lo deja en un `<template>` y le da forma por esos atributos en `src/css/leccion-video.css`. La marca recorre las esquinas en este orden: arriba izquierda, arriba derecha, abajo derecha y abajo izquierda (`data-esquina`); abajo queda por encima de la barra de controles, y arriba a la derecha baja un poco para no tapar "Pantalla completa". El doble clic en el video también pone el marco en pantalla completa. Firefox no respeta `controlslist="nofullscreen"`: si su botón pone el `<video>` solo en pantalla completa (sin la marca), el JS sale de ella e intenta pasarla al marco entero. Firefox no deja ese segundo intento, así que en Firefox su botón no agranda el video y solo funciona el botón propio (decisión del usuario, 2026-11-26: dejarlo así; prima que el video nunca se vea sin la marca). Sin JS, el reproductor sale en `<noscript>` encima del botón play.
     - **Con Vimeo (F5-e):** el mismo `<template>`, la marca y el botón "Pantalla completa". Sin doble clic propio: dentro del iframe los clics son de Vimeo. Sin renovación de dirección ni nonce de la ruta `lecciones/<id>/video` (la plantilla no los imprime). En iPhone, que no deja poner el marco en pantalla completa, el JS le da `allowfullscreen` al iframe y quita el botón propio: funciona la pantalla completa de Vimeo, sin la marca (el mismo límite aceptado que con el `<video>`). Sin JS, el iframe sale en `<noscript>` como el `<video>`.
+    - **Fin del video (propuesta, pedido del usuario, 2026-11-30):** solo con acceso al curso (una vista previa sin compra no guarda avance, así que no sale). Al terminar el video aparece una capa dentro del marco (se ve también en pantalla completa), en `--color-marca` al 92 % con desenfoque y entrada suave (sin animación con `prefers-reduced-motion`):
+        - check en círculo `#9cb09d`, "¡Llegaste al final de la lección!" (`--text-h3`, `--color-fondo`) y "Sigue: <título de la lección siguiente>" (`--text-cuerpo-l`, `--color-neutro`);
+        - botones "Ver de nuevo" (borde `--color-fondo`) y "Continuar →" (pastilla `--color-fondo`, como el `boton` claro);
+        - en la última lección del curso: "¡Llegaste al final del curso!", "Gracias por acompañarnos hasta aquí." y "Ir a mis cursos →" (`/cuenta/cursos/`).
+        - **Ver de nuevo:** cierra la capa, vuelve el video a 0 y lo reproduce. **Escape** solo cierra la capa.
+        - **Continuar / Ir a mis cursos:** si la lección no estaba completada, la marca con el botón de la cabecera (`POST angelitozzz/v1/lecciones/<id>/completar`; se actualizan el botón y el temario) y después va al enlace. Si no se puede guardar, el error sale en la capa (`role="alert"`) y no sale de la página. Con Ctrl/Cmd/Shift abre el enlace sin marcar, como cualquier enlace.
+        - Al aparecer, el foco pasa a "Continuar"; la capa es una región con nombre (su título).
+        - **Cómo se sabe que terminó:** con un archivo privado, el evento `ended` del `<video>`; con Vimeo, su API de mensajes (`postMessage` al iframe: se pide `addEventListener` del evento `finish`, que es el `ended` de player.js), sin paquetes nuevos. "Ver de nuevo" con Vimeo manda `setCurrentTime 0` y `play`.
+        - La lección siguiente es la que sigue en el orden del temario (`angelitozzz_cursos_temario()`), aunque esté en otro módulo.
+        - Sin cuenta regresiva ni salto automático.
+        - **Tamaños (propuesta):** dependen del ancho del marco (`@container`), no del de la pantalla: entre 1024 y 1280 px el temario deja el video en 460-715 px de ancho.
+            - Marco de 768 px o más: lo de arriba.
+            - De 448 a 767 px: ícono de 48 px, título `--text-h4`, texto `--text-cuerpo` y menos espacio.
+            - Menos de 448 px (móvil): sin el ícono, título en `--text-cuerpo` seminegrita, texto en `--text-caption` y los dos botones más chicos en una fila, para que quepan en el marco 16:9 (unos 200 px de alto a 390).
     - **Móvil:** ocupa el ancho y mantiene 16:9.
 - **Indicaciones del diseño:**
     - nota: seccion especifica del curso https://www.figma.com/design/FumWuCPT1PPDg5vBTYoufA/Benchmark-Angelitozzz?node-id=4176-27857&t=lySNWh2dFHTQgiTC-4
@@ -192,6 +207,8 @@ Contenido del diseño (del plugin, no campos): módulo "Recién Nacidos Go" con 
 - [x] (F5-e, `cdp-leccion-video.mjs`) Con Vimeo: la portada es la miniatura de Vimeo, la marca de agua se ve y rota, y "Pantalla completa" pone el marco entero con la marca
 - [x] (F5-e, `cdp-leccion-video.mjs`) Con Vimeo: sin acceso a la lección, el HTML no tiene `player.vimeo.com`
 - [x] (F5-e, `cdp-leccion-video.mjs` y `cdp-bloque5.mjs`) Una lección con archivo privado sigue cumpliendo todo lo de arriba
+- [x] (Fin del video, 2026-11-30, CDP con Vimeo real en el curso Recién Nacidos Go) Al terminar sale la capa con el foco en "Continuar"; "Ver de nuevo" vuelve al inicio; Escape la cierra; "Continuar" marca la lección (check en el temario) y abre la siguiente; con el guardado fallido muestra el error y no navega; la última lección dice "¡Llegaste al final del curso!" y lleva a `/cuenta/cursos/`; sin sesión no hay capa; a 1440, 1280, 1200, 1100, 1024, 768, 390 y 320 px no desborda el marco
+- [ ] Fin del video con un archivo privado (evento `ended` del `<video>`): no había lección con archivo privado en el Local para probarlo
 
 ## Sección: banner-mundo
 

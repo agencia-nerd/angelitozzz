@@ -44,7 +44,7 @@ foreach ($temario as $modulo) {
     <?php if ($encabezado) : ?>
         <div class="flex items-center gap-[22px]">
             <?= angelitozzz_svg('leccion/contenido', 'h-[41px] w-[47px] shrink-0 text-marca') // SVG fijo del tema. ?>
-            <h2 class="text-h2 text-marca"><?= esc_html__('Contenido del curso', 'angelitozzz') ?></h2>
+            <h2 class="text-h2 text-marca lg:max-xl:text-h3"><?= esc_html__('Contenido del curso', 'angelitozzz') ?></h2>
         </div>
     <?php endif; ?>
 

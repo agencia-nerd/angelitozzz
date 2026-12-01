@@ -27,11 +27,18 @@ $primera    = $plugin && angelitozzz_cursos_es_primera_leccion($leccion_id);
 // incluye o no tiene enlace. El preámbulo y "Activa a Angelita" los decide cada uno con su propio interruptor.
 $mundo = $primera && function_exists('angelitozzz_cursos_mundo') ? angelitozzz_cursos_mundo($curso_id) : null;
 
+// Estado de esta lección y la que sigue en el orden del temario (para la capa de fin del video).
 $completada = false;
+$siguiente  = null;
+$vista      = false;
 foreach ($temario as $modulo) {
     foreach ((array) ($modulo['lecciones'] ?? []) as $fila) {
+        if ($vista && $siguiente === null) {
+            $siguiente = $fila;
+        }
         if ((int) ($fila['id'] ?? 0) === $leccion_id) {
             $completada = !empty($fila['completada']);
+            $vista      = true;
         }
     }
 }
@@ -40,7 +47,7 @@ $args_temario = ['temario' => $temario, 'con_acceso' => $con_acceso];
 ?>
 
 <main id="main-content" class="bg-fondo">
-    <div class="mx-auto grid max-w-[1551px] gap-x-[60px] gap-y-8 px-4 py-30 max-lg:py-10 lg:grid-cols-[458px_minmax(0,1033px)]">
+    <div class="mx-auto grid max-w-[1551px] gap-y-8 px-4 py-30 max-lg:py-10 lg:grid-cols-[340px_minmax(0,1fr)] lg:gap-x-10 xl:grid-cols-[458px_minmax(0,1033px)] xl:gap-x-[60px]">
         <div class="flex min-w-0 flex-col gap-8 lg:col-start-2 lg:row-start-1">
             <?php
             get_template_part('template-parts/pages/leccion/cabecera', null, [
@@ -61,7 +68,11 @@ $args_temario = ['temario' => $temario, 'con_acceso' => $con_acceso];
                 get_template_part('template-parts/pages/leccion/mensaje-angelita-pro', null, ['curso_id' => $curso_id]);
             }
 
-            get_template_part('template-parts/pages/leccion/video', null, ['leccion_id' => $leccion_id]);
+            get_template_part('template-parts/pages/leccion/video', null, [
+                'leccion_id' => $leccion_id,
+                'con_acceso' => $con_acceso,
+                'siguiente'  => $siguiente,
+            ]);
 
             if ($mundo) {
                 get_template_part('template-parts/components/banner-mundo', null, ['mundo' => $mundo, 'variante' => 'leccion']);

@@ -34,7 +34,7 @@ $mis_cursos = function_exists('angelitozzz_cursos_url_pagina')
             <img class="size-[43px]" src="<?= esc_url(get_theme_file_uri('assets/img/leccion/volver.svg')) ?>" alt="" width="43" height="43">
             <span class="sr-only"><?= esc_html__('Volver a mis cursos', 'angelitozzz') ?></span>
         </a>
-        <h1 class="min-w-0 text-h2 text-tinta max-md:text-h3"><?= esc_html(get_the_title($curso_id)) ?></h1>
+        <h1 class="min-w-0 text-h2 text-tinta max-md:text-h3 lg:max-xl:text-h3"><?= esc_html(get_the_title($curso_id)) ?></h1>
     </div>
 
     <?php if ($con_acceso) : ?>
@@ -46,7 +46,7 @@ $mis_cursos = function_exists('angelitozzz_cursos_url_pagina')
             ?>
             <input type="hidden" name="leccion_id" value="<?= esc_attr((string) $leccion_id) ?>">
             <input type="hidden" name="marcar" value="<?= $completada ? '0' : '1' ?>" data-leccion-completar-marcar>
-            <button class="group flex h-[50px] w-[260px] cursor-pointer items-center justify-center gap-[14px] rounded-[15px] border border-[#9ec0c0] bg-blanco text-cuerpo text-tinta focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca disabled:cursor-progress disabled:opacity-60 max-md:w-full" type="submit"
+            <button class="group flex h-[50px] w-[260px] cursor-pointer items-center justify-center gap-[14px] rounded-[15px] border border-[#9ec0c0] bg-blanco text-cuerpo text-tinta focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca disabled:cursor-progress disabled:opacity-60 max-md:w-full lg:max-xl:w-[220px]" type="submit"
                 aria-pressed="<?= $completada ? 'true' : 'false' ?>"
                 data-leccion-completar="<?= esc_attr((string) $leccion_id) ?>"
                 data-url="<?= esc_url(rest_url('angelitozzz/v1/lecciones/' . $leccion_id . '/completar')) ?>"
@@ -64,7 +64,7 @@ $mis_cursos = function_exists('angelitozzz_cursos_url_pagina')
                 <span class="hidden group-aria-pressed:inline"><?= esc_html__('Completada', 'angelitozzz') ?></span>
             </button>
             <p class="sr-only" aria-live="polite" data-leccion-completar-aviso></p>
-            <p class="max-w-[260px] text-cuerpo-s text-acento" role="alert" data-leccion-completar-error<?= $error_previo === '' ? ' hidden' : '' ?>><?= esc_html($error_previo) ?></p>
+            <p class="max-w-[260px] text-cuerpo-s text-acento lg:max-xl:max-w-[220px]" role="alert" data-leccion-completar-error<?= $error_previo === '' ? ' hidden' : '' ?>><?= esc_html($error_previo) ?></p>
         </form>
     <?php endif; ?>
 </div>

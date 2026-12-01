@@ -18,12 +18,23 @@
  * - si la dirección firmada venció (4 h) o falla, se pide una nueva a la ruta REST del plugin
  *   (GET angelitozzz/v1/lecciones/<id>/video) y se sigue en la misma posición; como mucho un intento
  *   por minuto, y si no se puede, un aviso.
+ * Fin del video (con acceso al curso, la capa [data-video-leccion-fin] de la plantilla):
+ * - al terminar (evento `ended` del <video>; con Vimeo, su API de mensajes: se le pide por postMessage el
+ *   evento que en sus mensajes se llama `finish`, el `ended` de player.js) se muestra la capa dentro del marco, así se ve también en pantalla completa, y el
+ *   foco pasa a "Continuar";
+ * - "Ver de nuevo" (o Escape) cierra la capa; "Ver de nuevo" además vuelve el video a 0 y lo reproduce;
+ * - "Continuar" marca la lección con el botón de la cabecera (leccion-completar.js, misma ruta REST, y
+ *   actualiza el botón y el temario) y va a su enlace (la lección siguiente o "Mis cursos"). Si no se
+ *   pudo guardar, muestra el error en la capa y no sale de la página.
  * Se activa con [data-video-leccion].
  */
+
+import { marcarLeccion } from './leccion-completar.js';
 
 const ESQUINAS = ['arriba-izquierda', 'arriba-derecha', 'abajo-derecha', 'abajo-izquierda'];
 const CADA_ESQUINA = 30_000;
 const ENTRE_INTENTOS = 60_000;
+const ORIGEN_VIMEO = 'https://player.vimeo.com';
 
 /** Milisegundos en que vence una dirección firmada (su parámetro `e`), o 0. */
 const venceEn = (src) => {
@@ -158,6 +169,15 @@ async function iniciar(marco, plantilla, boton) {
     document.addEventListener('fullscreenchange', alCambiar);
     document.addEventListener('webkitfullscreenchange', alCambiar);
 
+    prepararFin(marco, {
+        reiniciar: () => {
+            video.currentTime = 0;
+            video.play().catch(() => {});
+        },
+        enfocar: () => video.focus(),
+        alTerminar: (mostrar) => video.addEventListener('ended', mostrar),
+    });
+
     marco.querySelector('[data-video-leccion-portada]')?.remove();
     boton.replaceWith(reproductor);
     video.focus();
@@ -225,7 +245,93 @@ function iniciarVimeo(marco, reproductor, iframe, boton) {
 
     moverMarca(reproductor);
 
+    // API de mensajes del reproductor de Vimeo: se le pide avisar del final cuando está listo.
+    const aVimeo = (method, value) =>
+        iframe.contentWindow?.postMessage(JSON.stringify(value === undefined ? { method } : { method, value }), ORIGEN_VIMEO);
+    prepararFin(marco, {
+        reiniciar: () => {
+            aVimeo('setCurrentTime', 0);
+            aVimeo('play');
+        },
+        enfocar: () => iframe.focus(),
+        alTerminar: (mostrar) => {
+            window.addEventListener('message', (evento) => {
+                if (evento.origin !== ORIGEN_VIMEO || evento.source !== iframe.contentWindow) return;
+                let datos = evento.data;
+                if (typeof datos === 'string') {
+                    try {
+                        datos = JSON.parse(datos);
+                    } catch {
+                        return;
+                    }
+                }
+                if (datos?.event === 'ready') aVimeo('addEventListener', 'finish');
+                if (datos?.event === 'finish' || datos?.event === 'ended') mostrar();
+            });
+            // Por si el aviso de "listo" llegó antes de escuchar.
+            iframe.addEventListener('load', () => aVimeo('addEventListener', 'finish'));
+        },
+    });
+
     marco.querySelector('[data-video-leccion-portada]')?.remove();
     boton.replaceWith(reproductor);
     iframe.focus();
+}
+
+/**
+ * Capa de fin del video. `alTerminar(mostrar)` engancha el aviso de final del reproductor; `reiniciar`
+ * vuelve el video a 0 y lo reproduce; `enfocar` devuelve el foco al reproductor.
+ */
+function prepararFin(marco, { reiniciar, enfocar, alTerminar }) {
+    const capa = marco.querySelector('[data-video-leccion-fin]');
+    if (!capa) return;
+    const repetir = capa.querySelector('[data-video-leccion-repetir]');
+    const continuar = capa.querySelector('[data-video-leccion-continuar]');
+    const error = capa.querySelector('[data-video-leccion-fin-error]');
+    let guardando = false;
+
+    const cerrar = () => {
+        capa.hidden = true;
+        if (error) error.hidden = true;
+    };
+
+    alTerminar(() => {
+        if (!capa.hidden) return;
+        capa.hidden = false;
+        continuar?.focus();
+    });
+
+    repetir?.addEventListener('click', () => {
+        cerrar();
+        enfocar();
+        reiniciar();
+    });
+
+    capa.addEventListener('keydown', (evento) => {
+        if (evento.key !== 'Escape') return;
+        evento.stopPropagation();
+        cerrar();
+        enfocar();
+    });
+
+    continuar?.addEventListener('click', async (evento) => {
+        // Con Ctrl/Cmd/Shift se abre en otra pestaña sin marcar, como cualquier enlace.
+        if (evento.ctrlKey || evento.metaKey || evento.shiftKey || evento.button !== 0) return;
+        evento.preventDefault();
+        if (guardando) return;
+        guardando = true;
+        continuar.setAttribute('aria-disabled', 'true');
+        if (error) error.hidden = true;
+        try {
+            await marcarLeccion(capa.dataset.leccionId);
+            window.location.assign(continuar.href);
+        } catch (e) {
+            if (error) {
+                error.textContent = e.message;
+                error.hidden = false;
+            }
+            continuar.removeAttribute('aria-disabled');
+            guardando = false;
+        }
+    });
 }
