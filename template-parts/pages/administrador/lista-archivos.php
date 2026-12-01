@@ -33,7 +33,7 @@ $textos = [
     'error'         => __('No pudimos cargar tus archivos. Inténtalo de nuevo.', 'angelitozzz'),
 ];
 
-$boton_chico = 'inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full border-[1.5px] border-marca px-4 py-2 text-cuerpo-s text-marca hover:bg-fondo focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca disabled:cursor-default disabled:opacity-50';
+$boton_chico = 'inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full border-[1.5px] border-marca boton-hover-borde px-4 py-2 text-cuerpo-s text-marca focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca disabled:cursor-default disabled:opacity-50';
 ?>
 <div class="flex min-h-0 flex-col gap-4" data-lista-archivos data-lista-id="<?= esc_attr($prefijo) ?>" data-clase="<?= esc_attr($clase) ?>" data-textos="<?= esc_attr((string) wp_json_encode($textos)) ?>">
     <div class="flex flex-col gap-2">

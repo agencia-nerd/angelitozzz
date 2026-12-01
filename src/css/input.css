@@ -129,6 +129,75 @@
 }
 
 
+/*
+ * Hover de los botones pastilla (componente boton.php y los botones con sus mismas clases).
+ * Son utilidades (capa utilities) para ganarle a bg-* y text-* del botón.
+ * boton-hover: botones con relleno (frambuesa, verde, claro): el fondo se oscurece un poco.
+ * boton-hover-borde: botón secundario (borde verde): se rellena de verde.
+ * En ambos la flecha avanza 3 px y al presionar el botón se achica apenas.
+ * Sin efecto en táctil, en botones desactivados ni con movimiento reducido.
+ */
+@utility boton-hover {
+    transition: filter 200ms ease-out, transform 200ms ease-out;
+
+    & svg {
+        transition: transform 200ms ease-out;
+    }
+
+    @media (hover: hover) {
+        &:hover:not(:disabled, [aria-disabled="true"]) {
+            filter: brightness(0.92);
+        }
+
+        &:hover:not(:disabled, [aria-disabled="true"]) svg {
+            transform: translateX(3px);
+        }
+    }
+
+    &:active:not(:disabled, [aria-disabled="true"]) {
+        transform: scale(0.98);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        &,
+        & svg {
+            transition: none;
+            transform: none !important;
+        }
+    }
+}
+
+@utility boton-hover-borde {
+    transition: background-color 200ms ease-out, color 200ms ease-out, transform 200ms ease-out;
+
+    & svg {
+        transition: transform 200ms ease-out;
+    }
+
+    @media (hover: hover) {
+        &:hover:not(:disabled, [aria-disabled="true"]) {
+            background-color: var(--color-marca);
+            color: var(--color-fondo);
+        }
+
+        &:hover:not(:disabled, [aria-disabled="true"]) svg {
+            transform: translateX(3px);
+        }
+    }
+
+    &:active:not(:disabled, [aria-disabled="true"]) {
+        transform: scale(0.98);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        &,
+        & svg {
+            transition: none;
+            transform: none !important;
+        }
+    }
+}
+
 @layer base {
     body {
         @apply bg-fondo font-sans text-cuerpo text-tinta antialiased;

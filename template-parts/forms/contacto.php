@@ -100,7 +100,7 @@ $error_class = "flex items-center gap-1.5 text-caption text-acento empty:hidden 
 
     <?php angelitozzz_form_honeypot(); ?>
 
-    <button type="submit" class="inline-flex min-h-11 items-center gap-[10px] cursor-pointer rounded-full bg-acento py-[14px] pl-[28px] pr-[24px] text-rotulo text-blanco transition-colors hover:bg-[color-mix(in_srgb,var(--color-acento)_85%,black)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca data-loading:cursor-wait data-loading:opacity-70" data-loading-label="Enviando...">
+    <button type="submit" class="inline-flex min-h-11 items-center gap-[10px] cursor-pointer rounded-full bg-acento py-[14px] pl-[28px] pr-[24px] text-rotulo text-blanco boton-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca data-loading:cursor-wait data-loading:opacity-70" data-loading-label="Enviando...">
         <span data-submit-label>Enviar mensaje</span>
         <svg class="size-[18px] shrink-0" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25" /></svg>
     </button>

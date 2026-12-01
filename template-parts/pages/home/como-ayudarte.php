@@ -24,7 +24,7 @@ if (!$items) {
     return;
 }
 
-$flecha_clases = 'absolute top-[160px] z-10 hidden size-[54px] items-center justify-center rounded-full border-2 border-contorno bg-fondo text-contorno focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca md:flex';
+$flecha_clases = 'absolute top-[160px] z-10 hidden size-[54px] items-center justify-center rounded-full border-2 border-contorno bg-fondo text-contorno cursor-pointer transition-colors duration-200 hover:bg-contorno hover:text-fondo motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca md:flex';
 // Desde 1280 px entran 4 tarjetas por vista (carrusel-tarjetas.js): con 4 o menos, sin flechas.
 if (count($items) <= 4) {
     $flecha_clases .= ' xl:hidden';

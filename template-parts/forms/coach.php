@@ -99,7 +99,7 @@ $ayuda_class = 'text-caption text-tinta-suave';
 
     <?php angelitozzz_form_honeypot(); ?>
 
-    <button type="submit" class="flex min-h-11 w-full items-center justify-center gap-[10px] rounded-full bg-acento py-[14px] pl-7 pr-6 text-rotulo text-blanco focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca data-loading:opacity-70" data-loading-label="Enviando...">
+    <button type="submit" class="flex min-h-11 w-full items-center justify-center gap-[10px] rounded-full bg-acento boton-hover py-[14px] pl-7 pr-6 text-rotulo text-blanco focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca data-loading:opacity-70" data-loading-label="Enviando...">
         <span data-submit-label><?php echo esc_html($boton); ?></span>
         <svg class="size-[18px] shrink-0" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25" /></svg>
     </button>

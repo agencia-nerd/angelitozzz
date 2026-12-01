@@ -59,7 +59,7 @@ angelitozzz_modal_start('modal-coach', [
     <p class="text-h3 text-marca" aria-hidden="true" data-coach-titulo></p>
     <p class="text-cuerpo-l"><?= angelitozzz_highlight($gracias_texto) ?></p>
     <?php
-    $clase_whatsapp = 'inline-flex items-center gap-[10px] rounded-full bg-acento py-[14px] pl-7 pr-6 text-rotulo text-blanco focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca aria-disabled:cursor-default aria-disabled:opacity-50';
+    $clase_whatsapp = 'inline-flex items-center gap-[10px] rounded-full bg-acento boton-hover py-[14px] pl-7 pr-6 text-rotulo text-blanco focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca aria-disabled:cursor-default aria-disabled:opacity-50';
     $attrs_whatsapp = $whatsapp_coach !== ''
         ? angelitozzz_link_attrs(['url' => 'https://wa.me/' . $whatsapp_coach, 'target' => '_blank'], ['class' => $clase_whatsapp])
         : '';

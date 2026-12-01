@@ -416,7 +416,7 @@ $campo_html = static function (string $nombre, string $texto, string $control, s
                     } ?>
                 </ol>
                 <template data-paso-plantilla><?php $paso_html(''); ?></template>
-                <button class="inline-flex cursor-pointer items-center gap-2 self-start rounded-full border-[1.5px] border-marca px-5 py-[9px] text-rotulo text-marca focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca disabled:cursor-default disabled:opacity-50" type="button" data-paso-agregar>
+                <button class="inline-flex cursor-pointer items-center gap-2 self-start rounded-full border-[1.5px] border-marca boton-hover-borde px-5 py-[9px] text-rotulo text-marca focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca disabled:cursor-default disabled:opacity-50" type="button" data-paso-agregar>
                     <?= angelitozzz_svg('administrador/mas', 'size-4') // SVG fijo del tema. ?>
                     <?= esc_html__('Agregar paso', 'angelitozzz') ?>
                 </button>
@@ -451,7 +451,7 @@ $campo_html = static function (string $nombre, string $texto, string $control, s
         <div class="<?= esc_attr('flex flex-col gap-4 sm:flex-row sm:items-end ' . ($portada_url === '' ? 'hidden' : '')) ?>" data-portada-vista>
             <img class="aspect-[3/2] w-full max-w-[420px] rounded-[16px] bg-fondo object-cover" src="<?= esc_url($portada_url) ?>" alt="<?= esc_attr__('Vista previa de la portada', 'angelitozzz') ?>" data-portada-imagen>
             <div class="flex flex-wrap gap-3">
-                <button class="inline-flex cursor-pointer items-center rounded-full border-[1.5px] border-marca px-6 py-[10px] text-rotulo text-marca focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca disabled:cursor-default disabled:opacity-50" type="button" data-portada-cambiar><?= esc_html__('Cambiar', 'angelitozzz') ?></button>
+                <button class="inline-flex cursor-pointer items-center rounded-full border-[1.5px] border-marca boton-hover-borde px-6 py-[10px] text-rotulo text-marca focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca disabled:cursor-default disabled:opacity-50" type="button" data-portada-cambiar><?= esc_html__('Cambiar', 'angelitozzz') ?></button>
                 <button class="inline-flex cursor-pointer items-center rounded-full border-[1.5px] border-acento px-6 py-[10px] text-rotulo text-acento focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca disabled:cursor-default disabled:opacity-50" type="button" data-portada-quitar><?= esc_html__('Quitar', 'angelitozzz') ?></button>
             </div>
         </div>
@@ -462,7 +462,7 @@ $campo_html = static function (string $nombre, string $texto, string $control, s
     <div class="flex flex-wrap items-center justify-end gap-4 max-md:flex-col-reverse max-md:[&>*]:w-full max-md:[&>*]:justify-center">
         <?php // "Guardado": visible junto a los botones y anunciado (role="status"). ?>
         <p class="mr-auto flex items-center text-cuerpo text-marca empty:hidden max-md:mr-0 max-md:text-center" role="status" data-estado></p>
-        <button class="inline-flex cursor-pointer items-center gap-[10px] whitespace-nowrap rounded-full border-[1.5px] border-marca py-[14px] pl-[28px] pr-[28px] text-rotulo text-marca focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca disabled:cursor-default disabled:opacity-50"
+        <button class="inline-flex cursor-pointer items-center gap-[10px] whitespace-nowrap rounded-full border-[1.5px] border-marca boton-hover-borde py-[14px] pl-[28px] pr-[28px] text-rotulo text-marca focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca disabled:cursor-default disabled:opacity-50"
             type="submit" value="borrador" data-accion="borrador"><?= esc_html__('Guardar borrador', 'angelitozzz') ?></button>
         <?php get_template_part('template-parts/components/boton', null, [
             'texto'  => __('Continuar: agregar contenido', 'angelitozzz'),

@@ -50,7 +50,7 @@ $inmediatas = is_paged() ? 0 : 3;
             <?php angelitozzz_query_pagination([
                 'more_text' => __('Ver más', 'angelitozzz'),
                 // El enlace del motor con el aspecto del botón `boton` variante secundario, sin flecha.
-                'class'     => 'mt-20 flex justify-center [&>a]:inline-flex [&>a]:items-center [&>a]:gap-[10px] [&>a]:rounded-full [&>a]:border-[1.5px] [&>a]:border-marca [&>a]:py-[14px] [&>a]:px-[28px] [&>a]:text-rotulo [&>a]:whitespace-nowrap [&>a]:text-marca [&>a]:focus-visible:outline-2 [&>a]:focus-visible:outline-offset-2 [&>a]:focus-visible:outline-marca',
+                'class'     => 'mt-20 flex justify-center [&>a]:inline-flex [&>a]:items-center [&>a]:gap-[10px] [&>a]:rounded-full [&>a]:border-[1.5px] [&>a]:border-marca [&>a]:py-[14px] [&>a]:px-[28px] [&>a]:text-rotulo [&>a]:whitespace-nowrap [&>a]:text-marca [&>a]:boton-hover-borde [&>a]:focus-visible:outline-2 [&>a]:focus-visible:outline-offset-2 [&>a]:focus-visible:outline-marca',
             ]); ?>
         </div>
     </div>

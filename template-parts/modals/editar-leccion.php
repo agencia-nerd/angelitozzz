@@ -26,7 +26,7 @@ $campo    = 'w-full rounded-[12px] border border-neutro bg-fondo px-6 py-4 text-
 $etiqueta = 'text-rotulo text-marca';
 $ayuda    = 'text-caption text-tinta-suave';
 $error    = 'text-caption text-acento empty:hidden';
-$chico    = 'inline-flex cursor-pointer items-center justify-center whitespace-nowrap rounded-full border-[1.5px] border-marca px-4 py-2 text-cuerpo-s text-marca focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca';
+$chico    = 'inline-flex cursor-pointer items-center justify-center whitespace-nowrap rounded-full border-[1.5px] border-marca boton-hover-borde px-4 py-2 text-cuerpo-s text-marca focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca';
 $barra    = 'flex size-8 cursor-pointer items-center justify-center rounded-[8px] border border-neutro bg-blanco text-marca hover:border-marca aria-pressed:bg-marca aria-pressed:text-blanco focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca';
 
 angelitozzz_modal_start('editar-leccion', [
@@ -241,10 +241,10 @@ angelitozzz_modal_start('editar-leccion', [
         <h3 class="text-h3 text-marca" id="leccion-descartar-titulo"><?= esc_html__('¿Descartar los cambios?', 'angelitozzz') ?></h3>
         <p class="max-w-[440px] text-cuerpo text-tinta" id="leccion-descartar-texto"><?= esc_html__('Tienes cambios sin guardar en esta lección. Si los descartas, se pierden.', 'angelitozzz') ?></p>
         <div class="mt-2 flex justify-center gap-4 max-sm:w-full max-sm:flex-col-reverse">
-            <button class="inline-flex cursor-pointer items-center justify-center gap-[10px] whitespace-nowrap rounded-full border-[1.5px] border-marca px-[28px] py-[14px] text-rotulo text-marca focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca"
+            <button class="inline-flex cursor-pointer items-center justify-center gap-[10px] whitespace-nowrap rounded-full border-[1.5px] border-marca boton-hover-borde px-[28px] py-[14px] text-rotulo text-marca focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca"
                 type="button" data-leccion-seguir><?= esc_html__('Seguir editando', 'angelitozzz') ?></button>
             <?php // Mismo aspecto que el componente boton frambuesa con flecha (que no imprime un <button type="button"> suelto). ?>
-            <button class="inline-flex cursor-pointer items-center justify-center gap-[10px] whitespace-nowrap rounded-full bg-acento py-[14px] pl-[28px] pr-[24px] text-rotulo text-blanco focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca"
+            <button class="inline-flex cursor-pointer items-center justify-center gap-[10px] whitespace-nowrap rounded-full bg-acento boton-hover py-[14px] pl-[28px] pr-[24px] text-rotulo text-blanco focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca"
                 type="button" data-leccion-descartar-confirmar>
                 <span><?= esc_html__('Descartar cambios', 'angelitozzz') ?></span>
                 <svg class="size-[18px] shrink-0" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25" /></svg>
@@ -254,7 +254,7 @@ angelitozzz_modal_start('editar-leccion', [
 
     <div class="flex flex-none flex-wrap items-center justify-end gap-4 border-t border-neutro px-8 py-5 max-sm:flex-col-reverse max-sm:px-4" data-leccion-pie>
         <p class="text-caption text-tinta-suave max-sm:text-center" id="leccion-espera" hidden data-leccion-espera><?= esc_html__('Espera a que termine de subir el video.', 'angelitozzz') ?></p>
-        <button class="inline-flex cursor-pointer items-center justify-center gap-[10px] whitespace-nowrap rounded-full border-[1.5px] border-marca px-[28px] py-[14px] text-rotulo text-marca focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca"
+        <button class="inline-flex cursor-pointer items-center justify-center gap-[10px] whitespace-nowrap rounded-full border-[1.5px] border-marca boton-hover-borde px-[28px] py-[14px] text-rotulo text-marca focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca"
             type="button" data-leccion-cancelar><?= esc_html__('Cancelar', 'angelitozzz') ?></button>
         <?php get_template_part('template-parts/components/boton', null, [
             'texto'  => __('Guardar lección', 'angelitozzz'),

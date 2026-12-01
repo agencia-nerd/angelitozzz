@@ -44,7 +44,7 @@ if (!$checkout->is_registration_enabled() && $checkout->is_registration_required
 $id_form = 'angelitozzz-checkout';
 
 $texto_boton = (string) apply_filters('woocommerce_order_button_text', __('Pagar ahora', 'angelitozzz'));
-$boton_html  = '<button type="submit" form="' . esc_attr($id_form) . '" class="inline-flex cursor-pointer items-center gap-[10px] whitespace-nowrap rounded-full bg-acento py-[14px] pl-[28px] pr-[24px] text-rotulo text-blanco focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca w-full justify-center" name="woocommerce_checkout_place_order" id="place_order" value="' . esc_attr($texto_boton) . '" data-value="' . esc_attr($texto_boton) . '">'
+$boton_html  = '<button type="submit" form="' . esc_attr($id_form) . '" class="inline-flex cursor-pointer items-center gap-[10px] whitespace-nowrap rounded-full bg-acento boton-hover py-[14px] pl-[28px] pr-[24px] text-rotulo text-blanco focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca w-full justify-center" name="woocommerce_checkout_place_order" id="place_order" value="' . esc_attr($texto_boton) . '" data-value="' . esc_attr($texto_boton) . '">'
     . '<span>' . esc_html($texto_boton) . '</span>'
     . '<svg class="size-[18px] shrink-0" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25" /></svg>'
     . '</button>';

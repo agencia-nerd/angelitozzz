@@ -94,7 +94,7 @@ angelitozzz_modal_start('selecciona-edad', [
     </div>
 
     <div class="mt-5 flex justify-center">
-        <button type="button" class="inline-flex cursor-pointer items-center gap-[10px] whitespace-nowrap rounded-full bg-acento py-[14px] pl-[28px] pr-[24px] text-rotulo text-blanco focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca disabled:cursor-default disabled:opacity-50" data-solucion-agregar disabled>
+        <button type="button" class="inline-flex cursor-pointer items-center gap-[10px] whitespace-nowrap rounded-full bg-acento boton-hover py-[14px] pl-[28px] pr-[24px] text-rotulo text-blanco focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca disabled:cursor-default disabled:opacity-50" data-solucion-agregar disabled>
             <span><?= esc_html__('Agregar al carrito', 'angelitozzz') ?></span>
             <svg class="size-[18px] shrink-0" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25" /></svg>
         </button>
