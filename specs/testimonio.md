@@ -17,7 +17,7 @@
     - Nombre, foto y texto son nativos de WordPress (título, imagen destacada, contenido): no son campos.
     - La categoría es la taxonomía nativa `categoria_testimonio` (Soluciones de Sueño, Mundo Angelitozzz), una sola por testimonio; no es un campo ACF y se elige en la caja de la taxonomía.
     - Los campos se imprimen en `template-parts/components/testimonio-card.php`, que usa `archive-testimonio.php` (ver `testimonios.md`).
-    - Contenido de ejemplo para la carga inicial: las 5 tarjetas del diseño (Giannina, Andrea, Javiera, Bernardita, Joanna) con sus fotos de `specs/figma/lectura/testimonios/assets/`.
+    - Contenido de la carga inicial: los 28 testimonios reales de angelitozzz.com/testimonios/ (importados el 2026-12-01; el texto tal cual, también los 5 en inglés), con sus fotos en WebP en `assets/img/testimonios/` (4 no tienen foto en el original: sin imagen destacada, la tarjeta muestra la misma imagen de "sin imagen" de los cursos, `assets/img/ayudarte-imagen-not-found.webp`). La categoría sale del texto (plan y horarios → Soluciones de Sueño; acompañamiento y apoyo → Mundo Angelitozzz) y los que no encajan claro se repartieron al azar: 14 y 14. Estrellas 5 (el original no las tiene); la ciudad y el año no tienen campo.
 - **Estado:** aplicado
 
 ## Sección: ficha

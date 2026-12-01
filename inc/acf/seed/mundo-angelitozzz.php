@@ -68,38 +68,6 @@ return [
         ],
         'mundo_angelitozzz_testimonios' => [
             'titulo'       => 'Lo que dicen las mamás que ya son parte de Mundo Angelitozzz.',
-            'testimonios'  => [
-                [
-                    'texto'     => '“Bárbara, te quiero agradecer por tu guía durante todo este proceso. ¡Noah está durmiendo mejor que nunca y yo no lo puedo creer!”',
-                    'autora'    => 'Raisa',
-                    'detalle'   => 'Bebé de 5 meses',
-                    'estrellas' => 5,
-                ],
-                [
-                    'texto'     => '“¡Amelia es una niña feliz! Lograste lo imposible: ahora le cuento un cuento, le digo buenas noches y se duerme tranquila.”',
-                    'autora'    => 'Cami',
-                    'detalle'   => 'Niña de 2 años',
-                    'estrellas' => 5,
-                ],
-                [
-                    'texto'     => '“Balli, miles de gracias por la ayuda y la paciencia. Ni te imaginas cuán agradecida estoy: Martín ya duerme de corrido.”',
-                    'autora'    => 'Bernardita y Martín',
-                    'detalle'   => 'Bebé de 5 meses',
-                    'estrellas' => 5,
-                ],
-                [
-                    'texto'     => '“Probé de todo y nada funcionaba. Con el plan de Bárbara, en una semana mi bebé dormía en su cuna.”',
-                    'autora'    => 'Carolina, mamá de Tomás',
-                    'detalle'   => 'Bebé de 6 meses',
-                    'estrellas' => 5,
-                ],
-                [
-                    'texto'     => '“Pensé que nunca iba a volver a dormir una noche completa. Hoy dormimos todos.”',
-                    'autora'    => 'Andrea, mamá de Lucas',
-                    'detalle'   => 'Bebé de 7 meses',
-                    'estrellas' => 5,
-                ],
-            ],
             'boton'        => ['title' => 'Ver más testimonios', 'url' => '/testimonios/'],
         ],
         'mundo_angelitozzz_cta_mundo' => [

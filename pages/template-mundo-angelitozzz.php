@@ -10,18 +10,8 @@ defined('ABSPATH') || exit;
 
 get_header();
 
-// Testimonios propios de esta página (independientes de Inicio y del tipo `testimonio`).
+// Título y botón del grupo; las tarjetas son los testimonios de la categoría "Mundo Angelitozzz".
 $testimonios_grupo = get_field('mundo_angelitozzz_testimonios') ?: [];
-
-$testimonios = [];
-foreach ((array) ($testimonios_grupo['testimonios'] ?? []) as $fila) {
-    $testimonios[] = [
-        'texto'     => (string) ($fila['texto'] ?? ''),
-        'autora'    => (string) ($fila['autora'] ?? ''),
-        'detalle'   => (string) ($fila['detalle'] ?? ''),
-        'estrellas' => (int) ($fila['estrellas'] ?? 0),
-    ];
-}
 ?>
 
 <main id="main-content" class="overflow-x-clip">
@@ -32,7 +22,7 @@ foreach ((array) ($testimonios_grupo['testimonios'] ?? []) as $fila) {
 
     get_template_part('template-parts/components/testimonios-slider', null, [
         'titulo'      => (string) ($testimonios_grupo['titulo'] ?? ''),
-        'testimonios' => $testimonios,
+        'testimonios' => angelitozzz_testimonios_slider_items('mundo-angelitozzz'),
         'boton'       => $testimonios_grupo['boton'] ?? null,
     ]);
 

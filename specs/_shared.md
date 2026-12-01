@@ -88,7 +88,7 @@ En este sitio:
 - **Ajustes del sitio** (`specs/opciones.md`): el cintillo de promociones y el modal que abre (con su formulario y la pantalla de gracias), los números de WhatsApp, las redes sociales y el texto del newsletter del pie.
 - **Fijo en `footer.php`:** el crédito "Made with ♥ NERD" (firma de la agencia, no lo edita el cliente).
 - **Obligatorio en todas las páginas** (nota de Inicio): cintillo, header y footer. Viven en `header.php` y `footer.php`, nunca dentro de una plantilla de página.
-- **Fondo de nubes:** lo usan Inicio y Soluciones de sueño (`pagina-fondo-nubes.webp`), no todas las páginas. Se queda quieta al hacer scroll (`background-attachment: fixed`; en móvil, donde iOS no lo respeta, una capa `position: fixed` detrás del contenido). Es de cada página y se documenta en su spec.
+- **Fondo de nubes:** lo usan Inicio, Soluciones de sueño y cada solución (`src/img/pagina-fondo-nubes.svg`), no todas las páginas. La imagen acompaña el scroll con parallax: una capa `position: fixed` detrás del contenido con la tira entera (SVG de 1982 × 11186 desde el 2026-12-01, a todo el ancho y nunca menos de 1200 px) que `src/js/modules/fondo-nubes.js` sube más lento que la página (como mucho a la mitad de velocidad), así se va viendo entera; sin JS o con `prefers-reduced-motion` se queda quieta mostrando la parte de arriba. Es de cada página y se documenta en su spec.
 
 ### Menús
 
@@ -333,8 +333,8 @@ Cada componente vive en `template-parts/components/<nombre>.php` y recibe sus da
 
 - **Origen:** componente Figma "Testimonios · Tarjetas" (home/testimonios y mundo-angelitozzz/testimonios)
 - **Destino:** `template-parts/components/testimonios-slider.php`
-- **Argumentos:** `titulo` (string, requerido), `testimonios` (array de `autora`, `detalle`, `estrellas`, `texto`; requerido), `boton` (array link, lleva a la página Testimonios). El movimiento es de `src/js/modules/testimonios-slider.js` (cinta continua e infinita, automática, sin Swiper: clona las tarjetas, se pausa al pasar el mouse y con un botón Pausar/Reanudar; con movimiento reducido o sin JS queda una fila con scroll horizontal). Cambiado de "no automático" a pedido del usuario el 2026-11-27
-- **Se usa en:** home/testimonios, mundo-angelitozzz/testimonios (cada página con su propio repetidor)
+- **Argumentos:** `titulo` (string, requerido), `testimonios` (array de `autora`, `detalle`, `estrellas`, `texto`; requerido: lo arma `angelitozzz_testimonios_slider_items($categoria)` de `inc/testimonios-slider.php` desde el tipo `testimonio`), `boton` (array link, lleva a la página Testimonios). El texto de cada tarjeta se corta en 4 líneas como máximo (`line-clamp-4`). El movimiento es de `src/js/modules/testimonios-slider.js` (cinta continua e infinita, automática, sin Swiper: clona las tarjetas, se pausa al pasar el mouse y con un botón Pausar/Reanudar; con movimiento reducido o sin JS queda una fila con scroll horizontal). Cambiado de "no automático" a pedido del usuario el 2026-11-27
+- **Se usa en:** home/testimonios (todos los testimonios), mundo-angelitozzz/testimonios (categoría "Mundo Angelitozzz")
 
 ### testimonio-card
 
