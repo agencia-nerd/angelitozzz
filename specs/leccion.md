@@ -269,11 +269,20 @@ Contenido del diseño (del plugin, no campos): lección "Bienvenida" con 7 párr
 
 ## Sección: activacion
 
-- **Origen:** pedido del usuario (2026-11-29): "Bloque \"Activa a Angelita\": debajo de la descripción del video 1. El botón lleva al WhatsApp del chatbot (enlace lo entrega el equipo del chatbot)". Sin frame en Figma: usa la tarjeta del banner de Mundo (decisión del usuario).
-- **Destino:** `template-parts/pages/leccion/activacion.php`, `template-parts/components/banner-tarjeta.php`
+- **Origen:** pedido del usuario (2026-11-29): "Bloque \"Activa a Angelita\": debajo de la descripción del video 1. El botón lleva al WhatsApp del chatbot (enlace lo entrega el equipo del chatbot)". Hasta el 2026-11-30 no tenía frame y usaba la tarjeta del banner de Mundo. Desde el 2026-11-30 sigue el Figma **3639:1652** ("Activación de Angelita (bloque nuevo)"). Decisiones del usuario: el botón principal va al WhatsApp de Ajustes del sitio, el enlace secundario al WhatsApp coach, y los dos se pueden cambiar en el constructor con "Lleva a".
+- **Destino:** `template-parts/pages/leccion/activacion.php`, `assets/img/leccion/icono-whatsapp.svg`
 - **Grupo:** ninguno
 - **Skill:** wp-helper
-- **Comportamiento:** solo en la primera lección de un curso con "Incluye el bloque \"Activa a Angelita\"" encendido y con enlace (`angelitozzz_cursos_activacion()` del plugin, 0.16.0), debajo de las pestañas Resumen / Materiales (el preámbulo dice "encontrarás el botón de activación de Angelita más abajo"). Componente `banner-tarjeta` con la luna de Angelita (`assets/img/leccion/angelita-luna.svg`) en el círculo; título, texto y botón salen del curso; el botón abre el WhatsApp del chatbot en pestaña nueva. Sin enlace no se muestra.
+- **Comportamiento:** sale solo en la primera lección de un curso con "Incluye el bloque \"Activa a Angelita\"" encendido, debajo de las pestañas Resumen / Materiales (el preámbulo dice "encontrarás el botón de activación de Angelita más abajo").
+    - Los datos salen del curso con `angelitozzz_cursos_activacion()` del plugin (0.18.0), con los enlaces ya armados: título, texto, nota final, botón y enlace secundario.
+    - Diseño del Figma: tarjeta `--color-marca`, radio 24, padding 36/44/36/40, 32 px entre el ícono y el texto.
+        - Ícono de WhatsApp de 72 px, decorativo.
+        - Título `--text-h3` en `--color-fondo` y texto `--text-cuerpo-l` en `--color-neutro`, con `angelitozzz_highlight()`.
+        - Fila con el componente `boton` claro con flecha y el enlace secundario subrayado (`--text-rotulo`, `--color-fondo-rosa`), con 24 px entre los dos.
+        - Nota final en cursiva (`--text-nota`, `--color-etiqueta`).
+    - Los dos se abren en pestaña nueva.
+    - En móvil se apila: ícono de 56 px arriba, el botón a todo el ancho y el título en `--text-h4`.
+    - Sin enlace en el botón principal (falta el enlace propio o el número de WhatsApp de Ajustes del sitio), el bloque no se muestra. Sin texto o sin enlace en el secundario, solo falta ese enlace.
 - **Estado:** aplicado
 
 **Campos ACF**
@@ -285,3 +294,6 @@ Contenido del diseño (del plugin, no campos): lección "Bienvenida" con 7 párr
 
 - [x] Cumple los criterios comunes de `_shared.md`
 - [x] Sale en la primera lección solo con el interruptor encendido y con enlace, debajo de las pestañas; el botón abre WhatsApp en pestaña nueva (2026-11-29, probado por CLI y en captura)
+- [x] (Figma 3639:1652) El botón principal abre `https://wa.me/<WhatsApp de Ajustes>` y el enlace secundario `https://wa.me/<WhatsApp coach>`, con el mensaje de cada uno si lo hay, los dos en pestaña nueva y con aviso para lectores de pantalla (2026-11-30, probado por CLI)
+- [x] Captura a 1440 y 390 px comparada con el Figma, con el bloque suelto: botón de 280×51 y enlace de 408×23, como en el Figma, y sin desborde a 390 px (2026-11-30, CDP)
+- [ ] Revisado dentro de una lección real con el interruptor encendido

@@ -39,6 +39,26 @@ export function initConstructorBasico() {
     const el = form.elements;
     const preambulo = form.querySelector('[data-preambulo]');
     const aviso = (dato, visible) => form.querySelector(`[data-aviso="${dato}"]`)?.classList.toggle('hidden', !visible);
+
+    // Botones con "Lleva a" (plugin 0.18.0): prefijo del botón → interruptor de su bloque. Con "Un enlace" se ve el
+    // campo Enlace; con un WhatsApp, el Mensaje (el otro se oculta sin borrarse). Si el número de ese WhatsApp falta
+    // en Ajustes del sitio, o falta el enlace, avisa (solo si el botón tiene texto).
+    const BOTONES = { mundo: 'mes_mundo', activacion: 'con_activacion', activacion_secundario: 'con_activacion' };
+    const conNumero = {
+        whatsapp: form.dataset.conWhatsapp === '1',
+        whatsapp_coach: form.dataset.conWhatsappCoach === '1',
+    };
+    const sincronizarBoton = (p) => {
+        const destino = el[`${p}_destino`]?.value || 'enlace';
+        form.querySelectorAll(`[data-lleva-a="${p}"]`).forEach((zona) => {
+            zona.classList.toggle('hidden', (zona.dataset.para === 'enlace') !== (destino === 'enlace'));
+        });
+        const listo = el[BOTONES[p]]?.checked && Boolean(el[`${p}_boton`]?.value.trim());
+        aviso(`${p}-enlace`, listo && destino === 'enlace' && !el[`${p}_enlace`]?.value.trim());
+        aviso(`${p}-whatsapp`, listo && destino === 'whatsapp' && !conNumero.whatsapp);
+        aviso(`${p}-whatsapp_coach`, listo && destino === 'whatsapp_coach' && !conNumero.whatsapp_coach);
+    };
+
     const sincronizarAvisos = () => {
         const esSuscripcion = el.tipo?.value === 'suscripcion';
         ['mes_mundo', 'con_activacion', 'con_preambulo'].forEach((nombre) => {
@@ -46,13 +66,22 @@ export function initConstructorBasico() {
         });
         aviso('ilimitado', esSuscripcion && el.duracion?.value === '0');
         aviso('mundo-suscripcion', esSuscripcion && el.mes_mundo?.checked);
-        aviso('mundo-enlace', el.mes_mundo?.checked && !el.mundo_enlace?.value.trim());
-        aviso('activacion-enlace', el.con_activacion?.checked && !el.activacion_enlace?.value.trim());
+        Object.keys(BOTONES).forEach(sincronizarBoton);
         aviso('preambulo-titulo', el.con_preambulo?.checked && !el.preambulo_titulo?.value.trim());
     };
-    ['tipo', 'duracion', 'mes_mundo', 'con_activacion', 'con_preambulo'].forEach((nombre) => el[nombre]?.addEventListener('change', sincronizarAvisos));
-    ['mundo_enlace', 'activacion_enlace', 'preambulo_titulo'].forEach((nombre) => el[nombre]?.addEventListener('input', sincronizarAvisos));
+    const BOTON_CAMPOS = Object.keys(BOTONES).flatMap((p) => [`${p}_boton`, `${p}_enlace`]);
+    const BOTON_SELECTS = Object.keys(BOTONES).map((p) => `${p}_destino`);
+    ['tipo', 'duracion', 'mes_mundo', 'con_activacion', 'con_preambulo', ...BOTON_SELECTS].forEach((nombre) => el[nombre]?.addEventListener('change', sincronizarAvisos));
+    ['preambulo_titulo', ...BOTON_CAMPOS].forEach((nombre) => el[nombre]?.addEventListener('input', sincronizarAvisos));
     sincronizarAvisos();
+
+    /** Botón de un bloque para la API: texto, adónde lleva, enlace y mensaje. */
+    const datosBoton = (p) => ({
+        boton: el[`${p}_boton`]?.value ?? '',
+        destino: el[`${p}_destino`]?.value ?? '',
+        enlace: el[`${p}_enlace`]?.value.trim() ?? '',
+        mensaje: el[`${p}_mensaje`]?.value ?? '',
+    });
 
     // Pasos del preámbulo: número, nombres accesibles, Subir/Bajar desactivados en los extremos y tope. Se ordenan
     // arrastrando el asa; Subir/Bajar quedan para el teclado (visibles con el foco) y el celular.
@@ -336,8 +365,9 @@ export function initConstructorBasico() {
         activacion: {
             titulo: form.elements.activacion_titulo?.value ?? '',
             texto: form.elements.activacion_texto?.value ?? '',
-            boton: form.elements.activacion_boton?.value ?? '',
-            enlace: form.elements.activacion_enlace?.value.trim() ?? '',
+            pie: form.elements.activacion_pie?.value ?? '',
+            ...datosBoton('activacion'),
+            secundario: datosBoton('activacion_secundario'),
         },
         con_preambulo: Boolean(form.elements.con_preambulo?.checked),
         preambulo: {
@@ -354,8 +384,7 @@ export function initConstructorBasico() {
             titulo: form.elements.mundo_titulo?.value ?? '',
             texto: form.elements.mundo_texto?.value ?? '',
             pie: form.elements.mundo_pie?.value ?? '',
-            boton: form.elements.mundo_boton?.value ?? '',
-            enlace: form.elements.mundo_enlace?.value.trim() ?? '',
+            ...datosBoton('mundo'),
         },
     });
 

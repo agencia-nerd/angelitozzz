@@ -101,14 +101,31 @@
             - "Precio (USD)" (número con 2 decimales, mayor o igual a 0, requerido) y "Precio de lanzamiento (opcional)" (menor que el precio, o vacío).
         - "Duración del acceso" en la fila completa (select: 4 meses, 6 meses, 12 meses, Acceso ilimitado).
         - **Tarjeta "Lo que incluye la primera lección"** (decisión del usuario, 2026-11-29), entre "Información del curso" e "Imagen de portada": tres interruptores independientes entre sí y del select "Suscripción". Al apagar uno, sus campos se ocultan sin borrarse.
-            - **"Incluye mes gratis en Mundo Angelitozzz"** (`_angelitozzz_mes_mundo`): ayuda "Muestra el banner del mes gratis en la primera lección del curso y el bloque en la página de gracias y en el correo de la compra." Campos (`_angelitozzz_mundo`, desde el 2026-11-30, plugin 0.17.0; antes eran los mismos para todos en Ajustes del sitio): "Enlace" (URL `https`, la prueba gratuita en nas.io; placeholder "https://nas.io/…"), "Título", "Texto" (área de texto), "Pie" (línea en cursiva) y "Texto del botón", en el mismo orden y con el mismo marcado que "Activa a Angelita". Valores por defecto, editables: "Tu mes gratis en Mundo Angelitozzz", "Incluido con tu curso: sesiones grupales en vivo con Bárbara todos los miércoles a las 10:00am (Perú/Colombia) y la videoteca de talleres.", "Si ya lo activaste, puedes ignorar este mensaje.", "Activar mi mes gratis" y enlace vacío. Se ve en la primera lección (`leccion.md` → `banner-mundo`), en gracias y en el correo de la compra.
-            - **"Incluye el bloque \"Activa a Angelita\""** (`_angelitozzz_con_activacion` y `_angelitozzz_activacion`): campos "Título", "Texto" (área de texto), "Texto del botón" y "Enlace de WhatsApp" (URL `https`, el del chatbot, que entrega su equipo). Valores por defecto, editables: "¿Lista para empezar? Activa a Angelita", "Cuando quieras iniciar tus dos semanas de acompañamiento, escríbele a Angelita por WhatsApp. Ese día empiezan, no antes.", "Activar a Angelita" y enlace vacío. Se ve en la primera lección (`leccion.md` → `activacion`).
+            - **"Incluye mes gratis en Mundo Angelitozzz"** (`_angelitozzz_mes_mundo`): ayuda "Muestra el banner del mes gratis en la primera lección del curso y el bloque en la página de gracias y en el correo de la compra." Campos (`_angelitozzz_mundo`, desde el 2026-11-30, plugin 0.17.0; antes eran los mismos para todos en Ajustes del sitio): "Título", "Texto" (área de texto), "Pie (en cursiva)" y el **botón** (ver "Botón con Lleva a", abajo), por defecto con "Lleva a" = "Un enlace" (la prueba gratuita en nas.io; placeholder "https://nas.io/…", ayuda "La prueba gratuita de Mundo Angelitozzz. Tiene que empezar con https://"). Valores por defecto, editables: "Tu mes gratis en Mundo Angelitozzz", "Incluido con tu curso: sesiones grupales en vivo con Bárbara todos los miércoles a las 10:00am (Perú/Colombia) y la videoteca de talleres.", "Si ya lo activaste, puedes ignorar este mensaje.", "Activar mi mes gratis" y enlace vacío. Se ve en la primera lección (`leccion.md` → `banner-mundo`), en gracias y en el correo de la compra.
+            - **"Incluye el bloque \"Activa a Angelita\""** (`_angelitozzz_con_activacion` y `_angelitozzz_activacion`; Figma 3639:1652 desde el 2026-11-30, plugin 0.18.0). Ayuda: "Bloque para activar el acompañamiento por WhatsApp, en la primera lección, debajo del resumen y los materiales." Campos:
+                - "Título", "Texto" (área de texto) y "Nota final (en cursiva)".
+                - Grupo "Botón principal" con el botón; por defecto "Lleva a" = WhatsApp.
+                - Grupo "Enlace secundario (opcional)", con la ayuda "Se ve como un enlace subrayado al lado del botón. Déjalo sin texto si no lo quieres." Lleva el mismo botón; por defecto "Lleva a" = WhatsApp coach.
+                - Valores por defecto, editables:
+                    - título "Cuando estés lista, activa a Angelita";
+                    - texto "Desde ese momento comienzan tus 2 semanas de acompañamiento 24/7 por WhatsApp. Puedes activarla cuando quieras dentro de tus 4 meses de acceso.";
+                    - nota "El reloj corre desde que tú decides — no desde que compraste. Solo puedes activarla una vez.";
+                    - botón "Activar a Angelita por WhatsApp";
+                    - secundario "¿Necesitas más tiempo? Compra semanas adicionales — $27 USD".
+                - Se ve en la primera lección (`leccion.md` → `activacion`).
+                - Hasta la 0.17.1 tenía un campo "Enlace de WhatsApp" (URL `https` del chatbot). La migración 6 pasó los cursos guardados a la forma nueva: los que tenían los textos por defecto viejos tomaron los nuevos, y un enlace viejo quedó como "Un enlace".
+            - **Botón con "Lleva a"** (decisión del usuario, 2026-11-30: que se pueda cambiar sin programar). Lo comparten Mundo y los dos botones de "Activa a Angelita":
+                - "Texto del botón" y "Lleva a" en una fila. "Lleva a" es un select: "Un enlace", "WhatsApp (Ajustes del sitio)" o "WhatsApp coach (Ajustes del sitio)", con la ayuda "Los números de WhatsApp se cambian en Ajustes del sitio → Contacto."
+                - Debajo va "Enlace" (URL `https`) con "Un enlace", o "Mensaje de WhatsApp (opcional)" con un WhatsApp. La ayuda del mensaje es "Se escribe solo en el chat al abrir WhatsApp. La alumna lo puede cambiar antes de enviarlo." El otro campo se oculta sin borrarse.
+                - Los números salen de `opciones_contacto_whatsapp` y `opciones_contacto_whatsapp_coach`. El plugin arma `https://wa.me/<número>?text=<mensaje>`.
             - **"Incluye preámbulo"** (`_angelitozzz_con_preambulo` y `_angelitozzz_preambulo`): el mensaje de arriba del video en la primera lección (`leccion.md` → `mensaje-angelita-pro`). Campos: "Título", "Descripción" (área de texto; cada Enter es otra línea), "Pasos" (lista numerada con "Agregar paso" y "Quitar"; se ordena arrastrando el asa, como en el paso Contenido, y "Subir"/"Bajar" quedan para el teclado, visibles al recibir el foco, y para el celular, donde no hay asa; máximo 6) y "Nota final". Un curso que nunca guardó el preámbulo trae el texto de Angelita Pro.
         - **Avisos** (`role="status"`, en rojo `--color-acento` con un ícono "!"; no bloquean, lo decide Bárbara):
             - Suscripción = Sí y "Acceso ilimitado" (debajo del select Suscripción): "Un acceso ilimitado no vence, así que no se renueva. Elige 4, 6 o 12 meses."
             - Mes gratis encendido y Suscripción = Sí: "Este curso es de suscripción. Las suscripciones normalmente no incluyen el mes gratis en Mundo: te recomendamos no activarlo." (F5-c, 2026-11-19).
-            - Mes gratis encendido y sin enlace: "Sin enlace, el banner no se mostrará." (desde el 2026-11-30; antes miraba el enlace de Ajustes del sitio).
-            - "Activa a Angelita" encendido y sin enlace: "Sin enlace, el bloque no se mostrará."
+            - Botón con "Lleva a", con su bloque encendido y con texto en el botón, debajo de "Lleva a". Hasta la 0.17.1 estos avisos iban debajo del interruptor y solo miraban el enlace.
+                - "Un enlace" vacío: "Sin enlace, el banner / el bloque / este enlace no se mostrará."
+                - Un WhatsApp sin número en Ajustes del sitio: "Falta el número de WhatsApp (o de WhatsApp coach) en Ajustes del sitio: … no se mostrará."
+                - El secundario sin texto no avisa: simplemente no sale.
             - Preámbulo encendido y sin título: "Sin título, el preámbulo no se mostrará."
         - **Sin "Estado":** el diseño lo tiene, pero se quita porque es el mismo dato que la "Visibilidad" del paso 3. Mientras no se publique, el curso queda en borrador.
     - **"Imagen de portada":**
@@ -143,6 +160,11 @@ Datos que guarda (del plugin, no ACF; `cursos-datos.md` → `curso`): título, e
 - [ ] El select "Suscripción" guarda `suscripcion` o `curso_online`, muestra "Sí" en un curso de suscripción y avisa con "Acceso ilimitado" (2026-11-29)
 - [ ] Los tres interruptores de "Lo que incluye la primera lección" se guardan cada uno por su cuenta, sin depender de Suscripción; al apagar uno se ocultan sus campos sin borrarse; el servidor guarda hasta 6 pasos y solo enlaces https (2026-11-29)
 - [ ] Cada aviso rojo aparece en su caso: ilimitado, Mundo con suscripción, Mundo sin enlace, "Activa a Angelita" sin enlace y preámbulo sin título (2026-11-29)
+- [x] "Lleva a" (2026-11-30, plugin 0.18.0, probado por CDP sin guardar):
+    - "Un enlace" muestra Enlace y oculta Mensaje; un WhatsApp hace lo contrario.
+    - El aviso de enlace sale y se quita al escribirlo.
+    - El secundario sin texto no avisa.
+    - El cuerpo que se guarda lleva `destino`, `enlace`, `mensaje`, `pie` y `secundario`.
 
 ## Sección: paso-contenido
 

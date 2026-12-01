@@ -4,7 +4,8 @@ defined('ABSPATH') || exit;
 /**
  * Enlace de WhatsApp del sitio con el número y el mensaje de Ajustes del sitio (opciones_contacto),
  * listo para el helper de enlaces o el componente boton. Sin número o sin texto: null (no se muestra).
- * Es el único lugar donde se arma el enlace de WhatsApp en PHP.
+ * Es el único lugar del tema donde se arma el enlace de WhatsApp de las páginas. Los botones del constructor de
+ * cursos los arma el plugin, con los números que le da inc/cursos-whatsapp.php.
  */
 function angelitozzz_whatsapp(string $texto): ?array
 {

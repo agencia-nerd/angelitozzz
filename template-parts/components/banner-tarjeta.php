@@ -2,7 +2,7 @@
 
 /**
  * Tarjeta verde del banner (specs/_shared.md → banner-tarjeta; sale del componente Figma "Banner Mundo" 3586:1518).
- * La usan banner-mundo (mes gratis en Mundo) y leccion/activacion ("Activa a Angelita").
+ * La usa banner-mundo (mes gratis en Mundo). "Activa a Angelita" tenía esta tarjeta hasta el Figma 3639:1652 (2026-11-30).
  * Sin título, botón o enlace válido no imprime nada.
  *
  * Responsive según su propio ancho (@container), no el de la pantalla: en la lección, entre 1024 y 1280 px la

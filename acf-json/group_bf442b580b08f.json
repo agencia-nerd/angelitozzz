@@ -246,7 +246,7 @@
                     "name": "whatsapp",
                     "aria-label": "",
                     "type": "text",
-                    "instructions": "Número de WhatsApp de Angelitozzz, con código de país y sin espacios (51999999999). Lo usan los botones \"Escríbeme por WhatsApp\"",
+                    "instructions": "Número de WhatsApp de Angelitozzz, con código de país y sin espacios (51999999999). Lo usan los botones \"Escríbeme por WhatsApp\" y los botones de los cursos que lo elijan en \"Lleva a\"",
                     "required": 1,
                     "conditional_logic": 0,
                     "wrapper": {
@@ -288,7 +288,7 @@
                     "name": "whatsapp_coach",
                     "aria-label": "",
                     "type": "text",
-                    "instructions": "Número de WhatsApp del coach de sueño virtual, con código de país y sin espacios. Lo usa el botón \"Hablar ahora\" del modal",
+                    "instructions": "Número de WhatsApp del coach de sueño virtual, con código de país y sin espacios. Lo usan el botón \"Hablar ahora\" del modal y los botones de los cursos que lo elijan en \"Lleva a\"",
                     "required": 1,
                     "conditional_logic": 0,
                     "wrapper": {
@@ -587,5 +587,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1796053417
+    "modified": 1796094144
 }

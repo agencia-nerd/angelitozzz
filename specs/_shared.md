@@ -282,13 +282,13 @@ Cada componente vive en `template-parts/components/<nombre>.php` y recibe sus da
 - **Origen:** la tarjeta del componente Figma "Banner Mundo" (3586:1518), separada para reutilizarla (2026-11-29)
 - **Destino:** `template-parts/components/banner-tarjeta.php`
 - **Argumentos:** `imagen` (URL de un SVG o imagen fija del tema, decorativa, en el círculo de 96 px con borde dorado), `titulo` (string, requerido), `texto` (string, opcional, con `angelitozzz_highlight()`), `pie` (string, opcional, en cursiva), `boton` (string, requerido), `enlace` (string, requerido: sin enlace válido no imprime nada), `variante` (`leccion` | `confirmacion`, por defecto `leccion`). Degradado verde, `boton` claro sin flecha en pestaña nueva (`angelitozzz_link`). Responsive según su propio ancho (`@container`): desde 768 px de banner, logo, texto y botón en una fila; si no, el botón baja bajo el texto.
-- **Se usa en:** banner-mundo; leccion/activacion ("Activa a Angelita")
+- **Se usa en:** banner-mundo. Hasta el 2026-11-30 también lo usaba leccion/activacion ("Activa a Angelita"); ahora ese bloque tiene su propio marcado según el Figma 3639:1652 (`leccion.md` → `activacion`).
 
 ### banner-mundo
 
 - **Origen:** componente Figma "Banner Mundo" (3586:1518), en la primera lección (`leccion.md`)
 - **Destino:** `template-parts/components/banner-mundo.php`
-- **Argumentos:** `mundo` (array, requerido: el mes gratis del curso con su título, texto, pie, botón y enlace, de `angelitozzz_cursos_mundo()` o `angelitozzz_cursos_mundo_de_pedido()`), `titulo` (string, opcional: reemplaza el del curso), `variante` (`leccion` | `confirmacion`, por defecto `leccion`). Sin `mundo` o sin enlace no imprime nada. Dibuja `banner-tarjeta` con el logo de Mundo. Desde el 2026-11-30 (plugin 0.17.0) ya no lee Ajustes del sitio.
+- **Argumentos:** `mundo` (array, requerido: el mes gratis del curso con su título, texto, pie, botón y enlace, de `angelitozzz_cursos_mundo()` o `angelitozzz_cursos_mundo_de_pedido()`), `titulo` (string, opcional: reemplaza el del curso), `variante` (`leccion` | `confirmacion`, por defecto `leccion`). Sin `mundo` o sin enlace no imprime nada. Dibuja `banner-tarjeta` con el logo de Mundo. Desde el 2026-11-30 (plugin 0.17.0) ya no lee Ajustes del sitio. Desde la 0.18.0 el enlace llega ya armado: el propio del curso o el de un WhatsApp, según "Lleva a".
 - **Se usa en:** leccion/banner-mundo (primera lección de los cursos con mes gratis); gracias/mes-gratis-mundo (`variante` `confirmacion`, título "Espera — hay algo más esperándote")
 
 ### confirmacion-tarjeta
