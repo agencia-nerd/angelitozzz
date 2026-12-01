@@ -49,7 +49,7 @@ Stack: WordPress (Local WP) + Vite + Tailwind + pnpm.
 <!-- wp-helper:end -->
 
 <!-- design-import:start -->
-## Specs de diseño (design-import 1.17.0)
+## Specs de diseño (design-import 1.19.0)
 - Los specs viven en `specs/` (`_index.md`, `_shared.md` y un archivo por página). Son documentación del tema: no se suben al servidor.
 - Aplica solo las páginas con estado `aprobado` en `specs/_index.md` y deja el estado en `aplicado` al terminar.
 - Cada página es un grupo de campos ACF (`Grupo ACF` y `Ubicación` en su spec) y cada sección es un campo `group` (`home_hero`). Blog, catálogo y WooCommerce se describen en la tabla "Contenido dinámico" de `_shared.md`: no escribas consultas, filtros ni lógica de Woo hasta ese paso.
@@ -60,7 +60,7 @@ Stack: WordPress (Local WP) + Vite + Tailwind + pnpm.
 <!-- design-import:end -->
 
 <!-- wp-form:start -->
-## Formularios (wp-form 1.6.0)
+## Formularios (wp-form 1.7.0)
 - Cada form son dos archivos: la definición `inc/forms/<id>.php` y la vista `template-parts/forms/<id>.php`. Muéstralo con `get_template_part('template-parts/forms/<id>')`.
 - No edites el motor (`inc/forms.php`, `inc/forms-entries.php`, `src/js/modules/form.js`): se actualiza desde la skill wp-form.
 - Define los campos, las reglas y los mensajes solo en la definición.
@@ -102,7 +102,7 @@ Stack: WordPress (Local WP) + Vite + Tailwind + pnpm.
 <!-- wp-query:end -->
 
 <!-- wp-accordion:start -->
-## Acordeones (wp-accordion 1.0.0)
+## Acordeones (wp-accordion 1.1.0)
 - Cada acordeón es una vista en `template-parts/accordions/<id>.php` que se muestra con `get_template_part('template-parts/accordions/<id>')`. Ábrelo con `angelitozzz_accordion_start($id, [...])`, un `angelitozzz_accordion_item_start($titulo)` / `_item_end()` por ítem y `angelitozzz_accordion_end()`; el contenido de cada ítem es libre. Con una lista (p. ej. un repeater de ACF) usa `angelitozzz_accordion($id, $items)`.
 - El diseño sale de Figma: clases por parte (`class`, `item_class`, `summary_class`, `title_class`, `icon_class`, `panel_class`), `icon` e `icon_position`. Lo que se repite en varios acordeones va una vez como variable `--accordion-*` en el CSS del proyecto.
 - Es un `<details>` nativo: no pongas enlaces ni botones dentro del título, no ocultes el panel con `display: none` ni armes uno con `div` y `aria-expanded`. Para enlazar un ítem, dale `id` y usa `<a href="#id">`.

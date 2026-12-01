@@ -3,7 +3,7 @@ defined('ABSPATH') || exit;
 
 /*
  * Motor de acordeones (skill wp-accordion).
- * Versión del motor: 1.0.0
+ * Versión del motor: 1.1.0
  *
  * Genérico: no se edita por proyecto. Imprime un <details> nativo por ítem (el navegador da el
  * teclado, el estado abierto/cerrado y el nombre accesible del <summary>) y deja el contenido libre
