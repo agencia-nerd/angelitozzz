@@ -21,13 +21,13 @@
     - El video es el reproductor de Vimeo de cada lección (en Figma, placeholder).
     - **Cambio (decisión del usuario, 2026-11-25):** el video deja Vimeo. Es un archivo privado del sitio que se reproduce con el reproductor del navegador, con dirección firmada y marca de agua (sección `video`). Los materiales aceptan más tipos que PDF (sección `pestanas`). Detalle en `cursos-datos.md` → `archivos-privados` y `acceso`.
     - **Vimeo vuelve (decisión de la clienta y del usuario, 2026-11-27, F5-e):** el video de una lección puede ser un enlace de Vimeo (lo habitual: la clienta tiene sus videos ahí) o un archivo privado. Los dos van en el mismo marco, con la misma marca de agua y la misma pantalla completa (sección `video`).
-    - Mes gratis en Mundo: banner solo en la primera lección del curso (siempre visible), más el bloque en la confirmación de compra y en el correo de pedido. Detalle en la nota “Banner del mes gratis en Mundo”.
+    - Mes gratis en Mundo: banner solo en la primera lección del curso y solo con acceso al curso (inscrita, también quien lo recibió de regalo; una vista previa sin compra no lo ve), más el bloque en la confirmación de compra y en el correo de pedido. Detalle en la nota “Banner del mes gratis en Mundo”.
     - Nota Banner del mes gratis en Mundo (para desarrollo) a continuacion
     - Aplica a Recién Nacidos Go y a los 3 cursos de Horarios (Angelita Pro no incluye el mes gratis). Versión simple, según lo pedido por Bárbara en la Reunión 3 (reducir costos).
     - Correo de pedido de WooCommerce (el que llega por defecto o como sea lo conveniendo, en el proceso se decide si es woo u otro): se le agrega el bloque del mes gratis con el botón “Activar mi mes gratis en Mundo Angelitozzz”, basado en el “Email 1 — Confirmación inmediata” del Web Copy. Sin secuencia de recordatorios.
     - Decidido en la F5-c (2026-11-19): es el correo "Procesando"/"Completado" de WooCommerce a la clienta, con el bloque que imprime `inc/woocommerce/correos.php` (textos y enlace de `opciones_mes_gratis_mundo`; desde el 2026-11-30, los de cada curso, `_angelitozzz_mundo`).
     - Página de confirmación de compra: bloque verde “Espera — hay algo más esperándote” con el mismo botón.
-    - Dentro del curso: el banner de Mundo va solo en la primera lección de cada curso, siempre visible. Sin estados, sin “Ya lo activé” y sin guardar clics. En el resto de lecciones, el recordatorio es el texto de Bárbara (“Revisa tu correo…”).
+    - Dentro del curso: el banner de Mundo va solo en la primera lección de cada curso, visible siempre para quien tiene acceso al curso (no en una vista previa sin compra; auditoría 2026-12-01). Sin estados, sin “Ya lo activé” y sin guardar clics. En el resto de lecciones, el recordatorio es el texto de Bárbara (“Revisa tu correo…”).
     - No va en “Mi cuenta”.
     - Mismo enlace en los tres lugares: la prueba gratuita de nas.io (pendiente que Bárbara lo envíe), editable desde el panel.
     - Compras para regalo: la confirmación y el correo de quien compra no muestran el bloque; quien recibe el curso lo ve en la primera lección.
@@ -117,7 +117,7 @@ Contenido del diseño (del plugin, no campos): módulo "Recién Nacidos Go" con 
 - **Destino:** `template-parts/pages/leccion/mensaje-angelita-pro.php`
 - **Grupo:** ninguno
 - **Skill:** ninguna
-- **Comportamiento:** solo en la primera lección de un curso con "Incluye preámbulo" encendido en el constructor (desde el 2026-11-29; antes, de los cursos de tipo `suscripcion`), arriba del video, como un mensaje. Un curso que nunca guardó ese dato lo muestra si es de suscripción (Angelita Pro).
+- **Comportamiento:** solo en la primera lección de un curso con "Incluye preámbulo" encendido en el constructor (desde el 2026-11-29; antes, de los cursos de tipo `suscripcion`), arriba del video, como un mensaje. Un curso que nunca guardó ese dato lo muestra si es de suscripción (Angelita Pro). Solo con acceso al curso, como el banner de Mundo (auditoría 2026-12-01).
     - **Tarjeta:** horizontal, fondo `--color-fondo-rosa`, radio 24, padding 28/32, sombra `0 8px 24px #23454914`.
     - **Izquierda:** círculo blanco de 88 px con la luna y la estrella (SVG decorativo).
     - **Derecha:**
@@ -216,7 +216,7 @@ Contenido del diseño (del plugin, no campos): módulo "Recién Nacidos Go" con 
 - **Destino:** `template-parts/components/banner-mundo.php`
 - **Grupo:** ninguno
 - **Skill:** wp-helper
-- **Comportamiento:** solo en la primera lección de un curso con "Incluye mes gratis en Mundo" (`_angelitozzz_mes_mundo`), debajo del video y siempre visible, sin estados.
+- **Comportamiento:** solo en la primera lección de un curso con "Incluye mes gratis en Mundo" (`_angelitozzz_mes_mundo`), debajo del video, sin estados. Solo con acceso al curso: inscrita (también quien lo recibió de regalo) o quien gestiona cursos; una vista previa sin compra no lo ve (`angelitozzz_cursos_ve_beneficios_primera()`, plugin 0.21.0, auditoría 2026-12-01).
     - **Tarjeta:** degradado verde (`#1c3a3e` → `#234549` → `#3e6b6d`), radio 24 y sombra.
     - **Logo:** de Mundo Angelitozzz, 96 px, con borde dorado `--color-estrella` (asset del tema).
     - **Textos:** título (`h3`, crema), texto (beige) y la línea en cursiva.
@@ -293,7 +293,7 @@ Contenido del diseño (del plugin, no campos): lección "Bienvenida" con 7 párr
 - **Destino:** `template-parts/pages/leccion/activacion.php`, `assets/img/leccion/icono-whatsapp.svg`
 - **Grupo:** ninguno
 - **Skill:** wp-helper
-- **Comportamiento:** sale solo en la primera lección de un curso con "Incluye el bloque \"Activa a Angelita\"" encendido, debajo de las pestañas Resumen / Materiales (el preámbulo dice "encontrarás el botón de activación de Angelita más abajo").
+- **Comportamiento:** sale solo en la primera lección de un curso con "Incluye el bloque \"Activa a Angelita\"" encendido, debajo de las pestañas Resumen / Materiales (el preámbulo dice "encontrarás el botón de activación de Angelita más abajo"). Solo con acceso al curso, como el banner de Mundo (auditoría 2026-12-01).
     - Los datos salen del curso con `angelitozzz_cursos_activacion()` del plugin (0.18.0), con los enlaces ya armados: título, texto, nota final, botón y enlace secundario.
     - Diseño del Figma: tarjeta `--color-marca`, radio 24, padding 36/44/36/40, 32 px entre el ícono y el texto.
         - Ícono de WhatsApp de 72 px, decorativo.
