@@ -99,6 +99,29 @@
         top: 3.25rem;
     }
 
+    /* Capa de fin del video (template-parts/pages/leccion/video.php): verde marca translúcido sobre el
+       video y la marca de agua, con una entrada suave. */
+    .leccion-video-fin {
+        background: color-mix(in srgb, var(--color-marca) 92%, transparent);
+        backdrop-filter: blur(4px);
+    }
+
+    .leccion-video-fin:not([hidden]) {
+        animation: leccion-video-fin-entra 0.35s ease-out;
+    }
+
+    @keyframes leccion-video-fin-entra {
+        from {
+            opacity: 0;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .leccion-video-fin:not([hidden]) {
+            animation: none;
+        }
+    }
+
     @media (max-width: 767px) {
         [data-angelitozzz-video-marca] {
             font-size: 0.6875rem;
