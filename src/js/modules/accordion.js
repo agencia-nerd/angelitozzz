@@ -1,6 +1,6 @@
 /*
  * Módulo de acordeones (skill wp-accordion).
- * Versión del motor: 1.0.0
+ * Versión del motor: 1.1.0
  *
  * Genérico: no se edita por proyecto. El <details> nativo ya da el teclado (Enter y Espacio), el
  * estado abierto/cerrado y el nombre accesible del <summary>; sin este módulo el acordeón funciona.
