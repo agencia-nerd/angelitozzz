@@ -71,3 +71,30 @@ add_filter('angelitozzz_forms', function ($forms) {
 
     return $forms;
 });
+
+/*
+ * Respuesta automática "¡Gracias por escribirnos!" (specs/correos.md → 9). Va a un correo que nadie verificó,
+ * así que no repite el mensaje escrito (el formulario no sirve para mandar texto ajeno desde el dominio), solo
+ * usa el primer nombre sin puntos y sale una vez por dirección cada 12 horas.
+ */
+add_action('angelitozzz_form_submitted', function ($form_id, $data, $sent) {
+    if ($form_id !== 'contacto' || !$sent) {
+        return;
+    }
+    $correo = (string) ($data['email'] ?? '');
+    if (!is_email($correo) || !angelitozzz_correo_respuesta_permitida('contacto', $correo)) {
+        return;
+    }
+
+    $nombre = strtok(trim(str_replace('.', ' ', (string) ($data['nombre'] ?? ''))), ' ');
+    $nombre = mb_substr($nombre === false ? '' : $nombre, 0, 30);
+
+    angelitozzz_correo_enviar(
+        'contacto',
+        $correo,
+        sprintf('Recibimos tu mensaje · %s', wp_specialchars_decode(get_bloginfo('name'), ENT_QUOTES)),
+        '¡Gracias por escribirnos!',
+        'contacto',
+        ['nombre' => $nombre]
+    );
+}, 10, 3);
