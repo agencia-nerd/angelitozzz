@@ -61,6 +61,8 @@ $campo_html = static function (string $nombre, string $texto, string $control, s
 ?>
 <form class="flex flex-col gap-[30px] max-md:gap-6" novalidate
     data-constructor-basico
+    data-con-whatsapp="<?= esc_attr(angelitozzz_whatsapp_numero('whatsapp') !== '' ? '1' : '0') ?>"
+    data-con-whatsapp-coach="<?= esc_attr(angelitozzz_whatsapp_numero('whatsapp_coach') !== '' ? '1' : '0') ?>"
     data-guardado="<?= esc_attr__('Guardado', 'angelitozzz') ?>"
     data-error-portada="<?= esc_attr__('No pudimos subir la imagen. Revisa que sea JPG, PNG o WebP de hasta 8 MB.', 'angelitozzz') ?>"
     data-resumen-errores="<?= esc_attr__('Revisa los campos marcados.', 'angelitozzz') ?>">
@@ -201,6 +203,94 @@ $campo_html = static function (string $nombre, string $texto, string $control, s
         <?php
     };
     $panel = 'flex flex-col gap-6 rounded-[16px] border border-neutro/60 p-6 max-md:p-4';
+
+    // Botón de un bloque (plugin 0.18.0): texto, "Lleva a" (un enlace o uno de los WhatsApp de Ajustes del sitio) y,
+    // según lo elegido, el enlace o el mensaje de WhatsApp. constructor-basico.js muestra el campo que toca (el otro
+    // se oculta sin borrarse) y los avisos de lo que falta. $p: prefijo de los nombres (mundo, activacion,
+    // activacion_secundario); $sin: qué deja de verse si falta el enlace ("el banner", "el bloque", "este botón").
+    $destinos   = [
+        'enlace'         => __('Un enlace', 'angelitozzz'),
+        'whatsapp'       => __('WhatsApp (Ajustes del sitio)', 'angelitozzz'),
+        'whatsapp_coach' => __('WhatsApp coach (Ajustes del sitio)', 'angelitozzz'),
+    ];
+    $con_numero = [
+        'whatsapp'       => angelitozzz_whatsapp_numero('whatsapp') !== '',
+        'whatsapp_coach' => angelitozzz_whatsapp_numero('whatsapp_coach') !== '',
+    ];
+    $boton_html = static function (string $p, array $boton, bool $activo, string $sin, string $enlace_placeholder, string $enlace_ayuda, string $mensaje_placeholder) use ($campo_html, $con_flecha, $campo, $select, $aviso_html, $destinos, $con_numero): void {
+        $id      = 'constructor-' . str_replace('_', '-', $p);
+        $destino = (string) ($boton['destino'] ?? 'enlace');
+        $destino = isset($destinos[$destino]) ? $destino : 'enlace';
+        $enlace  = trim((string) ($boton['enlace'] ?? ''));
+        $texto   = trim((string) ($boton['boton'] ?? ''));
+        $opciones = '';
+        foreach ($destinos as $valor => $etiqueta_destino) {
+            $opciones .= sprintf('<option value="%1$s"%2$s>%3$s</option>', esc_attr($valor), selected($destino, $valor, false), esc_html($etiqueta_destino));
+        }
+        // Avisos: falta el enlace, o falta el número en Ajustes del sitio (solo si el botón tiene texto: sin texto,
+        // un botón secundario simplemente no sale).
+        $avisos = '<div id="' . esc_attr($id . '-destino-aviso') . '" role="status">'
+            . $aviso_html($p . '-enlace', $activo && $texto !== '' && $destino === 'enlace' && $enlace === '', sprintf(
+                /* translators: %s: lo que no se mostrará (el banner, el bloque, este botón). */
+                __('Sin enlace, %s no se mostrará.', 'angelitozzz'),
+                $sin
+            ))
+            . $aviso_html($p . '-whatsapp', $activo && $texto !== '' && $destino === 'whatsapp' && !$con_numero['whatsapp'], sprintf(
+                /* translators: %s: lo que no se mostrará. */
+                __('Falta el número de WhatsApp en Ajustes del sitio: %s no se mostrará.', 'angelitozzz'),
+                $sin
+            ))
+            . $aviso_html($p . '-whatsapp_coach', $activo && $texto !== '' && $destino === 'whatsapp_coach' && !$con_numero['whatsapp_coach'], sprintf(
+                /* translators: %s: lo que no se mostrará. */
+                __('Falta el número de WhatsApp coach en Ajustes del sitio: %s no se mostrará.', 'angelitozzz'),
+                $sin
+            ))
+            . '</div>';
+        ?>
+        <div class="grid grid-cols-1 gap-x-5 gap-y-6 md:grid-cols-2" data-boton-bloque="<?= esc_attr($p) ?>">
+            <?php
+            $campo_html($p . '_boton', __('Texto del botón', 'angelitozzz'), sprintf(
+                '<input class="%1$s" id="%2$s-boton" name="%3$s_boton" type="text" maxlength="120" autocomplete="off" value="%4$s" aria-describedby="%2$s-boton-error">',
+                esc_attr($campo),
+                esc_attr($id),
+                esc_attr($p),
+                esc_attr($texto)
+            ));
+            $campo_html($p . '_destino', __('Lleva a', 'angelitozzz'), $con_flecha(sprintf(
+                '<select class="%1$s" id="%2$s-destino" name="%3$s_destino" aria-describedby="%2$s-destino-ayuda %2$s-destino-aviso %2$s-destino-error">%4$s</select>',
+                esc_attr($select),
+                esc_attr($id),
+                esc_attr($p),
+                $opciones
+            )), __('Los números de WhatsApp se cambian en Ajustes del sitio → Contacto.', 'angelitozzz'), $avisos);
+            ?>
+            <div class="<?= esc_attr('md:col-span-2' . ($destino === 'enlace' ? '' : ' hidden')) ?>" data-lleva-a="<?= esc_attr($p) ?>" data-para="enlace">
+                <?php
+                $campo_html($p . '_enlace', __('Enlace', 'angelitozzz'), sprintf(
+                    '<input class="%1$s" id="%2$s-enlace" name="%3$s_enlace" type="url" inputmode="url" autocomplete="off" value="%4$s" placeholder="%5$s" aria-describedby="%2$s-enlace-ayuda %2$s-enlace-error">',
+                    esc_attr($campo),
+                    esc_attr($id),
+                    esc_attr($p),
+                    esc_attr($enlace),
+                    esc_attr($enlace_placeholder)
+                ), $enlace_ayuda);
+                ?>
+            </div>
+            <div class="<?= esc_attr('md:col-span-2' . ($destino === 'enlace' ? ' hidden' : '')) ?>" data-lleva-a="<?= esc_attr($p) ?>" data-para="whatsapp">
+                <?php
+                $campo_html($p . '_mensaje', __('Mensaje de WhatsApp (opcional)', 'angelitozzz'), sprintf(
+                    '<input class="%1$s" id="%2$s-mensaje" name="%3$s_mensaje" type="text" maxlength="300" autocomplete="off" value="%4$s" placeholder="%5$s" aria-describedby="%2$s-mensaje-ayuda %2$s-mensaje-error">',
+                    esc_attr($campo),
+                    esc_attr($id),
+                    esc_attr($p),
+                    esc_attr((string) ($boton['mensaje'] ?? '')),
+                    esc_attr($mensaje_placeholder)
+                ), __('Se escribe solo en el chat al abrir WhatsApp. La alumna lo puede cambiar antes de enviarlo.', 'angelitozzz'));
+                ?>
+            </div>
+        </div>
+        <?php
+    };
     ?>
     <section class="<?= esc_attr($tarjeta) ?>" aria-labelledby="constructor-incluye-titulo">
         <div class="flex flex-col gap-2">
@@ -209,21 +299,14 @@ $campo_html = static function (string $nombre, string $texto, string $control, s
         </div>
 
         <?php
-        // 1. Mes gratis en Mundo: enlace y textos de este curso (plugin 0.17.0; antes, Ajustes del sitio para todos).
+        // 1. Mes gratis en Mundo: textos y botón de este curso (plugin 0.17.0; "Lleva a" desde la 0.18.0).
         $interruptor_html('mes_mundo', __('Incluye mes gratis en Mundo Angelitozzz', 'angelitozzz'), $mundo_activo,
             __('Muestra el banner del mes gratis en la primera lección del curso y el bloque en la página de gracias y en el correo de la compra.', 'angelitozzz'),
             $aviso_html('mundo-suscripcion', $suscripcion && $mundo_activo, __('Este curso es de suscripción. Las suscripciones normalmente no incluyen el mes gratis en Mundo: te recomendamos no activarlo.', 'angelitozzz'))
-            . $aviso_html('mundo-enlace', $mundo_activo && trim((string) ($mundo['enlace'] ?? '')) === '', __('Sin enlace, el banner no se mostrará.', 'angelitozzz'))
         );
         ?>
         <div class="<?= esc_attr($panel . ($mundo_activo ? '' : ' hidden')) ?>" data-panel="mes_mundo">
             <?php
-            $campo_html('mundo_enlace', __('Enlace del mes gratis', 'angelitozzz'), sprintf(
-                '<input class="%1$s" id="constructor-mundo-enlace" name="mundo_enlace" type="url" inputmode="url" autocomplete="off" value="%2$s" placeholder="%3$s" aria-describedby="constructor-mundo-enlace-ayuda constructor-mundo-enlace-error">',
-                esc_attr($campo),
-                esc_attr((string) ($mundo['enlace'] ?? '')),
-                esc_attr__('https://nas.io/…', 'angelitozzz')
-            ), __('La prueba gratuita de Mundo Angelitozzz. Tiene que empezar con https://', 'angelitozzz'));
             $campo_html('mundo_titulo', __('Título', 'angelitozzz'), sprintf(
                 '<input class="%1$s" id="constructor-mundo-titulo" name="mundo_titulo" type="text" maxlength="200" autocomplete="off" value="%2$s" aria-describedby="constructor-mundo-titulo-error">',
                 esc_attr($campo),
@@ -234,30 +317,28 @@ $campo_html = static function (string $nombre, string $texto, string $control, s
                 esc_attr($campo),
                 esc_textarea((string) ($mundo['texto'] ?? ''))
             ));
+            $campo_html('mundo_pie', __('Pie (en cursiva)', 'angelitozzz'), sprintf(
+                '<input class="%1$s" id="constructor-mundo-pie" name="mundo_pie" type="text" maxlength="200" autocomplete="off" value="%2$s" aria-describedby="constructor-mundo-pie-error">',
+                esc_attr($campo),
+                esc_attr((string) ($mundo['pie'] ?? ''))
+            ));
+            $boton_html('mundo', $mundo, $mundo_activo, __('el banner', 'angelitozzz'),
+                __('https://nas.io/…', 'angelitozzz'),
+                __('La prueba gratuita de Mundo Angelitozzz. Tiene que empezar con https://', 'angelitozzz'),
+                __('Ej. Hola, quiero activar mi mes gratis en Mundo', 'angelitozzz')
+            );
             ?>
-            <div class="grid grid-cols-1 gap-x-5 gap-y-6 md:grid-cols-2">
-                <?php
-                $campo_html('mundo_pie', __('Pie (en cursiva)', 'angelitozzz'), sprintf(
-                    '<input class="%1$s" id="constructor-mundo-pie" name="mundo_pie" type="text" maxlength="200" autocomplete="off" value="%2$s" aria-describedby="constructor-mundo-pie-error">',
-                    esc_attr($campo),
-                    esc_attr((string) ($mundo['pie'] ?? ''))
-                ));
-                $campo_html('mundo_boton', __('Texto del botón', 'angelitozzz'), sprintf(
-                    '<input class="%1$s" id="constructor-mundo-boton" name="mundo_boton" type="text" maxlength="80" autocomplete="off" value="%2$s" aria-describedby="constructor-mundo-boton-error">',
-                    esc_attr($campo),
-                    esc_attr((string) ($mundo['boton'] ?? ''))
-                ));
-                ?>
-            </div>
         </div>
 
         <?php
-
-        // 2. "Activa a Angelita": título, texto, botón y enlace del WhatsApp del chatbot.
+        // 2. "Activa a Angelita" (Figma 3639:1652): título, texto, pie y dos botones con "Lleva a" (plugin 0.18.0).
+        // Por defecto, el principal va al WhatsApp y el secundario al WhatsApp coach de Ajustes del sitio.
+        $secundario = (array) ($activacion['secundario'] ?? []);
         $interruptor_html('con_activacion', __('Incluye el bloque "Activa a Angelita"', 'angelitozzz'), $con_activacion,
-            __('Botón al WhatsApp del chatbot, en la primera lección, debajo del resumen y los materiales.', 'angelitozzz'),
-            $aviso_html('activacion-enlace', $con_activacion && trim((string) ($activacion['enlace'] ?? '')) === '', __('Sin enlace, el bloque no se mostrará.', 'angelitozzz'))
+            __('Bloque para activar el acompañamiento por WhatsApp, en la primera lección, debajo del resumen y los materiales.', 'angelitozzz'),
+            ''
         );
+        $leyenda = 'text-rotulo text-marca';
         ?>
         <div class="<?= esc_attr($panel . ($con_activacion ? '' : ' hidden')) ?>" data-panel="con_activacion">
             <?php
@@ -271,22 +352,33 @@ $campo_html = static function (string $nombre, string $texto, string $control, s
                 esc_attr($campo),
                 esc_textarea((string) ($activacion['texto'] ?? ''))
             ));
+            $campo_html('activacion_pie', __('Nota final (en cursiva)', 'angelitozzz'), sprintf(
+                '<input class="%1$s" id="constructor-activacion-pie" name="activacion_pie" type="text" maxlength="200" autocomplete="off" value="%2$s" aria-describedby="constructor-activacion-pie-error">',
+                esc_attr($campo),
+                esc_attr((string) ($activacion['pie'] ?? ''))
+            ));
             ?>
-            <div class="grid grid-cols-1 gap-x-5 gap-y-6 md:grid-cols-2">
+            <fieldset class="flex min-w-0 flex-col gap-4 border-t border-neutro/60 pt-6">
+                <legend class="<?= esc_attr($leyenda) ?> float-left w-full"><?= esc_html__('Botón principal', 'angelitozzz') ?></legend>
                 <?php
-                $campo_html('activacion_boton', __('Texto del botón', 'angelitozzz'), sprintf(
-                    '<input class="%1$s" id="constructor-activacion-boton" name="activacion_boton" type="text" maxlength="80" autocomplete="off" value="%2$s" aria-describedby="constructor-activacion-boton-error">',
-                    esc_attr($campo),
-                    esc_attr((string) ($activacion['boton'] ?? ''))
-                ));
-                $campo_html('activacion_enlace', __('Enlace de WhatsApp', 'angelitozzz'), sprintf(
-                    '<input class="%1$s" id="constructor-activacion-enlace" name="activacion_enlace" type="url" inputmode="url" autocomplete="off" value="%2$s" placeholder="%3$s" aria-describedby="constructor-activacion-enlace-ayuda constructor-activacion-enlace-error">',
-                    esc_attr($campo),
-                    esc_attr((string) ($activacion['enlace'] ?? '')),
-                    esc_attr__('https://wa.me/…', 'angelitozzz')
-                ), __('El del chatbot de Angelita. Tiene que empezar con https://', 'angelitozzz'));
+                $boton_html('activacion', $activacion, $con_activacion, __('el bloque', 'angelitozzz'),
+                    __('https://…', 'angelitozzz'),
+                    __('Tiene que empezar con https://', 'angelitozzz'),
+                    __('Ej. Hola Angelita, quiero activar mi acompañamiento', 'angelitozzz')
+                );
                 ?>
-            </div>
+            </fieldset>
+            <fieldset class="flex min-w-0 flex-col gap-4 border-t border-neutro/60 pt-6">
+                <legend class="<?= esc_attr($leyenda) ?> float-left w-full"><?= esc_html__('Enlace secundario (opcional)', 'angelitozzz') ?></legend>
+                <p class="<?= esc_attr($ayuda) ?>"><?= esc_html__('Se ve como un enlace subrayado al lado del botón. Déjalo sin texto si no lo quieres.', 'angelitozzz') ?></p>
+                <?php
+                $boton_html('activacion_secundario', $secundario, $con_activacion, __('este enlace', 'angelitozzz'),
+                    __('https://…', 'angelitozzz'),
+                    __('Tiene que empezar con https://', 'angelitozzz'),
+                    __('Ej. Hola, quiero comprar semanas adicionales', 'angelitozzz')
+                );
+                ?>
+            </fieldset>
         </div>
 
         <?php

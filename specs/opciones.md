@@ -136,9 +136,9 @@
 
 | Campo                                | Tipo  | Descripción                                                                                                                      | Valor actual         | Requerido |
 | ------------------------------------ | ----- | -------------------------------------------------------------------------------------------------------------------------------- | -------------------- | --------- |
-| `opciones_contacto_whatsapp`         | text  | Número de WhatsApp de Angelitozzz, con código de país y sin espacios (51999999999). Lo usan los botones "Escríbeme por WhatsApp" | —                    | sí        |
+| `opciones_contacto_whatsapp`         | text  | Número de WhatsApp de Angelitozzz, con código de país y sin espacios (51999999999). Lo usan los botones "Escríbeme por WhatsApp" y los botones de los cursos que lo elijan en "Lleva a" | —                    | sí        |
 | `opciones_contacto_whatsapp_mensaje` | text  | Mensaje que se escribe solo al abrir WhatsApp desde los botones del sitio.                           | —                    | no        |
-| `opciones_contacto_whatsapp_coach`   | text  | Número de WhatsApp del coach de sueño virtual, con código de país y sin espacios. Lo usa el botón "Hablar ahora" del modal       | —                    | sí        |
+| `opciones_contacto_whatsapp_coach`   | text  | Número de WhatsApp del coach de sueño virtual, con código de país y sin espacios. Lo usan el botón "Hablar ahora" del modal y los botones de los cursos que lo elijan en "Lleva a" | —                    | sí        |
 | `opciones_contacto_destinatarios_contacto` | repeater | Correos que reciben los mensajes del formulario de la página Contacto. Se pueden agregar varios correos. Si no hay ninguno, el correo llega al administrador de WordPress. | — | no |
 | `opciones_contacto_destinatarios_contacto.email` | email | Correo que recibe los mensajes. | info@angelitozzz.com | sí |
 | `opciones_contacto_destinatarios_coach` | repeater | Correos que reciben las inscripciones del formulario del coach de sueño virtual (modal). Se pueden agregar varios correos. Si no hay ninguno, el correo llega al administrador de WordPress. | — | no |
