@@ -39,6 +39,7 @@ Antes de las páginas, revisa y aprueba [\_shared.md](_shared.md): tokens, compo
 | Gracias por tu compra                | [gracias.md](gracias.md)                                   | `woocommerce/checkout/thankyou.php`       | aplicado |
 | Página no encontrada (404)           | [error-404.md](error-404.md)                               | `404.php`                                 | aplicado |
 | Archivos privados (wp-admin)         | [archivos-privados.md](archivos-privados.md)               | ninguna                                   | aprobado |
+| Correos (10)                         | [correos.md](correos.md)                                   | `woocommerce/emails/`                     | pendiente |
 
 <!-- design-import:paginas:fin -->
 
