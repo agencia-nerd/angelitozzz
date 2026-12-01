@@ -3,7 +3,7 @@ defined('ABSPATH') || exit;
 
 /*
  * Listados, filtros combinados, orden, conteos y paginación (skill wp-query).
- * Versión del motor: 1.2.3
+ * Versión del motor: 1.2.4
  *
  * Genérico: no se edita por proyecto. Lo propio de cada listado vive en inc/query/<contenido>.php (lo genera
  * wp-query desde los specs). El motor:
@@ -1210,26 +1210,63 @@ function angelitozzz_query_is_partial(): bool
     return isset($_GET[angelitozzz_query_param()]);
 }
 
-// Una URL sin el parámetro reservado.
+/*
+ * ¿Este par clave=valor de una query string es el parámetro reservado? Compara la clave exacta, decodificada una
+ * vez como hace PHP al llenar $_GET (`%5Fwpq` y `_wpq[]` también cuentan). Una clave que solo contiene "_wpq"
+ * (por ejemplo `x_wpq`) no es el parámetro.
+ */
+function angelitozzz_query_is_param_pair(string $pair): bool
+{
+    $name = urldecode(explode('=', $pair, 2)[0]);
+    $bracket = strpos($name, '[');
+    return ($bracket === false ? $name : substr($name, 0, $bracket)) === angelitozzz_query_param();
+}
+
+/*
+ * Una URL sin el parámetro reservado. Solo actúa si la query trae el parámetro exacto, y quita solo esos pares: el
+ * resto de la URL queda igual, byte a byte. No usa remove_query_arg(), que decodifica cada clave y la vuelve a
+ * escribir sin codificar (una clave codificada varias veces llegaba a una comilla cruda pasando por los filtros de
+ * la paginación). Devuelve la URL sin escapar: quien la imprime la escapa (paginate_links() aplica esc_url()).
+ */
 function angelitozzz_query_clean_url($url)
 {
-    if (!is_string($url) || strpos($url, angelitozzz_query_param()) === false) {
+    if (!is_string($url)) {
         return $url;
     }
-    return remove_query_arg(angelitozzz_query_param(), $url);
+    [$rest, $frag] = array_pad(explode('#', $url, 2), 2, null);
+    [$base, $query] = array_pad(explode('?', $rest, 2), 2, null);
+    if ($query === null || $query === '') {
+        return $url;
+    }
+    $pairs = explode('&', $query);
+    $keep = array_filter($pairs, static function ($pair) {
+        return !angelitozzz_query_is_param_pair($pair);
+    });
+    if (count($keep) === count($pairs)) {
+        return $url;
+    }
+    $keep = array_filter($keep, static function ($pair) {
+        return $pair !== '';
+    });
+    return $base . ($keep ? '?' . implode('&', $keep) : '') . ($frag !== null ? '#' . $frag : '');
 }
 
 // Quita el parámetro de los href y action de un HTML: red de seguridad para enlaces que la plantilla arme desde
-// la URL del pedido (por ejemplo add_query_arg() sin URL).
+// la URL del pedido (por ejemplo add_query_arg() sin URL). Solo reescribe las URLs que traen el parámetro exacto,
+// y siempre con esc_url(); las demás quedan como estaban.
 function angelitozzz_query_clean_html(string $html): string
 {
     $param = angelitozzz_query_param();
     if (strpos($html, $param) === false) {
-        return $html;
+        return $html; // salida rápida: sin el texto no hay nada que revisar (no decide qué URL se limpia)
     }
     return (string) preg_replace_callback('/\b(href|action)=(["\'])([^"\']*' . preg_quote($param, '/') . '[^"\']*)\2/i', static function ($m) {
         $url = str_replace(['&#038;', '&amp;'], '&', $m[3]);
-        return $m[1] . '=' . $m[2] . str_replace('&', '&#038;', (string) angelitozzz_query_clean_url($url)) . $m[2];
+        $clean = angelitozzz_query_clean_url($url);
+        if ($clean === $url) {
+            return $m[0];
+        }
+        return $m[1] . '=' . $m[2] . esc_url($clean) . $m[2];
     }, $html);
 }
 
