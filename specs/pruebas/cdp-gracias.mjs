@@ -36,11 +36,11 @@ for (const [clave, url] of Object.entries(datos.gracias)) {
 }
 const g = out.gracias;
 c.comprobar('pagado: título de compra exitosa', g.pagado.h1.some((t) => t.startsWith('¡Gracias por tu compra')), g.pagado.h1);
-// El curso A incluye el mes gratis; el banner sale solo si Ajustes del sitio tiene su enlace.
+// El curso A incluye el mes gratis con su enlace de prueba (datos-f5.php, plugin 0.17.0: el enlace es de cada curso).
 if (datos.mundo_con_enlace) c.comprobar('pagado: bloque de Mundo (el curso lo incluye)', g.pagado.mundo, g.pagado);
 else {
-    c.comprobar('pagado: sin enlace de Mundo en Ajustes, no hay banner', !g.pagado.mundo, g.pagado);
-    out.aviso = 'Ajustes del sitio sin enlace del mes gratis en Mundo: no se probó el banner (pendiente de la F7).';
+    c.comprobar('pagado: curso sin enlace de Mundo, no hay banner', !g.pagado.mundo, g.pagado);
+    out.aviso = 'El curso con el mes gratis no tiene enlace de Mundo: no se probó el banner.';
 }
 c.comprobar('pendiente: confirmando el pago', g.pendiente.h1.some((t) => t.includes('confirmando tu pago')), g.pendiente.h1);
 c.comprobar('pendiente: sin Mundo', !g.pendiente.mundo, g.pendiente);

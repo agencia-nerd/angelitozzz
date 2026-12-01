@@ -157,9 +157,9 @@ Datos que guarda (del plugin, no ACF; `cursos-datos.md` → `curso`): título, e
 - [x] Una portada que no es jpg, png o webp (por su contenido, no por la extensión) o que supera el tamaño no se sube
 - [x] Guardar crea o actualiza el producto de Woo oculto con los precios
 - [x] Los errores se anuncian y quedan asociados a su campo
-- [ ] El select "Suscripción" guarda `suscripcion` o `curso_online`, muestra "Sí" en un curso de suscripción y avisa con "Acceso ilimitado" (2026-11-29)
-- [ ] Los tres interruptores de "Lo que incluye la primera lección" se guardan cada uno por su cuenta, sin depender de Suscripción; al apagar uno se ocultan sus campos sin borrarse; el servidor guarda hasta 6 pasos y solo enlaces https (2026-11-29)
-- [ ] Cada aviso rojo aparece en su caso: ilimitado, Mundo con suscripción, Mundo sin enlace, "Activa a Angelita" sin enlace y preámbulo sin título (2026-11-29)
+- Por probar (`plan/checklist-cursos.md` → "Dónde vamos" → "Falta probar en el Local"): El select "Suscripción" guarda `suscripcion` o `curso_online`, muestra "Sí" en un curso de suscripción y avisa con "Acceso ilimitado" (2026-11-29)
+- Por probar (`plan/checklist-cursos.md` → "Dónde vamos" → "Falta probar en el Local"): Los tres interruptores de "Lo que incluye la primera lección" se guardan cada uno por su cuenta, sin depender de Suscripción; al apagar uno se ocultan sus campos sin borrarse; el servidor guarda hasta 6 pasos y solo enlaces https (2026-11-29)
+- Por probar (`plan/checklist-cursos.md` → "Dónde vamos" → "Falta probar en el Local"): Cada aviso rojo aparece en su caso: ilimitado, Mundo con suscripción, Mundo sin enlace, "Activa a Angelita" sin enlace y preámbulo sin título (2026-11-29)
 - [x] "Lleva a" (2026-11-30, plugin 0.18.0, probado por CDP sin guardar):
     - "Un enlace" muestra Enlace y oculta Mensaje; un WhatsApp hace lo contrario.
     - El aviso de enlace sale y se quita al escribirlo.
