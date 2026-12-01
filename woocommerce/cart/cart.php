@@ -168,7 +168,7 @@ $resumen      = [];
             <?php
             do_action('woocommerce_cart_collaterals');
 
-            // Descuento: cupones y cargos negativos (p. ej. el descuento por etapas de inc/woocommerce/descuentos.php).
+            // Descuento: cupones y cargos negativos (p. ej. el descuento por etapas de includes/descuentos.php del plugin).
             $descuento = (float) WC()->cart->get_discount_total();
             foreach (WC()->cart->get_fees() as $cargo) {
                 if ((float) $cargo->total < 0) {

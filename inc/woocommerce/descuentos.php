@@ -2,11 +2,13 @@
 defined('ABSPATH') || exit;
 
 /*
- * Descuento por cantidad de las soluciones por etapas (specs/solucion.md → compra; decisión del usuario,
- * 2026-11-18: va en el tema porque la regla vive en el ACF de la solución).
+ * Descuento por cantidad de las soluciones por etapas (specs/solucion.md → compra).
+ * Desde el plugin 0.20.0 lo aplica el plugin angelitozzz-cursos (includes/descuentos.php, con
+ * woocommerce_cart_calculate_fees): el tema solo le pasa la escala que vive en el ACF de cada solución,
+ * con el filtro angelitozzz_cursos_descuentos_cantidad (como el número de WhatsApp en inc/cursos-whatsapp.php).
  * Si el carrito tiene N cursos (no regalo) de las etapas de una solución y su repetidor solucion_compra.descuentos
- * tiene una fila con cantidad N, se agrega un cargo negativo "Descuento <solución>" = total − suma de sus precios.
- * Ejemplo de Horarios Ideales: 2 etapas de $37 → $67 (−$7); 3 → $97 (−$14).
+ * tiene una fila con cantidad N, el plugin agrega un cargo negativo "Descuento <solución>" = total − suma de sus
+ * precios. Ejemplo de Horarios Ideales: 2 etapas de $37 → $67 (−$7); 3 → $97 (−$14).
  */
 
 /**
@@ -49,33 +51,6 @@ function angelitozzz_descuentos_etapas(): array
     return $cache;
 }
 
-add_action('woocommerce_cart_calculate_fees', static function ($carrito): void {
-    if (!$carrito instanceof WC_Cart || !function_exists('angelitozzz_cursos_datos_producto')) {
-        return;
-    }
-
-    foreach (angelitozzz_descuentos_etapas() as $solucion) {
-        $cantidad = 0;
-        $suma     = 0.0;
-        foreach ($carrito->get_cart() as $linea) {
-            $producto = $linea['data'] ?? null;
-            if (!$producto instanceof WC_Product
-                || (function_exists('angelitozzz_cursos_linea_carrito_es_regalo') && angelitozzz_cursos_linea_carrito_es_regalo($linea))
-                || !in_array(angelitozzz_cursos_datos_producto((int) $linea['product_id'])['curso_id'], $solucion['cursos'], true)) {
-                continue;
-            }
-            $cantidad += (int) $linea['quantity'];
-            $suma     += (float) $producto->get_price() * (int) $linea['quantity'];
-        }
-
-        $total = $solucion['escala'][$cantidad] ?? null;
-        if ($total !== null && $total < $suma) {
-            $carrito->add_fee(
-                /* translators: %s: nombre de la solución. */
-                sprintf(__('Descuento %s', 'angelitozzz'), $solucion['titulo']),
-                round($total - $suma, wc_get_price_decimals()),
-                false
-            );
-        }
-    }
+add_filter('angelitozzz_cursos_descuentos_cantidad', static function ($grupos): array {
+    return array_merge(is_array($grupos) ? $grupos : [], array_values(angelitozzz_descuentos_etapas()));
 });

@@ -3,7 +3,7 @@
  * - Selector de edad (template-parts/modals/selecciona-edad.php): recalcula el total y el ahorro al
  *   marcar o desmarcar (la zona tiene aria-live) y activa "Agregar al carrito" con al menos una etapa.
  *   Total: suma de los precios, o el total de la escala de descuento si coincide la cantidad (el carrito aplica
- *   el mismo descuento: inc/woocommerce/descuentos.php).
+ *   el mismo descuento: includes/descuentos.php del plugin, con la escala de inc/woocommerce/descuentos.php).
  * - "Agregar al carrito" ([data-solucion-agregar]): en el hero y la galería (data-productos, y data-regalo en
  *   "Regalar este curso"), en cada modal de etapa (su producto) y en el selector (las casillas marcadas, cuyo
  *   value es el ID del producto). Cierra su modal, abre el drawer y agrega los cursos (carrito.js).
@@ -32,7 +32,7 @@ function iniciarSelector(raiz) {
     const recalcular = () => {
         const marcadas = casillas.filter((casilla) => casilla.checked);
         const suma = marcadas.reduce((acumulado, casilla) => acumulado + Number(casilla.dataset.precio || 0), 0);
-        // El descuento por cantidad no aplica a los regalos (inc/woocommerce/descuentos.php).
+        // El descuento por cantidad no aplica a los regalos (includes/descuentos.php del plugin).
         const especial = raiz.dataset.regalo === '1' ? 0 : Number(descuentos[marcadas.length] || 0);
         const pagar = especial > 0 && especial < suma ? especial : suma;
         const ahorra = suma - pagar;

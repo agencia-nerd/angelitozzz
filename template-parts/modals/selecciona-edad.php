@@ -6,7 +6,7 @@
  * Una casilla por etapa del bloque `etapas`; src/js/modules/solucion-compra.js calcula el total
  * (precio de cada curso, o el total de solucion_compra_descuentos si coincide la cantidad) y el ahorro.
  * Cada casilla lleva el ID del producto de Woo de su etapa: "Agregar al carrito" agrega los marcados, cierra este
- * modal y abre el drawer (carrito.js); el descuento lo aplica el carrito (inc/woocommerce/descuentos.php).
+ * modal y abre el drawer (carrito.js); el descuento lo aplica el carrito (includes/descuentos.php del plugin, con la escala de inc/woocommerce/descuentos.php).
  * Una etapa sin curso a la venta se ve con la casilla desactivada y "En preparación"; si ninguna se vende, el
  * modal no se imprime (la landing muestra "Próximamente").
  *
