@@ -96,7 +96,10 @@ $destello = static fn(string $nombre): string => get_theme_file_uri('assets/img/
 
         <?php if ($boton !== '') : ?>
             <div class="mt-8">
-                <?php get_template_part('template-parts/components/boton', null, $a_la_venta ? [
+                <?php get_template_part('template-parts/components/boton', null, $a_la_venta && !empty($contexto['enlace_compra']) ? [
+                    'texto'  => $boton,
+                    'enlace' => $contexto['enlace_compra'], // Venta por WhatsApp: abre el chat, sin carrito.
+                ] : ($a_la_venta ? [
                     'texto' => $boton,
                     'modal' => (string) ($contexto['modal_compra'] ?? 'carrito'),
                     'datos' => (array) ($contexto['datos_compra'] ?? []),
@@ -104,7 +107,7 @@ $destello = static fn(string $nombre): string => get_theme_file_uri('assets/img/
                     'texto'       => __('Próximamente', 'angelitozzz'),
                     'flecha'      => false,
                     'desactivado' => true,
-                ]); ?>
+                ])); ?>
             </div>
         <?php endif; ?>
     </div>

@@ -40,3 +40,18 @@ function angelitozzz_solucion_modal_compra(string $tipo): string
 {
     return $tipo === 'etapas' ? 'selecciona-edad' : 'carrito';
 }
+
+/**
+ * Enlace de compra de una landing de Venta por WhatsApp (botón del hero y de la galería): el número de Ajustes del
+ * sitio con el mensaje de solucion_compra.whatsapp_mensaje o, vacío, "Hola, quiero adquirir <nombre>".
+ * Sin número o sin texto de botón: null (la landing muestra "Próximamente").
+ */
+function angelitozzz_solucion_whatsapp_compra(int $post_id, string $texto): ?array
+{
+    $mensaje = trim((string) ((get_field('solucion_compra', $post_id) ?: [])['whatsapp_mensaje'] ?? ''));
+    if ($mensaje === '') {
+        /* translators: %s: nombre de la solución, p. ej. "A Dormir Por Fin". */
+        $mensaje = sprintf(__('Hola, quiero adquirir %s', 'angelitozzz'), angelitozzz_solucion_nombre($post_id));
+    }
+    return angelitozzz_whatsapp($texto, $mensaje);
+}

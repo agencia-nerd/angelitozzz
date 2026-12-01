@@ -2,7 +2,8 @@
 defined('ABSPATH') || exit;
 
 /*
- * Precios de las soluciones (specs/solucion.md: el precio nunca es un campo, sale del producto de Woo del curso).
+ * Precios de las soluciones (specs/solucion.md: el precio sale del producto de Woo del curso; solo en Venta por
+ * WhatsApp, que no tiene curso, es un campo de la landing).
  * Precio rebajado = precio de lanzamiento; si hay rebaja, el normal es el "antes". Con etapas, "Desde" el más bajo.
  * El tema solo lee: el producto de cada curso lo da el plugin (angelitozzz_cursos_producto_de()).
  */
@@ -75,14 +76,18 @@ function angelitozzz_solucion_cursos_etapas(int $post_id): array
 }
 
 /**
- * Cursos que vende una solución: los de sus etapas (Tipo de landing `etapas`) o el de
- * solucion_compra.cursos (`unico`).
+ * Cursos que vende una solución: los de sus etapas (Tipo de landing `etapas`), el de
+ * solucion_compra.cursos (`unico`) o ninguno (`whatsapp`: se vende por WhatsApp).
  *
  * @return int[]
  */
 function angelitozzz_solucion_cursos(int $post_id): array
 {
-    if (angelitozzz_solucion_tipo_compra($post_id) === 'etapas') {
+    $tipo = angelitozzz_solucion_tipo_compra($post_id);
+    if ($tipo === 'whatsapp') {
+        return [];
+    }
+    if ($tipo === 'etapas') {
         return angelitozzz_solucion_cursos_etapas($post_id);
     }
     $compra = get_field('solucion_compra', $post_id) ?: [];
@@ -93,13 +98,30 @@ function angelitozzz_solucion_cursos(int $post_id): array
  * Precio de una solución para la landing, los relacionados y el botón de la galería.
  * - unico (Curso único): el precio de su curso; `antes` solo si tiene rebaja.
  * - etapas: el más bajo de sus etapas, con `desde` y sin `antes`.
+ * - whatsapp: el precio escrito a mano en la landing (solucion_compra.precio y .precio_antes), sin productos.
  * `productos`: los IDs a agregar al carrito con el botón de compra (vacío con etapas: se eligen en el selector).
  *
  * @return array{actual: string, antes: string, desde: bool, productos: int[]}
  */
 function angelitozzz_solucion_precio(int $post_id): array
 {
-    $vacio  = ['actual' => '', 'antes' => '', 'desde' => false, 'productos' => []];
+    $vacio = ['actual' => '', 'antes' => '', 'desde' => false, 'productos' => []];
+
+    if (angelitozzz_solucion_tipo_compra($post_id) === 'whatsapp') {
+        $compra = get_field('solucion_compra', $post_id) ?: [];
+        $actual = is_numeric($compra['precio'] ?? null) ? (float) $compra['precio'] : 0.0;
+        $antes  = is_numeric($compra['precio_antes'] ?? null) ? (float) $compra['precio_antes'] : 0.0;
+        if ($actual <= 0) {
+            return $vacio;
+        }
+        return [
+            'actual'    => angelitozzz_precio_texto($actual),
+            'antes'     => $antes > $actual ? angelitozzz_precio_texto($antes) : '',
+            'desde'     => false,
+            'productos' => [],
+        ];
+    }
+
     $cursos = angelitozzz_solucion_cursos($post_id);
     if (!$cursos) {
         return $vacio;
