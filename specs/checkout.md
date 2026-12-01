@@ -74,7 +74,7 @@ Se quitan: `billing_company`, `billing_country`, `billing_address_1`, `billing_a
 - [x] Los enlaces de privacidad y términos van a las páginas configuradas en Woo
 - [x] En móvil "Pagar ahora" queda al final, después de los términos, sin scroll horizontal
 - [x] Bajo "Pagar ahora" se ve el aviso de pago seguro con Openpay (también en móvil, al final)
-- [ ] "Número de documento" abre el teclado numérico con DNI y RUC, y el normal con CE y Pasaporte
+- Por probar (`plan/checklist-cursos.md` → "Dónde vamos" → "Falta probar en el Local"): "Número de documento" abre el teclado numérico con DNI y RUC, y el normal con CE y Pasaporte
 - [x] "Nombres" y "Apellidos" son dos campos; con sesión se llenan los dos con los de la cuenta, y una cuenta creada al pagar queda con nombre y apellidos separados en Perfil (probado por el usuario, 2026-11-27)
 - [x] "Iniciar sesión" se ve siempre, sin plegar; con un intento fallido el error sale arriba (CDP, 2026-11-27)
 - [x] La tarjeta del paso en curso se resalta: "¿Ya tienes cuenta?" al entrar, "Tus datos" al tocar "Regístrate", "Pago" al llegar a la tarjeta, y sigue resaltada tras actualizar el resumen; con sesión empieza en "Tus datos" (CDP, 1440 y 390 px, 2026-11-27)

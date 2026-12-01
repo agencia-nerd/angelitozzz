@@ -109,7 +109,7 @@ Contenido del diseño (del plugin, no campos): módulo "Recién Nacidos Go" con 
 - [x] Un título largo se corta con "…" y sigue completo para lectores de pantalla
 - [x] El PDF del curso solo se descarga con acceso
 - [x] En móvil el temario es un `<details>` de wp-accordion sobre el video
-- [ ] Cada módulo se pliega; el de la lección actual abre al cargar y su avance cambia al marcar una lección
+- Por probar (`plan/checklist-cursos.md` → "Dónde vamos" → "Falta probar en el Local"): Cada módulo se pliega; el de la lección actual abre al cargar y su avance cambia al marcar una lección
 
 ## Sección: mensaje-angelita-pro
 
@@ -149,10 +149,10 @@ Contenido del diseño (del plugin, no campos): módulo "Recién Nacidos Go" con 
 ## Sección: video
 
 - **Origen:** `specs/figma/lectura/leccion/seccion-entera.ref.txt` (reproductor 4176:28055)
-- **Destino:** `template-parts/pages/leccion/video.php`, `src/js/modules/video-leccion.js`, `src/css/leccion-video.css` (la lección siguiente la calcula `single-leccion.php`)
+- **Destino:** `template-parts/pages/leccion/video.php`, `src/js/modules/video-leccion.js`, `src/css/leccion-video.css`
 - **Grupo:** ninguno
 - **Skill:** ninguna
-- **Comportamiento:** marco de 1033 × 567 (proporción 16:9, radio 15).
+- **Comportamiento:** marco de 1033 × 567 (proporción 16:9, radio 15). La lección siguiente la calcula `single-leccion.php`.
     - **Dos tipos de video (F5-e, 2026-11-27):** `angelitozzz_cursos_video_tipo()` dice si la lección tiene un enlace de **Vimeo** o un **archivo privado** (`cursos-datos.md` → `leccion`). Lo de esta sección vale para los dos, salvo lo marcado como "solo archivo privado" o "solo Vimeo".
     - **Carga diferida:** el video no se pide al abrir la página. Se ve su portada (`angelitozzz_cursos_video_portada()`: con un archivo privado, la imagen que se tomó al subirlo, con su dirección firmada; con Vimeo, la miniatura de Vimeo) con el botón play crema de 88 px (`<button>` "Reproducir video: <lección>"). Al pulsarlo se reemplaza por el reproductor de `angelitozzz_cursos_video_html()` y empieza a reproducir.
     - **Sin portada:** fondo beige del diseño.
@@ -208,7 +208,7 @@ Contenido del diseño (del plugin, no campos): módulo "Recién Nacidos Go" con 
 - [x] (F5-e, `cdp-leccion-video.mjs`) Con Vimeo: sin acceso a la lección, el HTML no tiene `player.vimeo.com`
 - [x] (F5-e, `cdp-leccion-video.mjs` y `cdp-bloque5.mjs`) Una lección con archivo privado sigue cumpliendo todo lo de arriba
 - [x] (Fin del video, 2026-11-30, CDP con Vimeo real en el curso Recién Nacidos Go) Al terminar sale la capa con el foco en "Continuar"; "Ver de nuevo" vuelve al inicio; Escape la cierra; "Continuar" marca la lección (check en el temario) y abre la siguiente; con el guardado fallido muestra el error y no navega; la última lección dice "¡Llegaste al final del curso!" y lleva a `/cuenta/cursos/`; sin sesión no hay capa; a 1440, 1280, 1200, 1100, 1024, 768, 390 y 320 px no desborda el marco
-- [ ] Fin del video con un archivo privado (evento `ended` del `<video>`): no había lección con archivo privado en el Local para probarlo
+- Por probar (`plan/checklist-cursos.md` → "Dónde vamos" → "Falta probar en el Local"): Fin del video con un archivo privado (evento `ended` del `<video>`): no había lección con archivo privado en el Local para probarlo
 
 ## Sección: banner-mundo
 
@@ -316,4 +316,4 @@ Contenido del diseño (del plugin, no campos): lección "Bienvenida" con 7 párr
 - [x] Sale en la primera lección solo con el interruptor encendido y con enlace, debajo de las pestañas; el botón abre WhatsApp en pestaña nueva (2026-11-29, probado por CLI y en captura)
 - [x] (Figma 3639:1652) El botón principal abre `https://wa.me/<WhatsApp de Ajustes>` y el enlace secundario `https://wa.me/<WhatsApp coach>`, con el mensaje de cada uno si lo hay, los dos en pestaña nueva y con aviso para lectores de pantalla (2026-11-30, probado por CLI)
 - [x] Captura a 1440 y 390 px comparada con el Figma, con el bloque suelto: botón de 280×51 y enlace de 408×23, como en el Figma, y sin desborde a 390 px (2026-11-30, CDP)
-- [ ] Revisado dentro de una lección real con el interruptor encendido
+- Por probar (`plan/checklist-cursos.md` → "Dónde vamos" → "Falta probar en el Local"): Revisado dentro de una lección real con el interruptor encendido

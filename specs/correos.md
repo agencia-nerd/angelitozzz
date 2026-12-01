@@ -4,6 +4,12 @@
 - **Fuente:** `figma:correos` (enlaces en `specs/figma/enlaces/correos.md`). Frames de 600 px de ancho, sin versión móvil (en el móvil el correo se encoge al ancho de la pantalla).
 - **Analizado:** 2026-11-30, con capturas de los 10 frames y el código del tema y del plugin 0.18.0.
 - **Aplicado:** 2026-12-01, tema y plugin 0.19.0. Lo que cambió respecto del análisis está en "Cómo quedó", al final.
+- **Plantilla:** `woocommerce/emails/` (la caja y los correos de Woo que sobrescribe el tema); no es una página
+- **Secciones (en orden):** correos
+- **Skills usadas:** wp-woocommerce (plantillas de correo sobrescritas); los 8 correos de cursos y cuentas son del plugin `angelitozzz-cursos`
+- **Notas de página:**
+    - No es una página de WordPress ni tiene grupo ACF: los textos son fijos del tema y del plugin, y los asuntos y la casilla "Activar" se editan en WooCommerce → Ajustes → Correos.
+    - Lo que falta probar (Gmail, Outlook y una compra real en el sandbox) está en `plan/checklist-cursos.md` → "Verificación".
 - **Estado:** aplicado
 
 ## Checklist
@@ -34,8 +40,7 @@ Avance de cada correo:
 - [x] 8. Acceso por vencer
 - [x] 9. Recibimos tu mensaje (Contacto)
 - [x] 10. Suscripción al blog
-- [ ] Revisar en Gmail y Outlook reales (en el Local solo se vio en Mailpit y en Chrome)
-- [ ] Una compra real en el sandbox: boleta, cuenta creada, bienvenida y, con regalo, el código
+- Pendiente, en `plan/checklist-cursos.md` → "Verificación": revisarlos en Gmail y Outlook reales (en el Local solo se vieron en Mailpit y en Chrome) y una compra real en el sandbox (boleta, cuenta creada, bienvenida y, con regalo, el código).
 
 ## Estructura común
 
@@ -226,3 +231,21 @@ Verificación (2026-12-01, en el Local):
 - Los 12 correos llegaron a Mailpit.
 - `cdp-formularios.mjs` pasa y las dos respuestas llegan a Mailpit.
 - Capturas en Chrome comparadas con Figma.
+
+## Sección: correos
+
+- **Origen:** los 10 frames de `figma:correos` (nodos en la tabla "Checklist", arriba)
+- **Destino:** `woocommerce/emails/customer-completed-order.php`, `woocommerce/emails/customer-new-account.php`, `woocommerce/emails/customer-processing-order.php`, `woocommerce/emails/email-addresses.php`, `woocommerce/emails/email-footer.php`, `woocommerce/emails/email-header.php`, `woocommerce/emails/email-order-details.php`, `inc/correos.php`, `inc/woocommerce/correos.php`, `template-parts/correos/boleta-intro.php`, `template-parts/correos/contacto.php`, `template-parts/correos/newsletter.php`
+- **Skill:** wp-woocommerce
+- **Comportamiento:** lo describen "Estructura común", cada correo (1 a 10) y "Cómo quedó", arriba. Los 8 correos del plugin viven en `angelitozzz-cursos` (`includes/correos.php`, `includes/correos/`, `templates/emails/`); el tema les da la caja con `woocommerce_email_styles`.
+- **Estado:** aplicado
+
+**Campos ACF**
+
+Ninguno: los textos son fijos del tema y del plugin.
+
+**Criterios de aceptación**
+
+- [x] Los 10 correos tienen la caja común (cabecera con el logo, banda del título, cuerpo y pie con el WhatsApp de Ajustes del sitio)
+- [x] Los 8 correos del plugin aparecen en WooCommerce → Ajustes → Correos con su casilla "Activar"
+- [x] Los 12 correos llegaron a Mailpit y las capturas en Chrome coinciden con Figma (2026-12-01)

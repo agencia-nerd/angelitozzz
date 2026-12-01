@@ -6,51 +6,38 @@ Avance del plan de cursos: LMS a medida en el plugin `angelitozzz-cursos`, con c
 
 ## Dónde vamos (actualizar al cerrar cada fase)
 
-**Al 2026-11-27:** F0 a F5 hechas, con la F5-d (archivos privados) y la **F5-e (Vimeo vuelve: lección con enlace de Vimeo o archivo privado, landings con Vimeo, plugin 0.14.1 y auditoría dirigida sin hallazgos)**. F6 hecha en el sandbox; falta lo de producción y lo que depende de Openpay.
+**Al 2026-12-01:** F0 a F5 hechas (con la F5-d, archivos privados, y la F5-e, Vimeo vuelve). F6 hecha en el sandbox: queda lo que solo se hace en producción y la respuesta de Openpay sobre 3D Secure. Lo siguiente es la F7 (cierre).
 
-- **En `main`:** tema PR #99 y plugin PR #25 (plugin 0.14.1, 268 pruebas, PHPCS en 0). La F5-e son los PR #93 a #97 del tema y #24 y #25 del plugin (detalle en la sección F5-e). Antes, los PR #83 (header que se oculta al bajar y aparece al subir) y #84 (flechas y margen del carrusel "¿Cómo puedo ayudarte?" de Inicio) fueron ajustes visuales fuera del plan; wp-query 1.2.3 y wp-form 1.6.0 están en el Local, todavía no en producción.
-- **2026-11-27, plugin 0.13.1:** el checkout separa "Nombres" y "Apellidos" (`billing_first_name` / `billing_last_name`, `includes/checkout.php`), como Crear cuenta y Perfil. Probado por el usuario.
-- **2026-11-27, rediseño del checkout por pasos** (tema) **y plugin 0.13.2 y 0.13.3** (etiquetas sin dos puntos, mensajes sin "Facturación" y los 20 países del celular, iguales a los formularios del sitio): login en tarjeta fija, tarjetas "1 · Tus datos" y "2 · Pago", columna derecha fija, errores bajo cada campo, avisos de Woo con estilo y Openpay con el aspecto del sitio (`specs/checkout.md`). Probado por CDP y por el usuario en el sandbox (pago, rechazo y nuevo pago sin recargar). Falta probar en un celular el teclado del número de documento.
-- **`check.mjs`:** design-import 1.41.0 marca 6 avisos en `_shared.md` (componentes como `testimonios-slider`). Ya estaban antes de la auditoría y están por revisar. Con la versión anterior daba 0.
-- **Datos de prueba del Local: borrados (2026-11-27).** Antes, `cdp-renovar.mjs` pasó entero con una alumna nueva (`renovar`). Después se borraron `renovar-borrar`, `tienda-borrar` (con los pedidos de los productos de prueba, también los de la cuenta del usuario), `borrar` y el curso 1386 que dejó `cdp-constructor.mjs` (lección, producto, portada y 5 archivos privados), y la copia `app/public/zz-datos-f5.php`. Comprobado: sin usuarias `@angelitozzz.local`, sin opciones `angelitozzz_prueba*`, sin productos "(prueba)", pedidos, archivos privados ni inscripciones. Queda un curso en borrador "tes" (ID 981) que no es de los scripts: decidir si se borra antes de migrar la base.
-- **2026-12-01, plugin 0.19.0: los 10 correos con el diseño de Figma** (`specs/correos.md`; pendiente de commit del usuario).
-    - **Tema:** la caja de todos los correos (`woocommerce/emails/` y `inc/correos.php`), la boleta, la cuenta creada y las respuestas de contacto y newsletter.
-    - **Plugin:** 8 correos de WooCommerce (`includes/correos.php`): bienvenida, código de regalo aparte, contraseña actualizada, curso completado, acceso por vencer y vencido (para todo curso que vence), restablecer y confirmar el correo nuevo.
-    - **Verificación:** 286 pruebas, PHPCS en 0 y `check.mjs` de wp-woocommerce sin avisos. Los 12 correos llegaron a Mailpit y `cdp-formularios.mjs` pasa.
-    - **Falta:** verlos en Gmail y Outlook, y una compra del sandbox de punta a punta (F7 → QA).
-- **2026-11-30, plugin 0.18.0: "Activa a Angelita" según el Figma 3639:1652 y botones con "Lleva a"** (el usuario ya lo subió: tema PR #107, plugin PR #30).
-    - El bloque nuevo tiene ícono de WhatsApp, título, texto, botón claro, enlace secundario subrayado y nota en cursiva (`leccion.md` → `activacion`). Ya no usa `banner-tarjeta`.
-    - Cada botón del constructor (el de Mundo y los dos de "Activa a Angelita") tiene "Lleva a": un enlace, el WhatsApp o el WhatsApp coach de Ajustes del sitio, más un mensaje opcional.
-        - Por defecto, el botón principal de "Activa a Angelita" va al WhatsApp y el secundario al coach. Mundo sigue con su enlace de nas.io.
-        - El plugin arma `wa.me` y pide el número por el filtro `angelitozzz_cursos_numero_whatsapp`, que el tema engancha en `inc/cursos-whatsapp.php`.
-    - La migración 6 pasó a los textos nuevos los 3 cursos del Local que tenían el bloque guardado con los textos viejos.
-    - Verificación: 274 pruebas y PHPCS en 0. Probado por CLI (enlaces armados) y por CDP sin guardar (constructor: 11 comprobaciones). Captura del bloque a 1440 y 390 px, fuera de la lección.
-    - Las descripciones de `opciones_contacto_whatsapp` y `_whatsapp_coach` cambiaron en el JSON: hay que sincronizarlas en ACF.
-    - **Falta:** ver el bloque dentro de una lección real con el interruptor encendido.
+- **En `main`:** tema PR #113 y plugin PR #32 (plugin **0.19.1**, 286 pruebas, PHPCS en 0; corridas el 2026-12-01). wp-query 1.2.3 y wp-form 1.6.0 están en el Local, todavía no en producción.
+- **Auditoría final de coherencia (2026-12-01):** tema y plugin revisados enteros (convenciones de `CLAUDE.md`, escapado, tema ↔ plugin, seguridad del plugin, specs ↔ `acf-json/`, `php -l` de los 217 PHP del tema, `pnpm audit` sin vulnerabilidades). Arreglado:
+    - plantillas de Woo con los 5 filtros que faltaban (`woocommerce_cart_item_price`, `_cart_item_quantity`, `_cart_item_class`, `_checkout_cart_item_quantity`, `_checkout_login_message`; tema PR #113);
+    - el desinstalador cancela el reintento de anular un regalo y borra los ajustes de los 8 correos (plugin 0.19.1, PR #32);
+    - documentación al día (este checklist, README del plugin, `pruebas/LEEME.md`, `correos.md` con su resumen y sección, los criterios sin probar de las páginas `aplicado` pasados a "Falta probar en el Local"). `check.mjs` de design-import queda con 0 errores.
+    - Los 17 avisos de "Argumentos" de `_shared.md` son falsos positivos, revisados uno por uno el 2026-12-01: `check.mjs` toma como argumento todo nombre entre comillas invertidas de esa línea, y ahí también van los valores (`h2`, `lazy`, `true`, `verde`), las claves de un array (`items` → `tipo`, `nombre`; `datos` → `vence`) y nombres viejos (`curso_id`). Todos los `$args[...]` que usan los componentes están documentados.
+    - **Deuda anotada (no bloquea):** `inc/soluciones-admin.php` escribe el meta `solucion_compra_cursos` en el formato que el plugin busca con `LIKE` (`includes/acceso.php`). Funciona, pero ata el tema a un detalle interno del plugin; lo propio sería una función pública del plugin que lo guarde.
+    - **Por decidir:** actualizar en el proyecto design-import (1.17.0 → 1.19.0), wp-form (1.6.0 → 1.7.0) y wp-accordion (1.0.0 → 1.1.0).
+- **Últimos cambios** (detalle en cada sección):
+    - **2026-12-01, plugin 0.19.0:** los 10 correos con el diseño de Figma (`specs/correos.md`; tema PR #111, plugin PR #31). La caja de todos los correos es del tema (`woocommerce/emails/`, `inc/correos.php`); los 8 correos de cursos y cuentas son `WC_Email` del plugin (`includes/correos.php`). Los 12 correos llegaron a Mailpit.
+    - **2026-12-01:** mensaje de WhatsApp de la landing legible en el admin (tema PR #112).
+    - **2026-11-30, plugin 0.18.0:** "Activa a Angelita" según el Figma 3639:1652 y botones del constructor con "Lleva a" (enlace, WhatsApp o WhatsApp coach); migración 6 (tema PR #107, plugin PR #30).
+    - **2026-11-30, plugin 0.17.0 y 0.17.1:** mes gratis de Mundo por curso (migración 5) y los 22 países del celular.
+    - **2026-11-27, plugin 0.13.1 a 0.13.3:** checkout por pasos, "Nombres" y "Apellidos" separados.
+- **Falta probar en el Local** (con datos de prueba: `datos-f5.php crear`):
+    - una lección con Vimeo, en un navegador con ventana (F5-e, bloque 3), y pedirle a la clienta los videos y la privacidad de Vimeo;
+    - "Activa a Angelita" dentro de una lección real con el interruptor encendido (`leccion.md`);
+    - el temario de la lección: cada módulo se pliega, el de la lección actual abre al cargar y su avance cambia al marcar (`leccion.md`);
+    - el fin del video con un archivo privado (evento `ended`, `leccion.md`);
+    - en el constructor (`admin-constructor.md`, 2026-11-29): el select "Suscripción", los tres interruptores de "Lo que incluye la primera lección" y cada aviso rojo;
+    - los países en Contacto, el modal del coach, Ajustes del sitio y el checkout (🇧🇷 +55 y 🇺🇸 +1), y las cajas, el celular, la casilla y la tarjeta de estado del formulario de Contacto (`contacto.md`, `opciones.md`);
+    - el teclado del número de documento en un celular;
+    - los correos en Gmail y Outlook, y una compra del sandbox de punta a punta (boleta, cuenta creada, bienvenida, regalo).
+    - Comprobar en ACF que las descripciones nuevas de `opciones_contacto_whatsapp` y `_whatsapp_coach` están sincronizadas.
+- **F6, lo que queda:** la respuesta de Openpay sobre 3D Secure en su sandbox de Perú (error 1000); en producción, las credenciales reales, el webhook y la compra de $1. Hecho en el sandbox: compra, etapas, cupón, regalo, rechazos, reintento sin recargar (0.11.1), renovación manual de Angelita Pro (0.12.0) y reembolsos.
+- **F7 (cierre):** QA, auditoría de seguridad en producción y `/security-review` final, manual (wp-manual), SEO (wp-seo y Yoast), contenido real de la clienta, configuración del servidor y deploy. El detalle está en la sección F7.
+- **Datos de prueba del Local: borrados (2026-11-27).** Queda un curso en borrador "tes" (ID 981) que no es de los scripts: decidir si se borra antes de migrar la base.
+- **Auditorías de seguridad:** la del plugin está terminada (corrida 1 y correcciones 0.12.1 y 0.13.0) y la del tema tuvo su corrida 1 el 2026-11-26 (los 4 puntos por validar ya están corregidos en el Local). Faltan las pruebas en producción: F7 → "Auditoría de seguridad completa".
 - **Entorno de esta PC:** Local con PHP 8.4.28 y el entorno de pruebas armado con `instalar.mjs`. La regla de Nginx de la carpeta privada responde 403.
-
-- **Auditoría de seguridad del plugin: terminada** (corrida 1 y correcciones 0.12.1 y 0.13.0; F7 → "Auditoría de seguridad completa").
-- **Auditoría del tema: corrida 1 terminada** (2026-11-26).
-    - **Resultado:** 0 confirmados y 4 por validar. El 1 y el 2 (páginas de acceso y mini carrito sin `no-store`) ya están corregidos con `inc/sin-cache.php`.
-    - El 3 (la cabecera `X-WP-Query`) quedó corregido con wp-query 1.2.3 en el Local.
-    - El 4 (el límite de los formularios detrás de un proxy) quedó corregido con wp-form 1.6.0 en el Local.
-    - **Pendiente:** las pruebas en producción al publicar.
-    - El detalle está en F7 → "Auditoría de seguridad completa".
-- **Lo siguiente, en este orden:**
-    1. Revisar con ventana una lección con Vimeo (F5-e, bloque 3; los datos de prueba se recrean con `datos-f5.php crear`) y pedirle a la clienta los videos y la configuración de privacidad de Vimeo.
-    2. El resto de la F7.
-
-- **F6 en curso** (Pagos y Angelita Pro). El detalle está en la sección F6.
-    - **Hecho:**
-        - Openpay probado en el sandbox, con cargo Directo: compra, etapas, cupón y regalo.
-        - Reintento tras un pago fallido arreglado (0.11.1).
-        - Renovación manual de Angelita Pro construida y pagada en el sandbox, con el estado "Renovado" (0.12.0).
-        - Rechazos (3001 y 3003) y rechazada seguida de aprobada sin recargar (2026-11-26).
-        - Reembolsos en el sandbox (2026-11-27): el curso (pedido 1316) y la renovación (pedido 1317). Openpay devolvió los dos cargos y el acceso quedó como se esperaba.
-    - **Esperando a Openpay:** si su sandbox de Perú tiene 3D Secure (error 1000).
-    - **Solo en producción:** webhook, credenciales reales y la compra de $1.
-- **Después, la F7** (Cierre): QA, auditoría de seguridad, manual, ajustes reales de la clienta y deploy.
-- **Lo que solo se comprueba en producción** (iPhone, un video de 1 GB, la duración de un MP4 de HandBrake, borrar un archivo grande, la caché de páginas) está en "Verificación", al final. Por eso algunas secciones de `cursos-datos.md` y `archivos-privados.md` siguen en `aprobado` (`specs/_index.md`, nota "Archivos privados").
+- **Lo que solo se comprueba en producción** (iPhone, un video de 1 GB, la duración de un MP4 de HandBrake, borrar un archivo grande, la caché de páginas) está en "Verificación", al final. Por eso `cursos-datos.md` y `archivos-privados.md` siguen en `aprobado` (`specs/_index.md`, nota "Archivos privados"), y algunos criterios de páginas `aplicado` apuntan ahí.
 - Para probar en el Local (datos de prueba, pruebas en Chrome y el entorno en otra PC): `specs/pruebas/LEEME.md`.
 
 ## Decisiones tomadas
@@ -538,7 +525,7 @@ Pedido del usuario: el mes gratis se edita en cada curso, como "Activa a Angelit
 
 - [x] Plugin: `_angelitozzz_mundo`, `angelitozzz_cursos_mundo()`, `angelitozzz_cursos_mundo_de_pedido()`, constructor y REST, migración 5 y pruebas.
 - [x] Tema: specs (`opciones`, `admin-constructor`, `cursos-datos`, `leccion`, `gracias`, `_shared`), `acf-json` regenerado, `banner-mundo`, lección, gracias, correo y panel del constructor.
-- [ ] PHPUnit y PHPCS del plugin (el entorno de pruebas de esta PC falta: `instalar.mjs --instalar`).
+- [x] PHPUnit y PHPCS del plugin (2026-12-01: 286 pruebas, PHPCS en 0).
 - [x] Probado en el Local por el usuario (2026-11-30), con una cuenta existente y una nueva: 2 cursos del mismo enlace dan un bloque, 2 de enlaces distintos dan dos, y el regalo solo lo muestra en la primera lección de quien lo recibe. Gracias lee el curso al cargarse (un cambio de enlace se ve al recargar); el correo lleva el enlace del momento del pago.
 
 
@@ -548,7 +535,7 @@ Pedido del usuario: la lista exacta de 22 países que pasó, en una sola lista c
 
 - [x] Plugin: `angelitozzz_cursos_prefijos_telefono()` con los 22 y "+1" viejo → EE. UU.; pruebas en `test-checkout.php`.
 - [x] Tema: `inc/helpers/paises.php` con la misma lista (los selects de Contacto, coach y checkout no cambian); specs `checkout.md`, `contacto.md`, `opciones.md`.
-- [ ] PHPUnit y PHPCS del plugin (mismo entorno pendiente que arriba).
+- [x] PHPUnit y PHPCS del plugin (2026-12-01: 286 pruebas, PHPCS en 0).
 - [ ] Probado en el Local: Contacto, modal del coach y checkout con 🇧🇷 +55 y 🇺🇸 +1.
 
 ## F6 · Pagos y Angelita Pro
