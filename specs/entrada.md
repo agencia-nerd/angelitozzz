@@ -13,7 +13,7 @@
 - **Notas de página:**
     - Título, contenido, extracto, fecha, autor, categoría e imagen destacada son nativos de WordPress: no son campos.
     - Los textos iguales en todos los artículos están en la página de opciones "Artículo del blog" (`articulo-blog.md`); aquí solo va lo que cambia en cada entrada.
-    - Contenido de ejemplo para la carga inicial: el consejo del artículo de ejemplo completo (`inc/acf/seed/entrada.php`).
+    - Sin contenido de ejemplo (2026-12-01): el blog tiene sus 24 artículos reales importados del sitio viejo, así que `inc/acf/seed/entrada.php` solo crea las categorías. Se quitaron las 12 entradas de ejemplo del diseño y el artículo de ejemplo completo con su consejo, junto con sus fotos (`assets/img/blog/*-tarjeta-*-foto.webp`, `assets/img/articulo-blog/articulo-ejemplo-destacada.webp` y `cuerpo-foto-bebe-gorro.webp`).
 - **Estado:** aplicado
 
 ## Sección: consejo
@@ -30,7 +30,7 @@
 
 | Campo                   | Tipo     | Descripción                                                                                       | Valor actual                                                                                                             | Requerido |
 | ----------------------- | -------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ | --------- |
-| `entrada_consejo_texto` | textarea | Consejo que se muestra al final del artículo, en la caja con la bombilla. Si se deja vacío no sale. | Antes de empezar, escribe tu plan y compártelo con tu pareja. Que ambos respondan igual hace todo más fácil para tu bebé. | no        |
+| `entrada_consejo_texto` | textarea | Consejo que se muestra al final del artículo, en la caja con la bombilla. Si se deja vacío no sale. | —                                                                                                                        | no        |
 
 **Criterios de aceptación**
 
