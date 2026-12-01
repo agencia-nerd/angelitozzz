@@ -4,7 +4,8 @@
  * Carrito (specs/carrito.md, sección carrito-de-compras; Figma 4151:10148).
  *
  * Sobrescribe woocommerce/templates/cart/cart.php con el diseño y el carrito real de WooCommerce
- * (WC()->cart). Conserva todos los do_action() del original, en su orden, y los filtros de cada línea.
+ * (WC()->cart). Conserva todos los do_action() del original, en su orden, y los filtros de cada línea (clase,
+ * nombre, imagen, precio, cantidad, subtotal y quitar). La cantidad sale del filtro dentro de un .sr-only.
  *
  * Sin cantidad ni "Actualizar carrito" (cada curso se vende una vez) y sin el campo de cupón (va en la
  * landing y en el checkout; el do_action('woocommerce_cart_coupon') se queda). La papelera es el enlace de
@@ -66,7 +67,18 @@ $resumen      = [];
                     ]), $cart_item, $cart_item_key);
 
                     $precio = apply_filters('woocommerce_cart_item_subtotal', WC()->cart->get_product_subtotal($_product, $cart_item['quantity']), $cart_item, $cart_item_key);
+                    // El precio de la línea es el unitario (la columna "Precio" del original); con cantidad 1 es igual al subtotal.
+                    $precio_unitario = apply_filters('woocommerce_cart_item_price', WC()->cart->get_product_price($_product), $cart_item, $cart_item_key);
                     $nombre_texto = wp_strip_all_tags((string) $product_name);
+
+                    // Cantidad como en el original; el diseño no la muestra (cada curso se vende una vez).
+                    $product_quantity = woocommerce_quantity_input([
+                        'input_name'   => "cart[{$cart_item_key}][qty]",
+                        'input_value'  => $cart_item['quantity'],
+                        'max_value'    => $_product->is_sold_individually() ? 1 : $_product->get_max_purchase_quantity(),
+                        'min_value'    => $_product->is_sold_individually() ? 1 : 0,
+                        'product_name' => $product_name,
+                    ], $_product, false);
 
                     $resumen[] = [
                         'tipo'   => $es_regalo ? __('Curso de regalo', 'angelitozzz') : __('Curso', 'angelitozzz'),
@@ -103,7 +115,14 @@ $resumen      = [];
                             ?>
                         </div>
 
-                        <p class="mt-[7px] shrink-0 text-cuerpo-s text-tinta"><?= wp_kses_post($precio) ?></p>
+                        <p class="mt-[7px] shrink-0 text-cuerpo-s text-tinta"><?= wp_kses_post($precio_unitario) ?></p>
+
+                        <div class="sr-only">
+                            <?php
+                            // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- HTML de woocommerce_quantity_input() (ya escapado), como en el original.
+                            echo apply_filters('woocommerce_cart_item_quantity', $product_quantity, $cart_item_key, $cart_item);
+                            ?>
+                        </div>
 
                         <?php
                         // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- cada parte se escapa en el sprintf, como en el original.

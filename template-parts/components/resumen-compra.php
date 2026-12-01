@@ -6,7 +6,9 @@
  * no llama a WooCommerce: los datos los arma la plantilla de Woo.
  *
  * $args:
- * - items     (array de ['tipo' => 'Curso', 'nombre' => string, 'precio' => string ya formateado], requerido)
+ * - items     (array de ['tipo' => 'Curso', 'nombre' => string, 'precio' => string ya formateado], requerido;
+ *              cada ítem acepta además 'clase' (clases extra del <li>, p. ej. la de woocommerce_cart_item_class)
+ *              y 'cantidad' (HTML junto al nombre, p. ej. el de woocommerce_checkout_cart_item_quantity), opcionales)
  * - subtotal  (string ya formateado, requerido)
  * - descuento (string ya formateado con su signo, opcional: sin valor no se imprime la fila)
  * - impuesto  (array ['etiqueta' => 'IGV', 'monto' => string], opcional: sin monto no se imprime la fila)
@@ -48,14 +50,14 @@ if ($impuesto_monto !== '') {
     <?php if ($items) : ?>
         <ul class="flex flex-col gap-3">
             <?php foreach ($items as $item) : ?>
-                <li class="flex items-start gap-3">
+                <li class="<?= esc_attr(trim((string) ($item['clase'] ?? '') . ' flex items-start gap-3')) ?>">
                     <?php // Ícono del curso en un círculo suave (decorativo). ?>
                     <span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-fondo-rosa/60" aria-hidden="true">
                         <img class="h-[15px] w-[14px]" src="<?= esc_url(get_theme_file_uri('assets/img/compra/resumen-icono-regalo.svg')) ?>" alt="" width="14" height="15">
                     </span>
                     <div class="flex min-w-0 flex-1 flex-col">
                         <span class="text-caption text-tinta-suave"><?= esc_html((string) ($item['tipo'] ?? __('Curso', 'angelitozzz'))) ?></span>
-                        <span class="text-cuerpo-s text-tinta"><?= esc_html((string) $item['nombre']) ?></span>
+                        <span class="text-cuerpo-s text-tinta"><?= esc_html((string) $item['nombre']) ?><?php if (trim((string) ($item['cantidad'] ?? '')) !== '') : ?><?= wp_kses_post((string) $item['cantidad']) ?><?php endif; ?></span>
                     </div>
                     <span class="shrink-0 text-right text-cuerpo-s text-tinta"><?= wp_kses_post((string) ($item['precio'] ?? '')) ?></span>
                 </li>
