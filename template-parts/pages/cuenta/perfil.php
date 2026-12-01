@@ -30,6 +30,8 @@ $activa = in_array($pedida, ['datos', 'seguridad'], true) ? $pedida : (($error &
 $valor = static fn(string $campo): string => (string) ($campos[$campo] ?? $perfil[$campo] ?? '');
 $correo_guardado  = (string) ($perfil['correo'] ?? '');
 $correo_pendiente = (string) ($perfil['correo_pendiente'] ?? '');
+// Si llegó con el enlace del correo nuevo: se confirma con un botón (POST con nonce), nunca solo al abrirlo.
+$codigo_correo    = function_exists('angelitozzz_cursos_codigo_confirmar_correo') ? angelitozzz_cursos_codigo_confirmar_correo() : '';
 $cambio_correo    = strtolower($valor('correo')) !== strtolower($correo_guardado);
 
 $etiqueta_clase = 'text-cuerpo-l text-tinta';
@@ -93,6 +95,28 @@ $aviso = static function (string $panel) use ($mensaje, $error, $activa): void {
 
     <section id="datos-panel" role="tabpanel" aria-labelledby="datos-pestana" tabindex="0" class="focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-marca">
         <h2 class="sr-only"><?= esc_html__('Datos personales', 'angelitozzz') ?></h2>
+        <?php if ($codigo_correo !== '' && $correo_pendiente !== '') : ?>
+            <form class="mb-[35px] flex max-w-[1020px] flex-col gap-5 rounded-[15px] border-[0.5px] border-[#dfdfdf] bg-blanco p-6" method="post" action="<?= esc_url(angelitozzz_cursos_url_envio()) ?>" data-enviar-una-vez>
+                <?php angelitozzz_cursos_campos_ocultos('angelitozzz_confirmar_correo', $url); ?>
+                <input type="hidden" name="codigo" value="<?= esc_attr($codigo_correo) ?>">
+                <p class="text-cuerpo text-tinta">
+                    <?= esc_html(sprintf(
+                        /* translators: %s: correo nuevo pendiente de confirmar */
+                        __('¿Quieres usar %s como el correo de tu cuenta?', 'angelitozzz'),
+                        $correo_pendiente
+                    )) ?>
+                </p>
+                <div class="max-md:[&>*]:w-full max-md:[&_button]:justify-center">
+                    <?php get_template_part('template-parts/components/boton', null, ['texto' => __('Confirmar correo', 'angelitozzz'), 'enviar' => true]); ?>
+                </div>
+            </form>
+        <?php endif; ?>
+        <?php if ($correo_pendiente !== '') : ?>
+            <?php // Fuera del formulario de datos (no se anidan formularios): su botón lo usa con el atributo form. ?>
+            <form id="perfil-cancelar-correo" method="post" action="<?= esc_url(angelitozzz_cursos_url_envio()) ?>" hidden>
+                <?php angelitozzz_cursos_campos_ocultos('angelitozzz_cancelar_correo', $url); ?>
+            </form>
+        <?php endif; ?>
         <form class="flex max-w-[1020px] flex-col gap-[35px]" method="post" action="<?= esc_url(angelitozzz_cursos_url_envio()) ?>" data-enviar-una-vez>
             <?php angelitozzz_cursos_campos_ocultos('angelitozzz_perfil_datos', $url); ?>
             <?php $aviso('datos'); ?>
@@ -111,6 +135,7 @@ $aviso = static function (string $panel) use ($mensaje, $error, $activa): void {
                                 __('Pendiente de confirmar: %s. Abre el enlace que te enviamos a ese correo.', 'angelitozzz'),
                                 $correo_pendiente
                             )) ?>
+                            <button class="cursor-pointer text-acento underline underline-offset-2 hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca" type="submit" form="perfil-cancelar-correo"><?= esc_html__('Cancelar cambio', 'angelitozzz') ?></button>
                         </p>
                     <?php endif; ?>
                 </div>

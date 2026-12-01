@@ -21,7 +21,9 @@ $plugin     = function_exists('angelitozzz_cursos_temario');
 $temario    = $plugin ? angelitozzz_cursos_temario($curso_id, $leccion_id) : [];
 // Con inscripción vigente (o quien gestiona cursos): guarda avance y ve los PDF del curso. Una vista previa sin compra, no.
 $con_acceso = $plugin && is_user_logged_in() && angelitozzz_cursos_puede_ver_curso($curso_id, get_current_user_id());
-$primera    = $plugin && angelitozzz_cursos_es_primera_leccion($leccion_id);
+// Beneficios de la primera lección (banner de Mundo, preámbulo y "Activa a Angelita"): solo con acceso al curso,
+// también quien lo recibió de regalo; una vista previa sin compra no los ve (plugin 0.21.0, auditoría 2026-12-01).
+$primera    = $plugin && function_exists('angelitozzz_cursos_ve_beneficios_primera') && angelitozzz_cursos_ve_beneficios_primera($leccion_id);
 
 // "Mes gratis en Mundo" del curso (interruptor, enlace y textos del constructor; plugin 0.17.0). Null si no lo
 // incluye o no tiene enlace. El preámbulo y "Activa a Angelita" los decide cada uno con su propio interruptor.
