@@ -74,7 +74,9 @@
         margin-top: 10px;
     }
 
-    /* Imagen: todo el ancho de la columna, alto automático (respeta la proporción que sube la autora). */
+    /* Imagen (pedido del usuario, 2026-12-02): nunca más grande que su tamaño real (no se pixela) ni más ancha
+       que la columna, con el alto limitado para que una vertical no ocupe más de una pantalla. Con width: auto,
+       al limitar el alto baja también el ancho: respeta la proporción que sube la autora. Centrada. */
     & figure {
         margin-inline: 0;
     }
@@ -84,8 +86,11 @@
     & img.size-full,
     & img.size-large {
         display: block;
-        width: 100%;
+        width: auto;
+        max-width: 100%;
         height: auto;
+        max-height: 720px;
+        margin-inline: auto;
         @apply rounded-media;
     }
 
@@ -168,6 +173,13 @@
 
         & blockquote > p:last-child:not(:first-child) {
             font-size: 15px;
+        }
+
+        & figure img,
+        & > p > img,
+        & img.size-full,
+        & img.size-large {
+            max-height: 75svh;
         }
 
     }
