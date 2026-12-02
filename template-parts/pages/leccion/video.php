@@ -4,7 +4,7 @@
  * Lección · video (specs/leccion.md → video, Figma 4176:28055): marco 16:9 con la portada del video y
  * el botón play. El reproductor es el de angelitozzz_cursos_video_html(): HTML ya escapado del plugin
  * (el único lugar que conoce al proveedor). Con Vimeo es su iframe y con un archivo privado un <video>
- * con la dirección firmada (F5-e); los dos llevan la marca de agua con el correo y el botón "Pantalla
+ * con la dirección firmada (F5-e); los dos llevan la marca de agua (dominio y correo) y el botón "Pantalla
  * completa". Va dentro de un <template> y src/js/modules/video-leccion.js lo pone al pulsar play: al
  * abrir la página solo se pide la portada (la miniatura de Vimeo o la del archivo). El mismo JS mueve
  * la marca, hace la pantalla completa del marco entero y, solo con un archivo privado, renueva la

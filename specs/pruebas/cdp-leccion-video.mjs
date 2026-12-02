@@ -5,10 +5,10 @@
 //   node cdp-leccion-video.mjs [carpeta-capturas] la prueba (necesita datos-f5.php crear con ese video)
 //
 // Comprueba: al abrir solo se pide la portada; play reproduce por pedazos (206) y se puede adelantar; sin descarga
-// ni menú del clic derecho; la marca de agua con el correo cambia de esquina a los 30 s y sigue a la vista en la
+// ni menú del clic derecho; la marca de agua (dominio y correo) cambia de esquina a los 30 s y sigue a la vista en la
 // pantalla completa del marco; si un pedazo falla (403), el JS pide una dirección nueva y sigue en la misma posición;
 // la dirección copiada no sirve sin la sesión ni después de cerrarla; íconos por tipo y <audio> solo en el MP3; la
-// vista previa sin sesión tiene video sin marca. F5-e: la lección A3 con Vimeo (miniatura antes de play, iframe con
+// vista previa sin sesión tiene video con la marca solo del dominio. F5-e: la lección A3 con Vimeo (miniatura antes de play, iframe con
 // dnt y autoplay sin allowfullscreen, marca y pantalla del marco; sin sesión, sin el enlace en el HTML). Puerto 9351.
 import { writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -103,7 +103,8 @@ const inicio = await c.ev(`
         videoEnPagina: !!document.querySelector('[data-video-leccion] > [data-angelitozzz-video]'),
         id: Number((video?.getAttribute('src') || '').match(/archivo\\/(\\d+)/)?.[1] || 0),
         controles: video?.getAttribute('controlslist') || '',
-        marca: plantilla?.querySelector('[data-angelitozzz-video-marca]')?.textContent || '',
+        marca: [...(plantilla?.querySelector('[data-angelitozzz-video-marca]')?.children || [])].map((s) => s.textContent).join('|'),
+        dominio: location.hostname.replace(/^www\\./, ''),
     };
 `);
 out.inicio = inicio;
@@ -111,7 +112,7 @@ c.comprobar('hay marco con portada y el video sigue en la plantilla', inicio.mar
 c.comprobar('al abrir no se pide el video', delVideo(inicio.id).length === 0, delVideo(inicio.id));
 c.comprobar('se pide la portada', pedidos.some((p) => p.id !== inicio.id && p.estado === 200), pedidos);
 c.comprobar('sin descarga ni pantalla completa del <video>', /nodownload/.test(inicio.controles) && /nofullscreen/.test(inicio.controles), inicio.controles);
-c.comprobar('la marca de agua es el correo de la alumna', inicio.marca === ALUMNA, inicio.marca);
+c.comprobar('la marca de agua es el dominio y debajo el correo de la alumna', inicio.marca === `${inicio.dominio}|${ALUMNA}`, inicio.marca);
 c.comprobar('sin avisos de PHP', (await c.avisosPhp()).length === 0);
 await foto('1-portada-1440.png');
 
@@ -288,7 +289,8 @@ const vimeo = await c.ev(`
         src: f?.getAttribute('src') || '',
         allowfullscreen: f?.hasAttribute('allowfullscreen'),
         foco: document.activeElement === f,
-        marca: marco.querySelector('[data-angelitozzz-video-marca]')?.textContent || '',
+        marca: [...(marco.querySelector('[data-angelitozzz-video-marca]')?.children || [])].map((s) => s.textContent).join('|'),
+        dominio: location.hostname.replace(/^www\\./, ''),
         esquina: marco.querySelector('[data-angelitozzz-video-marca]')?.dataset.esquina || '',
         portada: !!marco.querySelector('[data-video-leccion-portada]'),
         pantalla: window.__pidioVimeo,
@@ -296,7 +298,7 @@ const vimeo = await c.ev(`
 `);
 out.vimeo = { ...vimeo, pedidos: aVimeo.length };
 c.comprobar('Vimeo: al pulsar play carga el iframe con dnt=1 y autoplay=1, sin allowfullscreen, con el foco', /^https:\/\/player\.vimeo\.com\/video\/76979871\?dnt=1&autoplay=1$/.test(vimeo.src) && vimeo.allowfullscreen === false && vimeo.foco && !vimeo.portada && aVimeo.length > 0, out.vimeo);
-c.comprobar('Vimeo: la marca de agua con el correo y "Pantalla completa" pide el marco', vimeo.marca === ALUMNA && vimeo.esquina === 'arriba-izquierda' && vimeo.pantalla.length === 1 && vimeo.pantalla[0] === 'marco', vimeo);
+c.comprobar('Vimeo: la marca de agua con el dominio y el correo, y "Pantalla completa" pide el marco', vimeo.marca === `${vimeo.dominio}|${ALUMNA}` && vimeo.esquina === 'arriba-izquierda' && vimeo.pantalla.length === 1 && vimeo.pantalla[0] === 'marco', vimeo);
 await foto('8-vimeo-reproduciendo-1440.png');
 
 // 9. La dirección copiada no sirve sin la sesión, ni en este navegador después de cerrarla.
@@ -315,15 +317,20 @@ if (salir) {
     c.comprobar('hay un enlace para cerrar sesión', false, 'no encontré a[href*="action=logout"]');
 }
 
-// 10. Vista previa sin sesión: video sin marca. Y la lección en móvil.
+// 10. Vista previa sin sesión: video con la marca solo del dominio (sin correo). Y la lección en móvil.
 await c.borrarCookies();
 await c.ir(LECCION.replace('video-1-bienvenida', 'video-2-el-sueno-del-recien-nacido'), 1200);
 const previa = await c.ev(`
     const t = document.querySelector('[data-video-leccion] template')?.content;
-    return { video: !!t?.querySelector('video'), marca: !!t?.querySelector('[data-angelitozzz-video-marca]'), materiales: !!document.querySelector('#leccion-materiales-panel') };
+    return {
+        video: !!t?.querySelector('video'),
+        marca: [...(t?.querySelector('[data-angelitozzz-video-marca]')?.children || [])].map((s) => s.textContent).join('|'),
+        dominio: location.hostname.replace(/^www\\./, ''),
+        materiales: !!document.querySelector('#leccion-materiales-panel'),
+    };
 `);
 out.vistaPrevia = previa;
-c.comprobar('vista previa sin sesión: video sin marca y sin materiales', previa.video && !previa.marca && !previa.materiales, previa);
+c.comprobar('vista previa sin sesión: marca solo con el dominio y sin materiales', previa.video && previa.marca === previa.dominio && !previa.materiales, previa);
 
 // 10b. Vimeo sin sesión: la lección A3 (no es de vista previa) no deja el enlace en el HTML.
 const sinSesionVimeo = await fetch(sitio + LECCION.replace('video-1-bienvenida', 'video-3-la-rutina-de-la-noche'));

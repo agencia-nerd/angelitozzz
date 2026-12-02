@@ -28,21 +28,38 @@
         border: 0;
     }
 
-    /* Marca de agua: el correo de la alumna, encima del video, sin tapar los controles. */
+    /* Marca de agua: el dominio del sitio y, debajo, el correo de la alumna (sin sesión, solo el
+       dominio), encima del video, sin tapar los controles. */
     [data-angelitozzz-video-marca] {
         position: absolute;
         z-index: 1;
+        display: flex;
+        flex-direction: column;
         max-width: calc(100% - 2rem);
-        overflow: hidden;
         font-size: 0.8125rem;
         line-height: 1.2;
-        white-space: nowrap;
-        text-overflow: ellipsis;
         color: rgb(255 255 255 / 0.35);
         text-shadow: 0 1px 2px rgb(0 0 0 / 0.35);
         pointer-events: none;
         user-select: none;
         transition: opacity 0.4s;
+    }
+
+    [data-angelitozzz-video-marca] > span {
+        max-width: 100%;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
+
+    /* El correo, un poco más chico para que no pese. */
+    [data-angelitozzz-video-marca] > span + span {
+        font-size: 0.6875rem;
+    }
+
+    /* En las esquinas de la derecha, las dos líneas se alinean al borde. */
+    [data-angelitozzz-video-marca][data-esquina$="derecha"] {
+        align-items: flex-end;
     }
 
     [data-angelitozzz-video-marca],
