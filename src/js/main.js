@@ -67,6 +67,7 @@ if (document.querySelector('[data-checkout-paso]')) {
 
 if (document.getElementById('place_order')) {
     import('./modules/checkout-boton.js').then(({ initCheckoutBoton }) => initCheckoutBoton()).catch(console.error);
+    import('./modules/checkout-procesando.js').then(({ initCheckoutProcesando }) => initCheckoutProcesando()).catch(console.error);
 }
 
 if (document.querySelector('[data-documento-tipo]')) {

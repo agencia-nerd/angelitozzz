@@ -125,4 +125,7 @@ $boton_permitido = [
     </div>
 </div>
 <?php
+// Capa "Procesando tu pago…" mientras Woo cobra (la muestra src/js/modules/checkout-procesando.js).
+get_template_part('template-parts/pages/checkout/procesando');
+
 do_action('woocommerce_after_checkout_form', $checkout);
