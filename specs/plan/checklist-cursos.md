@@ -371,7 +371,7 @@ Decisión del usuario (2026-11-25): los videos de las lecciones dejan Vimeo y se
 **Decisiones:**
 - **Subida:** por partes (unos 10 MB); si un archivo pasa el tope de su tipo, advertencia en rojo sin bloqueo. La web no optimiza nada, tampoco las imágenes. Al subir un video pesado, la web solo recomienda optimizarlo, sin nombrar programas (2026-12-01).
 - **Entrega:** por pedazos (HTTP Range, 206) con PHP, sin X-Sendfile.
-- **Protección:** dirección firmada por alumna, lección o curso y sesión, que vence a las 4 horas y se renueva al recargar. En cada pedido se comprueban la sesión y la inscripción. Para la alumna inscrita: sin descarga ni clic derecho, sin caché y marca de agua con su correo. Sin límite de sesiones por cuenta.
+- **Protección:** dirección firmada por alumna, lección o curso y sesión, que vence a las 4 horas y se renueva al recargar. En cada pedido se comprueban la sesión y la inscripción. Para la alumna inscrita: sin descarga ni clic derecho, sin caché y marca de agua con el dominio del sitio y su correo. Sin límite de sesiones por cuenta.
 - **Tipos:** video MP4 y WebM (solo como video de lección); materiales PDF, docx, xlsx, pptx, JPG, PNG, WebP y MP3. **Sin SVG.**
 - **Almacén:** fuera de `public_html` en producción (`ANGELITOZZZ_CURSOS_RUTA_PRIVADA`).
 
@@ -419,7 +419,7 @@ Decisión del usuario (2026-11-25): los videos de las lecciones dejan Vimeo y se
     - [x] **4a · Plugin 0.10.0** (2026-11-26):
         - **Migración 4** (`includes/esquema.php`): los PDF adjuntos pasan a archivos privados, con su archivo movido al almacén y su nombre, y los IDs cambian en las lecciones y en los cursos, también en la papelera. Además se borran los enlaces de Vimeo, con su duración, y `_angelitozzz_miniatura`. Probada también en el Local por CLI, con los datos de prueba borrados.
         - **Saneadores:** `_angelitozzz_video` y `_angelitozzz_materiales` aceptan solo archivos privados.
-        - **`angelitozzz_cursos_video_html()`:** da el `<video>` firmado, con la marca de agua (el correo) y el botón "Pantalla completa", por atributos `data-angelitozzz-video*`.
+        - **`angelitozzz_cursos_video_html()`:** da el `<video>` firmado, con la marca de agua (el dominio y, con sesión, el correo) y el botón "Pantalla completa", por atributos `data-angelitozzz-video*`.
         - **Ruta nueva** `GET /lecciones/<id>/video`: renueva la dirección con el permiso de la lección. Probada con curl: 200 en vista previa sin sesión, 403 en una lección normal, sin caché.
         - **Constructor:** los descargables se vinculan por `archivo_id`. Quitarlos, o eliminar su módulo, solo los desvincula. Los ítems traen `video_nombre`, la `miniatura` firmada (contexto 0), `clase` y `tipo_texto`.
         - **Lo que se quitó:**
