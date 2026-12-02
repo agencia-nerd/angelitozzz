@@ -209,8 +209,9 @@
     /*
      * Fondo de nubes con parallax (Inicio, Soluciones de sueño y cada solución): clase en <main>.
      * Una capa fija detrás del contenido, recortada a <main> con clip-path para no pasar sobre header ni footer.
-     * Es la tira entera (SVG 1982 × 11186, a todo el ancho y nunca menos de 1200 px: en móvil se recorta a los
-     * lados) y src/js/modules/fondo-nubes.js la sube más lento que el contenido con --fondo-y.
+     * Es la tira entera (SVG 1982 × 11186, a todo el ancho y nunca menos de 1200 px; en celular, menos de 768 px,
+     * nunca menos de 700 px, para que se vea más de la mitad: se recorta un poco a los lados) y
+     * src/js/modules/fondo-nubes.js la sube más lento que el contenido con --fondo-y.
      * Sin JS o con movimiento reducido se queda quieta mostrando la parte de arriba.
      */
     .fondo-nubes {
@@ -232,6 +233,12 @@
         transform: translate3d(-50%, var(--fondo-y, 0px), 0);
         will-change: transform;
         pointer-events: none;
+    }
+
+    @media (max-width: 767px) {
+        .fondo-nubes::before {
+            width: max(100%, 700px);
+        }
     }
 
     /* Fondo de lunas de home/seccion-cta (decorativo, no editable). */
