@@ -1,0 +1,59 @@
+/*
+ * Checkout: capa "Procesando tu pago…" (specs/checkout.md → hero, "Pagando";
+ * template-parts/pages/checkout/procesando.php). La muestra src/js/modules/checkout-procesando.js mientras
+ * form.checkout tiene la clase `processing`, y pone .checkout-procesando-activo en <html> para cortar el scroll.
+ * Sin @layer, como checkout-pasos.css.
+ */
+
+.checkout-procesando {
+    position: fixed;
+    inset: 0;
+    z-index: 60; /* Sobre el header (z-30) y el enlace "Saltar al contenido" (z-50). */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: color-mix(in srgb, var(--color-fondo) 88%, transparent);
+    backdrop-filter: blur(4px);
+    animation: checkout-procesando-entra 0.25s ease-out;
+}
+
+.checkout-procesando[hidden] {
+    display: none;
+}
+
+.checkout-procesando__spinner {
+    width: 44px;
+    height: 44px;
+    border: 3px solid color-mix(in srgb, var(--color-marca) 18%, transparent);
+    border-top-color: var(--color-marca);
+    border-radius: 9999px;
+    animation: checkout-procesando-gira 0.8s linear infinite;
+}
+
+html.checkout-procesando-activo,
+html.checkout-procesando-activo body {
+    overflow: hidden;
+    overscroll-behavior: none;
+}
+
+@keyframes checkout-procesando-entra {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes checkout-procesando-gira {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .checkout-procesando {
+        animation: none;
+    }
+
+    .checkout-procesando__spinner {
+        animation-duration: 2.4s;
+    }
+}
