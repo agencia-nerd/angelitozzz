@@ -91,9 +91,13 @@ $fila_item = static function (array $item) use ($textos, $icono_boton, $mover_bo
     <li class="flex items-start gap-3 border-b border-neutro py-4 last:border-b-0 data-[arrastrando]:opacity-40"
         data-item data-tipo="<?= esc_attr($tipo) ?>" data-id="<?= esc_attr((string) $id) ?>" data-titulo="<?= esc_attr($titulo) ?>"
         <?= $tipo === 'leccion' ? 'data-leccion="' . esc_attr((string) wp_json_encode($item)) . '"' : '' ?>>
-        <span class="mt-1 flex size-6 shrink-0 cursor-grab items-center justify-center text-tinta-suave active:cursor-grabbing max-md:hidden" data-asa title="<?= esc_attr__('Arrastra para ordenar', 'angelitozzz') ?>" aria-hidden="true">
-            <?= angelitozzz_svg('administrador/arrastrar', 'size-4') // SVG fijo del tema. ?>
-        </span>
+        <?php // Asa de arrastre y, debajo, el número del ítem en su módulo (lo pone renumerar() del JS). ?>
+        <div class="mt-1 flex shrink-0 flex-col items-center gap-1">
+            <span class="flex size-6 shrink-0 cursor-grab items-center justify-center text-tinta-suave active:cursor-grabbing max-md:hidden" data-asa title="<?= esc_attr__('Arrastra para ordenar', 'angelitozzz') ?>" aria-hidden="true">
+                <?= angelitozzz_svg('administrador/arrastrar', 'size-4') // SVG fijo del tema. ?>
+            </span>
+            <span class="min-w-6 text-center text-caption text-tinta-suave tabular-nums" data-item-numero aria-hidden="true"></span>
+        </div>
         <span class="mt-1 shrink-0 text-terracota" aria-hidden="true">
             <?= angelitozzz_svg('administrador/' . ($tipo === 'material' ? 'documento' : 'video'), 'size-6') // SVG fijo del tema. ?>
         </span>
