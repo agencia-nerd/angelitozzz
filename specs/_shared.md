@@ -32,7 +32,7 @@ Una fila por tipo de contenido que se repite o se filtra (entradas, productos, p
 
 | Contenido  | Origen | Taxonomías                                                                                                            | Campos por elemento                                                                                                                                                                                      | Filtros                                      | Plantillas                                                                                                                                                              | Acción                                                           |
 | ---------- | ------ | --------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
-| post       | post   | `category` jerárquica: Fundamentos del sueño, Horarios y rutinas, Siestas, Noches: despertares, madrugadas y tomas, Enseñar a dormir, Crisis y regresiones, Recién nacidos (0–4 meses), Sueño seguro, Mamá y bienestar, Vida real (una por artículo); `post_tag` no jerárquica: Ventanas de vigilia, Despertares, Madrugadas, Tomas nocturnas, Regresiones, Sleep learning, Asociaciones de sueño, Rutinas, Viajes (temas, propuesta pendiente de la clienta); `edad` no jerárquica: 0–4 meses, 4–12 meses, 12–24 meses, 2–4 años (filtro; un artículo para todas las edades no lleva ninguna); `serie` no jerárquica: Sueño Saludable, Rompecabezas, Post Parto, Melatonina, Baby Sleep Tips, Llanto (artículos para leer en orden). Slugs y asignación por artículo en `specs/plan/blog-mapa.md` | Nativos de WordPress: título, extracto, contenido (editor), fecha, autor (avatar e Información biográfica del usuario), imagen destacada. Tiempo de lectura calculado del contenido, sin campo           | categoría (pastillas del hero), edad `edad`, búsqueda `q` | `home.php` (listado paginado del blog), `category.php`, `tag.php`, `taxonomy-serie.php` (`/serie/<slug>/`, de la primera parte a la última) y `taxonomy-edad.php` (`/edad/<slug>/`, noindex): mismo listado con el término activo (se maquetan en la fase D del plan del blog), `single.php` (artículo) | "Leer artículo": enlace al artículo                              |
+| post       | post   | `category` jerárquica: Fundamentos del sueño, Horarios y rutinas, Siestas, Noches: despertares, madrugadas y tomas, Enseñar a dormir, Crisis y regresiones, Recién nacidos (0–4 meses), Sueño seguro, Mamá y bienestar, Vida real (una por artículo); `post_tag` no jerárquica: Ventanas de vigilia, Despertares, Madrugadas, Tomas nocturnas, Regresiones, Sleep learning, Asociaciones de sueño, Rutinas, Viajes (temas, propuesta pendiente de la clienta); `edad` no jerárquica: 0–4 meses, 4–12 meses, 12–24 meses, 2–4 años (filtro; un artículo para todas las edades no lleva ninguna); `serie` no jerárquica: Sueño Saludable, Rompecabezas, Post Parto, Melatonina, Baby Sleep Tips, Llanto (artículos para leer en orden). Slugs y asignación por artículo en `specs/plan/blog-mapa.md` | Nativos de WordPress: título, extracto, contenido (editor), fecha, autor (avatar e Información biográfica del usuario), imagen destacada. Tiempo de lectura calculado del contenido, sin campo           | categoría (pastillas del hero), edad `edades`, búsqueda `q` | `home.php` (listado paginado del blog), `category.php`, `tag.php`, `taxonomy-serie.php` (`/serie/<slug>/`, de la primera parte a la última) y `taxonomy-edad.php` (`/edad/<slug>/`, noindex): mismo listado con el término activo (se maquetan en la fase D del plan del blog), `single.php` (artículo) | "Leer artículo": enlace al artículo                              |
 | solucion   | cpt    | ninguna                                                                                                               | Tipo de contenido nuevo: la landing de venta de un curso. Tipo de landing (Curso único: nombre, portada y edad salen de su curso; Etapas: varios cursos, con nombre, imagen y edad propios), etiqueta e ícono (los del hero, también en las tarjetas), descripción, beneficios, cursos que vende, precios por cantidad y secciones (contenido flexible). El precio no es campo: sale del producto de Woo de su curso | ninguno                                      | `archive-solucion.php` (página Soluciones de sueño, `/soluciones-de-sueno/`), `single-solucion.php` (landing, `/soluciones-de-sueno/<slug>/`)                            | Botón de la tarjeta: enlace a la landing de la solución          |
 | curso      | plugin | ninguna | Tipo de contenido del plugin `angelitozzz-cursos` (no se registra con ACF). Título, extracto, portada (imagen destacada), duración del acceso (4, 6, 12 meses o ilimitado) y su producto de Woo. La información adicional (qué aprenderás, requisitos, para quién es) no se guarda en el curso: la muestra la landing de la solución (decisión del 2026-11-13, `cursos-datos.md`). Se edita en el constructor de Bárbara (`admin-constructor.md`), no en el admin de WordPress | ninguno | No tiene listado ni ficha pública: la URL del curso sin comprar redirige a su solución; con inscripción vigente, a su última lección vista | Comprar: lo hace la landing de la solución |
 | leccion    | plugin | ninguna | Tipo de contenido del plugin, hijo de un `curso`: módulo, orden, video (enlace de Vimeo o archivo privado, F5-e; la duración se lee sola), texto (con la cita "PD"), materiales (archivos privados de varios tipos) y vista previa gratuita sí/no. Se edita en el constructor. El acceso y el avance son de las tablas del plugin | ninguno | `single-leccion.php` (`/cursos/<curso>/<leccion>/`, solo con inscripción vigente) | Marcar como completa (avance del plugin) |
@@ -174,22 +174,36 @@ Cada componente vive en `template-parts/components/<nombre>.php` y recibe sus da
 
 - **Origen:** componente Figma "Tarjeta de blog" (18 usos: blog, articulo-blog, conoce-a-barbara)
 - **Destino:** `template-parts/components/post-card.php`
-- **Argumentos:** `imagen` (array imagen/ID, requerido), `categoria` (string, requerido), `fecha` (string, "1 de marzo de 2024", requerido; la tarjeta antepone "Publicado el"), `lectura` (string, "5 min de lectura", requerido), `titulo` (string, requerido), `resumen` (string, requerido), `url` (string, requerido)
-- **Se usa en:** blog (las 4 secciones de categoría), articulo-blog/te-puede-interesar, conoce-a-barbara/seccion-blog, `category.php`
+- **Argumentos:** `imagen` (array imagen/ID, requerido), `categoria` (string, requerido), `fecha` (string, "1 de marzo de 2024", requerido; la tarjeta antepone "Publicado el"), `lectura` (string, "5 min de lectura", requerido), `titulo` (string, requerido), `resumen` (string, requerido), `url` (string, requerido), `numero` (int, opcional: orden de lectura en una serie, círculo `#41414180` (gris al 50 %, valor suelto elegido por el usuario) arriba a la derecha de la imagen, decorativo: `blog-listado` usa un `<ol>` en la serie)
+- **Se usa en:** blog-listado (Blog, `category.php`, `tag.php`, `taxonomy-serie.php` con `numero`), articulo-blog/te-puede-interesar, conoce-a-barbara/seccion-blog, `taxonomy-serie.php`. Sin imagen muestra el fondo de la marca.
 
 ### hero-blog
 
 - **Origen:** blog/hero-blog (nodo 3751:4324): antetítulo, título, bajada, buscador y pastillas de categoría
 - **Destino:** `template-parts/components/hero-blog.php`
-- **Argumentos:** `antetitulo` (string), `titulo` (string, requerido), `bajada` (string), `activa` (string, slug de la categoría activa o vacío). El placeholder, "Buscar" y "Todos" son textos fijos del componente.
-- **Se usa en:** `home.php` (Blog), `category.php` (Ver todos)
+- **Argumentos:** `antetitulo` (string), `titulo` (string, requerido), `bajada` (string), `activa` (string, slug de la categoría activa o vacío), `edad` (bool, por defecto true: imprime la fila de edad). El placeholder, "Buscar", "Todos", "Edad:" y "Todas" son textos fijos del componente. Las pastillas siguen el orden de `blog_categorias_orden` (página Blog).
+- **Se usa en:** `home.php` (Blog), `category.php`, `tag.php`, `taxonomy-serie.php` (con `edad` en false)
 
 ### blog-listado
 
-- **Origen:** grilla de `post-card` del blog (las tarjetas de las secciones de categoría, en 3 columnas): archivo de categoría y resultados de búsqueda
+- **Origen:** grilla de `post-card` del blog (3 columnas) con el total visible y la paginación: Blog, archivos de categoría y etiqueta, resultados de búsqueda y filtro de edad
 - **Destino:** `template-parts/components/blog-listado.php`
-- **Argumentos:** `titulo` (string, opcional: título h2 solo para lectores de pantalla)
-- **Se usa en:** `category.php` (Ver todos), `home.php` (resultados de búsqueda)
+- **Argumentos:** `titulo` (string, opcional: título h2 solo para lectores de pantalla), `numerado` (bool, opcional: pasa a cada `post-card` su número de orden; la serie), `serie_actual` (string, opcional: slug de la serie que se está viendo, se marca en la columna), `tema_actual` (string, opcional: slug del tema que se está viendo, se marca en la columna; lo pasa `tag.php`). Incluye la columna con `series-lista` y `temas-lista` (a la derecha desde `lg`, al final en móvil) y usa el ancho del header (1364 px)
+- **Se usa en:** `home.php`, `category.php`, `tag.php`, `taxonomy-serie.php` (con `numerado`)
+
+### series-lista
+
+- **Origen:** propuesta (2026-12-03): series para leer en orden, en tarjetas compactas
+- **Destino:** `template-parts/components/series-lista.php`
+- **Argumentos:** `actual` (string, opcional: slug de la serie actual; su tarjeta va marcada con `aria-current`)
+- **Se usa en:** blog-listado (todas las páginas del listado del blog)
+
+### temas-lista
+
+- **Origen:** propuesta (2026-12-03): las etiquetas de tema en pastillas, debajo de las series
+- **Destino:** `template-parts/components/temas-lista.php`
+- **Argumentos:** `actual` (string, opcional: slug del tema actual; su pastilla va marcada con `aria-current`)
+- **Se usa en:** blog-listado (todas las páginas del listado del blog)
 
 ### producto-card
 

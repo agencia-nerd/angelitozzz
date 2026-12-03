@@ -19,6 +19,8 @@ $cta_final = get_field('articulo_blog_cta_final', 'option') ?: [];
             <?php
             get_template_part('template-parts/pages/articulo-blog/cabecera-del-articulo');
             get_template_part('template-parts/pages/articulo-blog/cuerpo-del-articulo');
+            get_template_part('template-parts/pages/articulo-blog/serie-del-articulo');
+            get_template_part('template-parts/pages/articulo-blog/etiquetas-del-articulo');
             get_template_part('template-parts/pages/articulo-blog/escrito-por');
             ?>
         </article>

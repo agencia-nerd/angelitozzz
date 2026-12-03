@@ -8,9 +8,10 @@
  * - antetitulo (string, opcional)
  * - titulo     (string, requerido: h1)
  * - bajada     (string, opcional)
- * - activa     (string, slug de la categoría actual; vacío = la primera pastilla)
+ * - activa     (string, slug de la categoría actual; vacío = "Todos" en el Blog, ninguna en etiqueta y serie)
+ * - edad       (bool, por defecto true: imprime la fila de edad)
  *
- * El placeholder del buscador, su botón y la primera pastilla son textos fijos del componente.
+ * El placeholder del buscador, su botón, "Todos", "Edad:" y "Todas" son textos fijos del componente.
  */
 
 defined('ABSPATH') || exit;
@@ -19,6 +20,7 @@ $antetitulo  = trim((string) ($args['antetitulo'] ?? ''));
 $titulo      = trim((string) ($args['titulo'] ?? ''));
 $bajada      = trim((string) ($args['bajada'] ?? ''));
 $activa      = (string) ($args['activa'] ?? '');
+$con_edad    = (bool) ($args['edad'] ?? true);
 $placeholder = __('Busca un tema: siestas, regresión, horarios…', 'angelitozzz');
 $boton       = __('Buscar', 'angelitozzz');
 $todos       = __('Todos', 'angelitozzz');
@@ -30,14 +32,11 @@ $img      = static fn(string $archivo): string => get_theme_file_uri('assets/img
 // Filtros del listado (wp-query): el texto buscado y las categorías con al menos una entrada.
 $busqueda = angelitozzz_query_filter('q');
 $buscado  = is_string($busqueda['valor'] ?? null) ? $busqueda['valor'] : '';
-$sin_categoria = get_term((int) get_option('default_category'), 'category');
 
-// Cada pastilla lleva al archivo de su categoría (no a ?categoria=): así "Ver todos" y la pastilla son la misma página.
+// Cada pastilla lleva al archivo de su categoría (no a ?categoria=): así la pastilla y el archivo son la misma página.
+// Orden: el del campo blog_categorias_orden de la página Blog; las que falten, al final (inc/blog-taxonomias.php).
 $categorias = [];
 foreach ((array) (angelitozzz_query_filter('categoria')['opciones'] ?? []) as $opcion) {
-    if ($sin_categoria instanceof WP_Term && $opcion['valor'] === $sin_categoria->slug) {
-        continue;
-    }
     $termino = get_term_by('slug', $opcion['valor'], 'category');
     if (!$termino instanceof WP_Term) {
         continue;
@@ -48,6 +47,27 @@ foreach ((array) (angelitozzz_query_filter('categoria')['opciones'] ?? []) as $o
         'url'    => get_category_link($termino),
     ];
 }
+$categorias = angelitozzz_blog_ordenar_categorias($categorias);
+
+// Fila de edad (filtro de wp-query, sin recargar). Los términos se muestran en el orden en que se crearon
+// (0–4, 4–12, 12–24 meses, 2–4 años), no por nombre; los que darían 0 resultados se ocultan salvo el activo.
+$edades     = [];
+$edad_url   = '';
+$edad_filtro = $con_edad ? angelitozzz_query_filter('edades') : null;
+if ($edad_filtro) {
+    foreach ((array) $edad_filtro['opciones'] as $opcion) {
+        $termino = get_term_by('slug', $opcion['valor'], 'edad');
+        if (!$termino instanceof WP_Term || (!empty($opcion['desactivada']) && empty($opcion['marcada']))) {
+            continue;
+        }
+        if (!empty($opcion['marcada'])) {
+            $edad_url = $opcion['url']; // quitar la edad activa = volver a "Todas"
+        }
+        $edades[(int) $termino->term_id] = $opcion;
+    }
+    ksort($edades);
+}
+$edad_activa = $edad_url !== '';
 
 $pastilla        = 'block rounded-full px-4.5 py-2 text-rotulo-s whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca';
 $pastilla_activa = $pastilla . ' bg-marca text-fondo';
@@ -84,6 +104,10 @@ $pastilla_normal = $pastilla . ' bg-blanco text-marca hover:bg-neutro';
                     name="q"
                     value="<?= esc_attr($buscado) ?>"
                     placeholder="<?= esc_attr($placeholder) ?>">
+                <?php foreach ((array) ($edad_filtro['valor'] ?? []) as $edad_valor) : ?>
+                    <?php // La búsqueda conserva la edad elegida. ?>
+                    <input type="hidden" name="edades" value="<?= esc_attr((string) $edad_valor) ?>">
+                <?php endforeach; ?>
                 <button class="shrink-0 rounded-full bg-acento boton-hover px-5 py-2.5 text-rotulo-s text-blanco focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca" type="submit">
                     <?= esc_html($boton) ?>
                 </button>
@@ -91,8 +115,9 @@ $pastilla_normal = $pastilla . ' bg-blanco text-marca hover:bg-neutro';
 
             <nav class="w-full pt-3" aria-label="<?= esc_attr__('Categorías del blog', 'angelitozzz') ?>">
                 <ul class="relative -mx-4 flex gap-2.5 overflow-x-auto px-4 pb-1 md:mx-0 md:flex-wrap md:justify-center md:overflow-visible md:px-0 md:pb-0" data-pastillas>
+                    <?php $todos_activa = $activa === '' && is_home(); ?>
                     <li class="shrink-0">
-                        <a class="<?= esc_attr($activa === '' ? $pastilla_activa : $pastilla_normal) ?>" href="<?= esc_url($blog_url) ?>"<?php if ($activa === '') : ?> aria-current="page"<?php endif; ?>><?= esc_html($todos) ?></a>
+                        <a class="<?= esc_attr($todos_activa ? $pastilla_activa : $pastilla_normal) ?>" href="<?= esc_url($blog_url) ?>"<?php if ($todos_activa) : ?> aria-current="page"<?php endif; ?>><?= esc_html($todos) ?></a>
                     </li>
                     <?php foreach ($categorias as $categoria) : ?>
                         <?php $es_activa = $categoria['slug'] === $activa; ?>
@@ -102,6 +127,33 @@ $pastilla_normal = $pastilla . ' bg-blanco text-marca hover:bg-neutro';
                     <?php endforeach; ?>
                 </ul>
             </nav>
+
+            <?php if ($edades) : ?>
+                <?php
+                $edad_base   = 'block rounded-full border px-3.5 py-1.5 text-caption whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca';
+                $edad_normal = $edad_base . ' border-marca/30 bg-transparent text-marca hover:bg-blanco';
+                $edad_activa_clase = $edad_base . ' border-marca-suave bg-marca-suave text-blanco';
+                ?>
+                <nav class="w-full pt-3" aria-label="<?= esc_attr__('Filtrar por edad', 'angelitozzz') ?>">
+                    <ul class="relative -mx-4 flex items-center gap-2 overflow-x-auto px-4 pb-1 md:mx-0 md:flex-wrap md:justify-center md:overflow-visible md:px-0 md:pb-0">
+                        <li class="shrink-0 pr-1 text-rotulo-s text-marca-suave"><?= esc_html__('Edad:', 'angelitozzz') ?></li>
+                        <li class="shrink-0">
+                            <?php if ($edad_activa) : ?>
+                                <a class="<?= esc_attr($edad_normal) ?>" href="<?= esc_url($edad_url) ?>"><?= esc_html__('Todas', 'angelitozzz') ?></a>
+                            <?php else : ?>
+                                <span class="<?= esc_attr($edad_activa_clase) ?>" aria-current="true"><?= esc_html__('Todas', 'angelitozzz') ?></span>
+                            <?php endif; ?>
+                        </li>
+                        <?php foreach ($edades as $opcion) : ?>
+                            <li class="shrink-0">
+                                <a class="<?= esc_attr(!empty($opcion['marcada']) ? $edad_activa_clase : $edad_normal) ?>" href="<?= esc_url($opcion['url']) ?>"<?php if (!empty($opcion['marcada'])) : ?> aria-current="true"<?php endif; ?>>
+                                    <?= esc_html($opcion['etiqueta']) ?><?php if ($opcion['conteo'] !== null) : ?> <span class="opacity-70">(<?= esc_html((string) $opcion['conteo']) ?>)</span><?php endif; ?>
+                                </a>
+                            </li>
+                        <?php endforeach; ?>
+                    </ul>
+                </nav>
+            <?php endif; ?>
         </form>
     </div>
 </section>

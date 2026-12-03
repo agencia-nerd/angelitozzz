@@ -58,6 +58,20 @@ $imagen = angelitozzz_image((int) get_post_thumbnail_id($post_id), [
             </div>
         </div>
 
+        <?php $serie = angelitozzz_blog_serie($post_id); ?>
+        <?php if ($serie && $serie['posicion']) : ?>
+            <a class="text-rotulo-s text-acento underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca" href="<?= esc_url(get_term_link($serie['termino'])) ?>">
+                <?= esc_html(sprintf(
+                    // "N de M" y no "Parte N": el orden de lectura (fecha) no siempre coincide con el número del título.
+                    /* translators: 1: nombre de la serie, 2: posición en la serie, 3: total de artículos */
+                    __('Serie %1$s · %2$d de %3$d', 'angelitozzz'),
+                    $serie['termino']->name,
+                    $serie['posicion'],
+                    count($serie['entradas'])
+                )) ?>
+            </a>
+        <?php endif; ?>
+
         <?php if ($imagen !== '') : ?>
             <div class="aspect-[17/8] w-full overflow-hidden rounded-tarjeta max-md:aspect-[4/3] max-md:rounded-media">
                 <?= $imagen ?>

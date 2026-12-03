@@ -45,7 +45,7 @@
                     "name": "bajada",
                     "aria-label": "",
                     "type": "textarea",
-                    "instructions": "Frase bajo el título. También se usa en el archivo de una categoría sin descripción.",
+                    "instructions": "Frase bajo el título. También se usa en el archivo de una categoría, etiqueta o serie sin descripción.",
                     "required": 0,
                     "conditional_logic": 0,
                     "wrapper": {
@@ -64,7 +64,7 @@
         },
         {
             "key": "field_6467292564066",
-            "label": "Categoria-especiales",
+            "label": "Categorias",
             "name": "blog_categorias",
             "aria-label": "",
             "type": "group",
@@ -79,12 +79,12 @@
             "layout": "block",
             "sub_fields": [
                 {
-                    "key": "field_763e3c8f2f9d3",
-                    "label": "Secciones",
-                    "name": "secciones",
+                    "key": "field_a729051f68a86",
+                    "label": "Orden",
+                    "name": "orden",
                     "aria-label": "",
                     "type": "repeater",
-                    "instructions": "Categorías que se muestran como secciones en la página Blog, en este orden. Cada una muestra sus 3 artículos más recientes, cuántos artículos tiene y \"Ver todos\". El diseño trae 4: Especiales, Bebés 0 – 4 meses, Bebés 4 – 24 meses y Bebés 24 meses – 4 años. Si queda vacío, solo se ve el hero",
+                    "instructions": "Orden de las pastillas de categoría bajo el buscador del blog. Las categorías que no estén en la lista se muestran al final, en orden alfabético.",
                     "required": 0,
                     "conditional_logic": 0,
                     "wrapper": {
@@ -101,12 +101,12 @@
                     "rows_per_page": 20,
                     "sub_fields": [
                         {
-                            "key": "field_81c6f3961cfa8",
+                            "key": "field_87b6bb9f24654",
                             "label": "Categoría",
                             "name": "categoria",
                             "aria-label": "",
                             "type": "taxonomy",
-                            "instructions": "Categoría de entradas de esta sección. Su nombre es el título de la sección. Taxonomía: category",
+                            "instructions": "Categoría de entradas. Taxonomía: category",
                             "required": 1,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -152,5 +152,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1794173837
+    "modified": 1796274383
 }

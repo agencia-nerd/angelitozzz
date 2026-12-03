@@ -446,6 +446,29 @@
         outline: 2px solid var(--color-marca);
         outline-offset: 2px;
     }
+
+    /* Listados con wp-query: mientras llega el resultado (sin recargar) el listado se atenúa, para que se
+       note que el clic hizo algo. query.js pone data-query-cargando en <html> mientras carga. */
+    [data-query="resultados"],
+    [data-query="series"] {
+        transition: opacity 150ms ease-out;
+    }
+
+    [data-query-cargando] [data-query="resultados"],
+    [data-query-cargando] [data-query="series"] {
+        opacity: 0.45;
+    }
+
+    [data-query-cargando] {
+        cursor: progress;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        [data-query="resultados"],
+        [data-query="series"] {
+            transition: none;
+        }
+    }
 }
 
 /* Base de los modales del proyecto (wp-modal), tomada del modal del coach en Figma. */
