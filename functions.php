@@ -20,7 +20,7 @@ require_once get_theme_file_path('/inc/helpers/entradas.php');
 require_once get_theme_file_path('/inc/forms.php');
 require_once get_theme_file_path('/inc/modals.php');
 require_once get_theme_file_path('/inc/acf/runner.php');
-require_once get_theme_file_path('/inc/acf/fotos-destacadas.php');
+require_once get_theme_file_path('/inc/acf/sin-carga-inicial.php');
 require_once get_theme_file_path('/inc/testimonios.php');
 require_once get_theme_file_path('/inc/testimonios-slider.php');
 require_once get_theme_file_path('/inc/query/motor.php');

@@ -3,7 +3,8 @@ defined('ABSPATH') || exit;
 
 /*
  * Entradas del blog: sin entradas de ejemplo. El blog tiene sus artículos reales (importados del sitio viejo
- * el 2026-12-01), así que la carga inicial solo crea las categorías del diseño.
+ * el 2026-12-01) con sus categorías, así que aquí no se crea nada. Las categorías del diseño se quitaron el
+ * 2026-12-03: el motor las volvía a crear vacías al activar el tema.
  * Los ejemplos del diseño (12 tarjetas y el artículo completo) se quitaron: el motor (inc/acf/runner.php)
  * volvía a crear cualquiera que se borrara definitivamente.
  *
@@ -13,6 +14,5 @@ defined('ABSPATH') || exit;
 
 return [
     'post_type' => 'post',
-    'terms'     => ['category' => ['Especiales', 'Bebés 0 – 4 meses', 'Bebés 4 – 24 meses', 'Bebés 24 meses – 4 años']],
     'items'     => [],
 ];
