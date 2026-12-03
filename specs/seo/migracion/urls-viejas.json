@@ -1,7 +1,7 @@
 {
   "sitio": "https://angelitozzz.com",
   "fecha": "2026-12-02",
-  "total": 479,
+  "total": 481,
   "sitemaps": [
     "https://angelitozzz.com/wp-sitemap.xml",
     "https://angelitozzz.com/wp-sitemap-posts-post-1.xml",
@@ -3658,6 +3658,20 @@
       "fuentes": [
         "sitemap",
         "archive.org"
+      ]
+    },
+    {
+      "ruta": "/wp-content/uploads/2021/03/terminos-y-condiciones-a-dormir-por-fin.pdf",
+      "url": "https://angelitozzz.com/wp-content/uploads/2021/03/terminos-y-condiciones-a-dormir-por-fin.pdf",
+      "fuentes": [
+        "backup"
+      ]
+    },
+    {
+      "ruta": "/wp-content/uploads/2023/07/TERMINOS-Y-CONDICIONES-CURSO-A-DORMIR-POR-FIN-ONLINE.pdf",
+      "url": "https://angelitozzz.com/wp-content/uploads/2023/07/TERMINOS-Y-CONDICIONES-CURSO-A-DORMIR-POR-FIN-ONLINE.pdf",
+      "fuentes": [
+        "backup"
       ]
     }
   ]
