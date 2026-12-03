@@ -1,0 +1,66 @@
+{
+    "key": "taxonomy_b50d74591d266",
+    "title": "Series",
+    "menu_order": 0,
+    "active": true,
+    "taxonomy": "serie",
+    "object_type": [
+        "post"
+    ],
+    "advanced_configuration": 0,
+    "import_source": "",
+    "import_date": "",
+    "labels": {
+        "singular_name": "Serie",
+        "name": "Series",
+        "menu_name": "Series",
+        "search_items": "Buscar series",
+        "all_items": "Todas: series",
+        "edit_item": "Editar serie",
+        "view_item": "Ver serie",
+        "update_item": "Actualizar serie",
+        "add_new_item": "Añadir serie",
+        "new_item_name": "Nombre de la nueva serie",
+        "not_found": "No se encontró ninguna",
+        "no_terms": "Sin elementos"
+    },
+    "description": "",
+    "capabilities": {
+        "manage_terms": "manage_categories",
+        "edit_terms": "manage_categories",
+        "delete_terms": "manage_categories",
+        "assign_terms": "edit_posts"
+    },
+    "public": true,
+    "publicly_queryable": true,
+    "hierarchical": false,
+    "show_ui": true,
+    "show_in_menu": true,
+    "show_in_nav_menus": true,
+    "show_in_rest": true,
+    "rest_base": "",
+    "rest_namespace": "wp/v2",
+    "rest_controller_class": "WP_REST_Terms_Controller",
+    "show_tagcloud": false,
+    "show_in_quick_edit": true,
+    "show_admin_column": true,
+    "rewrite": {
+        "permalink_rewrite": "taxonomy_key",
+        "slug": "",
+        "with_front": true,
+        "rewrite_hierarchical": false
+    },
+    "query_var": "taxonomy_key",
+    "query_var_name": "",
+    "default_term": {
+        "default_term_enabled": false,
+        "default_term_name": "",
+        "default_term_slug": "",
+        "default_term_description": ""
+    },
+    "sort": null,
+    "meta_box": "default",
+    "meta_box_cb": "",
+    "meta_box_sanitize_cb": "",
+    "modified": 1796269446
+}

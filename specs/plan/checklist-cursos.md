@@ -675,11 +675,11 @@ Pedido del usuario: la lista exacta de 22 países que pasó, en una sola lista c
 - [x] Fluent SMTP instalado y activo en el Local (2026-11-25). En el Local los correos los recibe Mailpit
 - [ ] Fluent SMTP en producción: configurar su conexión (las claves van en su pantalla, no en el repo) y mandar un correo de prueba (pedido, regalo, recuperar contraseña y formularios)
 - [ ] Yoast SEO (más adelante, decisión del usuario, 2026-11-25)
-- [ ] **Blog nuevo y migración de URLs** (aprobado por la clienta el 2026-12-02, según "Nueva organización del Blog.pdf"). Fases A a G; el mapa está en `specs/blog-mapa.md` y la migración en `specs/seo/migracion/`.
-    - [x] A. URLs de producción guardadas (`specs/seo/migracion/`, 2026-12-02) y mapa de los 95 artículos con categoría, edad, serie y etiquetas de tema propuestas (`specs/blog-mapa.md`)
+- [ ] **Blog nuevo y migración de URLs** (aprobado por la clienta el 2026-12-02, según "Nueva organización del Blog.pdf"). Fases A a G; el mapa está en `specs/plan/blog-mapa.md` y la migración en `specs/seo/migracion/`.
+    - [x] A. URLs de producción guardadas (`specs/seo/migracion/`, 2026-12-02) y mapa de los 95 artículos con categoría, edad, serie y etiquetas de tema propuestas (`specs/plan/blog-mapa.md`)
     - [ ] Pendientes de la clienta: aprobar las etiquetas de tema y que la "Serie Sueño Seguro" no se cree (repite la categoría), numeración del Rompecabezas, "Parte 1" sin Parte 2 (mirar borradores en producción antes de pisar la base), acceso a Search Console y al admin de producción
     - [ ] **Antes de pisar la base con All-in-One:** confirmar con la clienta qué datos de producción se conservan. La importación borra usuarios, alumnas inscritas en Tutor LMS (con cursos pagados y vigentes), pedidos de WooCommerce y suscriptores. Si hay alumnas activas, hay que migrarlas al plugin (cuenta + inscripción con su vencimiento) antes de lanzar. Se revisa cuando haya acceso al admin de producción.
-    - [ ] B. URLs `/<slug>/`, `/category/`, `/tag/`; taxonomías `edad` y `serie`; 10 categorías
+    - [x] B. URLs `/<slug>/`, `/category/`, `/tag/` (`inc/enlaces-permanentes.php` v8) y taxonomías `edad` y `serie` (`_shared.md` + `acf-json/`), 2026-12-02. Los términos (10 categorías, edades, series, etiquetas) los crea la herramienta de la C
     - [ ] C. Importar los 68 artículos que faltan y recategorizar los 24
     - [ ] D. Diseño y desarrollo del blog (listado con filtro de edad, archivos de categoría, etiqueta y serie, caja de serie en el artículo)
     - [ ] E. Indexación: testimonios y su categoría fuera del sitemap, archivos de autor
