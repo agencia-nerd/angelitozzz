@@ -17,16 +17,20 @@ $credenciales = array_filter(array_map(
 ), 'strlen');
 $boton  = $hero['boton'] ?? null;
 $imagen = $hero['imagen'] ?? null;
+
+// SEO: el h1 es el eyebrow, que nombra el tema; sin eyebrow, el título (specs/home.md).
+$h1_eyebrow = trim($eyebrow) !== '';
+$tag_titulo = $h1_eyebrow ? 'p' : 'h1';
 ?>
 <section class="relative overflow-hidden bg-neutro lg:flex lg:items-center" aria-labelledby="home-hero-titulo">
     <img class="pointer-events-none absolute left-0 top-0 w-[120px] lg:w-[240px]" src="<?= esc_url(get_theme_file_uri('assets/img/home/hero-colgante.svg')) ?>" alt="" aria-hidden="true" width="240" height="280">
 
     <div class="relative flex flex-1 flex-col gap-8 px-4 pb-14 pt-36 lg:py-16 lg:pl-[9.375%] lg:pr-[72px]">
         <div class="flex flex-col gap-[22px]">
-            <?php if ($eyebrow !== '') : ?>
-                <p class="text-eyebrow text-marca-suave"><?= esc_html($eyebrow) ?></p>
+            <?php if ($h1_eyebrow) : ?>
+                <h1 id="home-hero-titulo" class="text-eyebrow text-marca-suave"><?= esc_html($eyebrow) ?></h1>
             <?php endif; ?>
-            <h1 id="home-hero-titulo" class="text-display text-marca max-lg:text-h2"><?= angelitozzz_highlight($titulo) ?></h1>
+            <<?= $tag_titulo ?><?= $h1_eyebrow ? '' : ' id="home-hero-titulo"' ?> class="text-display text-marca max-lg:text-h2"><?= angelitozzz_highlight($titulo) ?></<?= $tag_titulo ?>>
             <?php if ($bajada !== '') : ?>
                 <p class="max-w-[520px] text-cuerpo-l"><?= angelitozzz_highlight($bajada) ?></p>
             <?php endif; ?>

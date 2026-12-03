@@ -10,10 +10,13 @@
 - **Grupo ACF:** Blog
 - **Ubicación:** página de entradas (posts page)
 - **Padre:** ninguno
+- **SEO:**
+  - H1: «Blog de sueño infantil» (título de la página Blog)
+  - Tipo de página: `CollectionPage`
 - **Notas de página:**
     - Reorganización aprobada por la clienta el 2026-12-02 ("Nueva organización del Blog.pdf"): 10 categorías por tema (una por artículo), la edad como filtro aparte, series y etiquetas de tema. Mapa de los 92 artículos en `specs/plan/blog-mapa.md`. Del diseño anterior se conserva el hero con buscador y pastillas; lo demás es propuesta (decisión del usuario, 2026-12-03).
     - `h1`: el título de la página Blog (el nombre que se le pone en Páginas, hoy "Blog"), en el hero; no es un campo. Los títulos de sección son `h2` y los de las tarjetas `h3`.
-    - Título SEO: "Blog | Angelitozzz" (lo arma WordPress con el título de la página). El diseño no trae meta descripción: se propone usar la bajada del hero.
+    - Título SEO y meta descripción: `specs/seo/palabras-clave.md`. Al cambiar el listado sin recargar, wp-query (1.2.5) actualiza también la canonical, la descripción y los datos para compartir.
     - Las entradas son las nativas de WordPress (`post`): título, extracto, fecha, autor e imagen destacada no son campos. El tiempo de lectura se calcula del contenido (palabras / 200, redondeado hacia arriba, mínimo 1), sin campo.
     - Las mismas piezas (hero + listado) arman los archivos: `category.php` (h1 = nombre de la categoría, su pastilla activa, bajada = su descripción), `tag.php` (h1 "Tema: <nombre>", sin pastilla activa) y `taxonomy-serie.php` (antetítulo "Serie · N artículos", h1 = nombre de la serie, sin fila de edad, la misma grilla de `blog-listado` con `numerado`: cada tarjeta lleva su número de orden de lectura, todas en una página). Ninguno necesita spec propio.
     - `/edad/<slug>/` no tiene plantilla: redirige con 301 a la página Blog con `?edades=<slug>` (el filtro), y la taxonomía `edad` sale del sitemap de Yoast (`inc/blog-taxonomias.php`).

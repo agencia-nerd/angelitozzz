@@ -10,10 +10,12 @@
 - **Grupo ACF:** Mundo Angelitozzz
 - **Ubicación:** plantilla pages/template-mundo-angelitozzz.php
 - **Padre:** ninguno
+- **SEO:**
+  - H1: «El sueño de tu bebé no para de cambiar…» (`mundo_angelitozzz_hero_titulo`)
+  - Tipo de página: `WebPage`
 - **Notas de página:**
     - `h1` en el hero ("El sueño de tu bebé no para de cambiar. …")
-    - título SEO "Mundo Angelitozzz | Angelitozzz"
-    - sin meta descripción en el diseño
+    - título SEO y meta descripción: `specs/seo/palabras-clave.md`
     - los tres botones de suscripción ("Quiero unirme" del hero, "Unirme a la comunidad" y "Quiero unirme a Mundo Angelitozzz") van al mismo enlace externo, un solo campo URL de la página (`mundo_angelitozzz_hero_enlace_suscripcion`), y abren en una pestaña nueva con el helper de enlaces de `wp-helper`; cada botón tiene su propio texto
     - el WhatsApp del hero ("Escríbeme por WhatsApp.") usa `opciones_contacto_whatsapp` y `opciones_contacto_whatsapp_mensaje` de Ajustes del sitio, no un campo de la página
     - en el hero del diseño hay un precio oculto ("$ 14 / x mes"): está escondido en Figma, no se documenta ni se maqueta

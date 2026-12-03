@@ -90,7 +90,7 @@ Stack: WordPress (Local WP) + Vite + Tailwind + pnpm.
 - **Solo se carga contenido nuevo** (`inc/acf/sin-carga-inicial.php`): activar el tema no crea contenido, y Herramientas > Cargar contenido nuevo carga solo lo que nunca se cargó. Lo ya cargado no vuelve aunque se borre. No corras `angelitozzz_acf_run()` ni agregues contenido nuevo a `inc/acf/carga-hecha.php`. Los menús y el logo se manejan desde el admin.
 
 <!-- wp-query:start -->
-## Listados y filtros (wp-query 1.2.4)
+## Listados y filtros (wp-query 1.2.5)
 - `inc/query/motor.php` y `src/js/modules/query.js` son el motor: no los edites (se actualizan desde la skill). El JS cambia los resultados sin recargar reemplazando solo las zonas `data-query`; sin JS, el listado funciona igual recargando.
 - El motor PHP trabaja sobre la consulta principal de cada listado con `pre_get_posts`: nunca `query_posts` ni un `new WP_Query` que la reemplace en un archivo.
 - Cada listado se define en `inc/query/<contenido>.php`, generado por `wp-query` (`generate.mjs`) desde la tabla "Filtros" de su spec: no lo edites a mano; cambia el spec y vuelve a generar.
@@ -133,3 +133,12 @@ Stack: WordPress (Local WP) + Vite + Tailwind + pnpm.
 - La tabla "WooCommerce" de `specs/_shared.md` dice si carrito, checkout, mini-carrito y cuenta son `clásico` (plantilla PHP) o `bloques` (sin plantilla: solo CSS en `src/css/woocommerce.css`, sin `@layer` y acotado al bloque).
 - Si el plugin de WooCommerce se actualiza, mira WooCommerce → Estado → plantillas desactualizadas y pide `check.mjs` de `wp-woocommerce`.
 <!-- wp-woocommerce:end -->
+
+<!-- wp-seo:start -->
+## SEO (wp-seo 1.0.0)
+- `inc/seo/{motor,schema,pieza,descripcion,admin}.php` son el motor: no los edites (se actualizan desde la skill). `inc/seo/config.php` lo genera `wp-seo` (`generate.mjs`) desde la línea **SEO** de cada spec, la sección **SEO** de `specs/_shared.md`, `acf-json/` y las filas aprobadas de `specs/seo/palabras-clave.md`: cambia eso y vuelve a generar.
+- El schema se suma al de Yoast (o Rank Math), nunca lo reemplaza: tipo de negocio y datos de las opciones del sitio, tipo de cada página y su entidad (`Person` para personas: `Physician` es un consultorio). FAQPage solo con preguntas y respuestas visibles en esa página.
+- Los ajustes de Yoast y las frases clave se aplican en Herramientas › SEO del tema: muestra el cambio antes y no pisa lo editado a mano.
+- Cada plantilla tiene un solo `h1` que nombra el tema de la página; si el diseño pone una frase, un texto ya visible pasa a ser el `h1` sin cambiar el diseño. Las fotos de personas llevan `alt` "Foto de {nombre}".
+- Antes de entregar o cerrar una fase: `audit.mjs <url>` (local y producción).
+<!-- wp-seo:end -->

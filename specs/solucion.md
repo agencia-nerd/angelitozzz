@@ -10,6 +10,11 @@
 - **Grupo ACF:** Solución (landing)
 - **Ubicación:** tipo de contenido = solucion
 - **Padre:** ninguno
+- **SEO:**
+  - H1: el titular del hero (`solucion_hero_titular`)
+  - Tipo de página: `WebPage`
+  - Entidad: `Service` (serviceType = `Sueño infantil`)
+  - Descripción: `solucion_hero_descripcion`
 - **URL:** /soluciones-de-sueno/<slug>/
 - **Notas de página:**
     - Fuentes: las 4 landings de Figma (`specs/figma/enlaces/curso-angelita-pro.md`, `curso-a-dormir-por-fin.md`, `curso-horarios-ideales.md`, `curso-recien-nacidos-go.md`). `Fuente` nombra la más completa; cada sección dice de qué landing sale su `Origen`.
@@ -19,7 +24,7 @@
     - En el apartado de etapas el boton que dice mas informacion tambien sale un modal : https://www.figma.com/design/FumWuCPT1PPDg5vBTYoufA/Benchmark-Angelitozzz?node-id=3752-5964&t=C9Q9IWqYULHocJi2-4
     - En ese figma del modal de etapas sale un video de preview, con los precios de cada uno.
     - (Las cuatro notas anteriores son de Horarios Ideales; la del drawer, de A Dormir Por Fin.)
-    - URL: `/soluciones-de-sueno/<slug>/` (archivo `/soluciones-de-sueno/`, ver `soluciones-de-sueno.md`). `h1`: el título del hero. Título SEO "<nombre de la solución> | Angelitozzz"; sin meta descripción en el diseño: se propone la descripción del hero.
+    - URL: `/soluciones-de-sueno/<slug>/` (archivo `/soluciones-de-sueno/`, ver `soluciones-de-sueno.md`). `h1`: el título del hero. Título SEO y meta descripción: `specs/seo/palabras-clave.md`; una solución nueva sin ellos usa su nombre y la descripción del hero.
     - Estructura: el hero, la tarjeta y la compra son fijos de cada solución; el cuerpo es el contenido flexible `solucion_secciones_bloques` (la clienta agrega, quita y ordena bloques); los relacionados van siempre al final y son automáticos. Ver la tabla "Orden de cada landing" al final.
     - Precio: en Curso único y Etapas nunca es un campo. Sale del producto de WooCommerce del curso (precio rebajado = precio de lanzamiento; si hay rebaja se imprime "antes $<precio normal>"). Solo en Venta por WhatsApp se escribe a mano (`solucion_compra_precio` y `solucion_compra_precio_antes`), porque no hay curso ni producto. Los precios del diseño ("$67 USD (antes $97)" en tres heros, "$97" en relacionados y en el drawer) son de ejemplo. A Dormir Por Fin cuesta $399 (decisión de la F0; su bloque "Además, incluye" ya lo dice).
     - **Una sola fuente de verdad (decisión del usuario, 2026-11-29):** el curso (constructor) tiene el nombre, la portada, la edad, el precio, la duración y si es suscripción; la landing tiene cómo se vende; Inicio y el listado no tienen datos propios. Cada landing elige su **Tipo de landing** (`solucion_compra_tipo`):
