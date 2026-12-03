@@ -25,7 +25,7 @@ La categoría por defecto pasa a ser "Fundamentos del sueño"; "Sin categoría" 
 
 ## Edad (filtro) y series
 
-- **Edad** (taxonomía `edad`, solo filtro, sin página propia): `0-4-meses` (0–4 meses), `4-12-meses` (4–12 meses), `12-24-meses` (12–24 meses), `2-4-anos` (2–4 años). "Todas" = sin edad.
+- **Edad** (taxonomía `edad`, filtro `?edad=` en los listados; su página `/edad/<slug>/` usa el mismo listado y lleva noindex): `0-4-meses` (0–4 meses), `4-12-meses` (4–12 meses), `12-24-meses` (12–24 meses), `2-4-anos` (2–4 años). "Todas" = sin edad.
 - **Serie** (taxonomía `serie`, página `/serie/<slug>/`, ordenada de la primera parte a la última):
   - Serie Sueño Saludable (`sueno-saludable`): 6 artículos
   - Serie Rompecabezas (`rompecabezas`): 4 artículos
