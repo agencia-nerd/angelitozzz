@@ -48,3 +48,4 @@ require_once get_theme_file_path('/inc/woocommerce/paginas.php');
 require_once get_theme_file_path('/inc/woocommerce/plantillas.php');
 require_once get_theme_file_path('/inc/correos.php');
 require_once get_theme_file_path('/inc/woocommerce/correos.php');
+require_once get_theme_file_path('/inc/seo/motor.php');

@@ -15,6 +15,10 @@ $bajada     = (string) ($hero['bajada'] ?? '');
 $texto      = (string) ($hero['texto'] ?? '');
 $imagen     = $hero['imagen'] ?? null;
 
+// SEO: el h1 es el antetítulo, que nombra el tema; sin antetítulo, el título (specs/conoce-a-barbara.md).
+$h1_antetitulo = trim($antetitulo) !== '';
+$tag_titulo    = $h1_antetitulo ? 'p' : 'h1';
+
 $deco = static fn(string $archivo): string => esc_url(get_theme_file_uri('assets/img/conoce-a-barbara/' . $archivo));
 ?>
 <section class="relative overflow-hidden px-4 py-14 max-md:py-10" aria-labelledby="conoce-a-barbara-hero-titulo">
@@ -25,13 +29,13 @@ $deco = static fn(string $archivo): string => esc_url(get_theme_file_uri('assets
 
     <div class="relative mx-auto max-w-sitio">
         <div class="flex flex-col items-center gap-3 text-center">
-            <?php if ($antetitulo !== '') : ?>
-                <p class="text-eyebrow text-marca-suave"><?= esc_html($antetitulo) ?></p>
+            <?php if ($h1_antetitulo) : ?>
+                <h1 id="conoce-a-barbara-hero-titulo" class="text-eyebrow text-marca-suave"><?= esc_html($antetitulo) ?></h1>
             <?php endif; ?>
-            <h1 id="conoce-a-barbara-hero-titulo" class="flex items-center justify-center gap-3 text-display text-marca max-md:text-h3">
+            <<?= $tag_titulo ?><?= $h1_antetitulo ? '' : ' id="conoce-a-barbara-hero-titulo"' ?> class="flex items-center justify-center gap-3 text-display text-marca max-md:text-h3">
                 <span><?= angelitozzz_highlight($titulo) ?></span>
                 <img class="h-[42px] w-[46px] shrink-0 max-md:h-[29px] max-md:w-8" src="<?= $deco('hero-corazon.svg') ?>" alt="" aria-hidden="true" width="46" height="42">
-            </h1>
+            </<?= $tag_titulo ?>>
             <?php if ($bajada !== '') : ?>
                 <p class="text-cuerpo-xl text-marca max-md:text-cuerpo-l"><?= angelitozzz_highlight($bajada) ?></p>
             <?php endif; ?>

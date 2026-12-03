@@ -100,6 +100,13 @@ En este sitio:
 | `pie-legal`        | Footer, columna 3                                                 | Políticas de privacidad, Términos y condiciones                                       |
 | `pie-ayuda`        | Footer, columna 4                                                 | Preguntas frecuentes (Soporte quitado el 2026-11-17, por ahora)                      |
 
+## SEO
+
+- **Tipo de negocio:** `Organization`
+- **Sin indexar:** `product_cat`, `product_tag`, `edad`, `categoria_testimonio`
+
+Los títulos, descripciones y frases clave por URL están en `specs/seo/palabras-clave.md`.
+
 ## Tokens
 
 Van en `@theme` del CSS principal. Todo valor repetido del diseño se reemplaza por su token.

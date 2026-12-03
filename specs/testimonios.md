@@ -10,12 +10,15 @@
 - **Grupo ACF:** Testimonios
 - **Ubicación:** página de opciones: archivo de testimonio
 - **Padre:** ninguno
+- **SEO:**
+  - H1: «Testimonios» (`testimonios_seccion_testimonios_titulo`)
+  - Tipo de página: `CollectionPage`
 - **URL:** /testimonios/
 - **Notas de página:**
     - incluye las skills necesarias.
     - Esta pagina no deberia de tener internas.
     - `h1`: "Testimonios", en la cabecera de seccion-testimonios (`testimonios_seccion_testimonios_titulo`). El nombre de cada tarjeta es `h2` (con estilo `--text-h4`) y el título del CTA final también `h2`.
-    - Título SEO: "Testimonios | Angelitozzz". El diseño no trae meta descripción: se propone usar la bajada ("Mamás que volvieron a dormir y a disfrutar su maternidad.").
+    - Título SEO y meta descripción: `specs/seo/palabras-clave.md`.
     - La nota "incluye las skills necesarias" se aplica así: el maquetado no usa skills de componente (no hay formulario, modal ni acordeón; el filtro es un `<form method="get">` de listado, nunca `wp-form`); después wp-acf registra el tipo de contenido, la taxonomía y los campos, wp-query conecta lista, filtro y paginación, y las fotos pasan por el helper de imágenes de wp-helper.
     - Los testimonios de esta página son el tipo de contenido `testimonio` (`archive-testimonio.php`, URL `/testimonios/`). Son independientes de los sliders de Inicio y Mundo Angelitozzz, que tienen su propio repetidor (`_shared.md`, "Contenido dinámico").
     - Propuesta de registro (lo hace wp-acf): `testimonio` con `has_archive` = `testimonios` y sin ficha individual: cada testimonio no tiene URL propia ni redirección, no es un enlace (solo mostrario en `/testimonios/`); `categoria_testimonio` no jerárquica, sin archivo propio (`taxonomy-categoria_testimonio.php` no se crea): el filtro es `?categoria=<slug>` sobre el mismo archivo.

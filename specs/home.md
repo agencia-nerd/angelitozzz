@@ -10,15 +10,18 @@
 - **Grupo ACF:** Inicio
 - **Ubicación:** página de inicio (front page)
 - **Padre:** ninguno
+- **SEO:**
+  - H1: «Coach de Sueño Pediátrico · Desde 2016» (`home_hero_eyebrow`; la frase grande es un `<p>` con sus mismas clases)
+  - Tipo de página: `WebPage`
 - **Notas de página:**
     - La pagina tiene una imagen de fondo (quedara fija donde se usa), pero no en todas / otras paginas se repiten.
     - El cintillo-promociones, header, footer va en todas las paginas obligatoriamente.
     - la seccion de testimonios no todos comparten los mismos testimonios, pero cada pagina que tiene testimonios es independiente, incluyendo la pagina de testimonios, pero si usar lo que se pide para las secciones testimonios (swiper, no automatico, redifreccionar a su pagina)
     - varias paginas compartes la estructura o similar a de cta-final, como se menciona en la nota de esa seccion, eso aun quedara pendiente para las demas cta-final de otras paginas.
-    - `h1`: el título del hero ("La maternidad tiene muchos sacrificios…"). Los títulos de las demás secciones son `h2` aunque usen el estilo `--text-h1` o `--text-h3`; los nombres de las tarjetas son `h3`.
+    - `h1`: el antetítulo del hero ("Coach de Sueño Pediátrico · Desde 2016"; ver SEO); sin antetítulo, el título. Los títulos de las demás secciones son `h2` aunque usen el estilo `--text-h1` o `--text-h3`; los nombres de las tarjetas son `h3`.
     - Fondo de la página: color `--color-fondo` (crema) con la imagen de nubes `pagina-fondo-nubes.svg` (la misma de Soluciones de sueño, `specs/figma/lectura/soluciones-de-sueno/assets/`) fija en el tema, no editable, y acompaña el scroll con parallax: una capa `position: fixed` detrás del contenido con la tira entera (SVG de 1982 × 11186 desde el 2026-12-01, a todo el ancho y nunca menos de 1200 px; en celular, menos de 768 px, nunca menos de 700 px, para que se vea más de la mitad: pedido del usuario, 2026-12-02) que `src/js/modules/fondo-nubes.js` sube más lento que la página (como mucho a la mitad de velocidad), así se va viendo entera; sin JS o con `prefers-reduced-motion` se queda quieta mostrando la parte de arriba. Se ve detrás de las secciones sin fondo propio (como-ayudarte, beneficios, seccion-instagram); hero, quien-soy, seccion-cta, testimonios y cta-final tapan el fondo con su color o imagen. Se aplica solo en `front-page.php` (clase en `<main>`), no en todo el sitio.
     - Cintillo, header y footer salen de `header.php` y `footer.php` (spec `opciones.md`); `front-page.php` no los repite.
-    - Título SEO "Inicio | Angelitozzz"; el diseño no trae meta descripción.
+    - Título SEO y meta descripción: `specs/seo/palabras-clave.md`.
     - Sin frame móvil en Figma: el comportamiento en móvil de cada sección es una propuesta en su `Comportamiento`.
     - Enlaces a páginas que aún no existen (página de cursos, tienda/shop, cursos de la plataforma externa) quedan con `#` y se anotan como pendientes en su sección.
 - **Estado:** aplicado
@@ -52,7 +55,7 @@ Credenciales del diseño, en orden: "8.000+ familias acompañadas", "10 años de
 **Criterios de aceptación**
 
 - [x] Cumple los criterios comunes de `_shared.md`
-- [x] El título del hero es el único `h1` de la página
+- [x] El antetítulo del hero es el único `h1` de la página
 - [x] La foto carga con `loading="eager"` y mantiene la relación 3:2 sin deformarse
 - [x] El botón usa el componente `boton` y lleva a `/soluciones-de-sueno/`
 - [x] Si las credenciales están vacías, la fila no se muestra

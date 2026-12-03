@@ -10,10 +10,12 @@
 - **Grupo ACF:** Contacto
 - **Ubicación:** plantilla pages/template-contacto.php
 - **Padre:** ninguno
+- **SEO:**
+  - H1: «Contacto» (`contacto_seccion_de_contacto_titulo`)
+  - Tipo de página: `ContactPage`
 - **Notas de página:**
     - `h1` "Contacto" en seccion-de-contacto (es el título de la sección)
-    - título SEO "Contacto | Angelitozzz"
-    - sin meta descripción en el diseño
+    - título SEO y meta descripción: `specs/seo/palabras-clave.md`
     - fondo de la página `--color-fondo` (las dos secciones no tienen fondo propio)
     - el WhatsApp de la tarjeta de abajo sale de Ajustes del sitio (`opciones_contacto_whatsapp`), no de un campo de esta página; el correo sí es campo de esta página (`contacto_seccion_de_cta_email`)
     - sin frame móvil en Figma: el móvil sigue lo propuesto en el `Comportamiento` de cada sección

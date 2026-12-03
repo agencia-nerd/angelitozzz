@@ -184,3 +184,38 @@
 
     }
 }
+
+/* Tablas: cabecera con el color de marca. Si no entran en la columna, se deslizan de lado dentro de su caja.
+   Sin :where, porque el bloque Tabla de WordPress trae bordes y relleno propios. */
+.articulo-contenido {
+    & figure:has(> table) {
+        overflow-x: auto;
+    }
+
+    & > table {
+        display: block;
+        overflow-x: auto;
+    }
+
+    & table {
+        width: 100%;
+        min-width: 640px;
+        border-collapse: collapse;
+        @apply text-cuerpo text-tinta;
+    }
+
+    & table thead {
+        border: 0;
+    }
+
+    & table :is(th, td) {
+        padding: 12px 16px;
+        border: 1px solid color-mix(in srgb, var(--color-marca) 20%, transparent);
+        text-align: left;
+        vertical-align: top;
+    }
+
+    & table thead th {
+        @apply bg-marca text-white;
+    }
+}

@@ -10,10 +10,13 @@
 - **Grupo ACF:** Conoce a Bárbara
 - **Ubicación:** plantilla pages/template-conoce-a-barbara.php
 - **Padre:** ninguno
+- **SEO:**
+  - H1: «Conoce a Bárbara» (`conoce_a_barbara_hero_antetitulo`; «Hola, soy Bárbara.» es un `<p>` con sus mismas clases)
+  - Tipo de página: `ProfilePage`
+  - Entidad: `Person` (name = `Bárbara Arca`, jobTitle = `Coach de sueño pediátrico`)
 - **Notas de página:**
-    - `h1` en el hero ("Hola, soy Bárbara.")
-    - título SEO "Conoce a Bárbara | Angelitozzz"
-    - sin meta descripción en el diseño
+    - `h1` en el hero: el antetítulo ("Conoce a Bárbara"; ver SEO); sin antetítulo, el título
+    - título SEO y meta descripción: `specs/seo/palabras-clave.md`
     - fondo de la página `--color-fondo` (el hero y la reflexión no tienen fondo propio: es el del frame de la página)
     - las decoraciones sueltas del hero y de la reflexión (estrellas, destello, luna, corazón) vienen de la imagen de fondo del frame de la página (4017:20868, un PNG opaco con el crema): se recortaron una por una con el crema pasado a transparente y quedan como WebP fijos del tema en `assets/img/conoce-a-barbara/` (ver el `Comportamiento` de cada sección)
     - sin frame móvil en Figma: el móvil sigue lo propuesto en el `Comportamiento` de cada sección
@@ -25,7 +28,7 @@
 - **Destino:** `template-parts/pages/conoce-a-barbara/hero.php`
 - **Grupo:** `conoce_a_barbara_hero`
 - **Skill:** wp-helper
-- **Comportamiento:** contenedor `--container-sitio` con `py-14`. Encabezado centrado: antetítulo (`--text-eyebrow`, `--color-marca-suave`), título `h1` (`--text-display`, `--color-marca`) con el corazón naranja (`hero-corazon.svg`, 46 × 42, decorativo, fijo del tema) a su derecha, y bajada (`--text-cuerpo-xl`, `--color-marca`). Debajo, a 191 px del borde superior del bloque, dos columnas con `gap-20` centradas en vertical: texto a la izquierda (flexible) y foto a la derecha (460 × 560, `aspect-[23/28]`, `object-cover`, radio 32 px como valor suelto), que es la imagen principal de la página (`'loading' => 'eager'`, `'alt_fallback'` con el título). Los párrafos son Regular 20 / 1.5 sin estilo de Figma, `--color-tinta`, separados por 18 px (`mb-4.5`); su valor es igual al token `--text-cuerpo-l` y lo usan. El texto del campo se separa en párrafos por línea en blanco (`wpautop`). **Decoraciones** (recortadas del frame de la página 4017:20868, WebP con fondo transparente, `alt=""` y `aria-hidden`, en posición absoluta respecto al centro de la sección, cortadas por su borde superior como en Figma): estrella rosa arriba a la izquierda (`hero-estrella-rosa.webp`, 65 × 103), estrella rosa chica arriba a la derecha (`hero-estrella-rosa-chica.webp`, 38 × 55; en la lectura parecía un trazo), destello amarillo sobre la bajada (`hero-destello-amarillo.webp`, 24 × 27) y luna teal a la derecha de la foto (`hero-luna.webp`, 49 × 48). Móvil (propuesto): `px-4 py-10`, encabezado centrado con el título en `--text-h3` y el corazón a 32 px, bajada en `--text-cuerpo-l`; las columnas pasan a una sola: texto arriba y foto debajo a todo el ancho (máximo 460 px, centrada, misma proporción); las estrellas se reducen y se pegan a los bordes; la luna se oculta bajo `xl` y el destello bajo `md`.
+- **Comportamiento:** contenedor `--container-sitio` con `py-14`. Encabezado centrado: antetítulo `h1` (`--text-eyebrow`, `--color-marca-suave`), título (`<p>`, `--text-display`, `--color-marca`) con el corazón naranja (`hero-corazon.svg`, 46 × 42, decorativo, fijo del tema) a su derecha, y bajada (`--text-cuerpo-xl`, `--color-marca`). Debajo, a 191 px del borde superior del bloque, dos columnas con `gap-20` centradas en vertical: texto a la izquierda (flexible) y foto a la derecha (460 × 560, `aspect-[23/28]`, `object-cover`, radio 32 px como valor suelto), que es la imagen principal de la página (`'loading' => 'eager'`, `'alt_fallback'` con el título). Los párrafos son Regular 20 / 1.5 sin estilo de Figma, `--color-tinta`, separados por 18 px (`mb-4.5`); su valor es igual al token `--text-cuerpo-l` y lo usan. El texto del campo se separa en párrafos por línea en blanco (`wpautop`). **Decoraciones** (recortadas del frame de la página 4017:20868, WebP con fondo transparente, `alt=""` y `aria-hidden`, en posición absoluta respecto al centro de la sección, cortadas por su borde superior como en Figma): estrella rosa arriba a la izquierda (`hero-estrella-rosa.webp`, 65 × 103), estrella rosa chica arriba a la derecha (`hero-estrella-rosa-chica.webp`, 38 × 55; en la lectura parecía un trazo), destello amarillo sobre la bajada (`hero-destello-amarillo.webp`, 24 × 27) y luna teal a la derecha de la foto (`hero-luna.webp`, 49 × 48). Móvil (propuesto): `px-4 py-10`, encabezado centrado con el título en `--text-h3` y el corazón a 32 px, bajada en `--text-cuerpo-l`; las columnas pasan a una sola: texto arriba y foto debajo a todo el ancho (máximo 460 px, centrada, misma proporción); las estrellas se reducen y se pegan a los bordes; la luna se oculta bajo `xl` y el destello bajo `md`.
 - **Estado:** aplicado
 - **ACF:** conectado
 
@@ -42,7 +45,7 @@
 **Criterios de aceptación**
 
 - [x] Cumple los criterios comunes de `_shared.md`
-- [x] El título es el único `h1` de la página
+- [x] El antetítulo es el único `h1` de la página
 - [x] La foto carga con `loading="eager"` y mantiene la proporción 23:28 en escritorio y móvil
 - [x] Las cuatro decoraciones del frame de la página están descargadas y ubicadas como en la captura, sin tapar el texto
 - [x] Los párrafos del texto salen separados como en el diseño (18 px entre ellos)

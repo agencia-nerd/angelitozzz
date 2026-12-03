@@ -10,10 +10,13 @@
 - **Grupo ACF:** Preguntas frecuentes
 - **Ubicación:** plantilla pages/template-preguntas-frecuentes.php
 - **Padre:** ninguno
+- **SEO:**
+  - H1: «Preguntas frecuentes» (`preguntas_frecuentes_seccion_preguntas_frecuentes_titulo`)
+  - Tipo de página: `WebPage`
+  - Preguntas: `preguntas_frecuentes_seccion_preguntas_frecuentes.preguntas` (pregunta, respuesta)
 - **Notas de página:**
-    - `h1` en seccion-preguntas-frecuentes ("¡Respondemos a tus preguntas!"); la página no tiene hero
-    - título SEO "Preguntas frecuentes | Angelitozzz"
-    - sin meta descripción en el diseño
+    - `h1` en seccion-preguntas-frecuentes ("Preguntas frecuentes"; ver SEO); la página no tiene hero
+    - título SEO y meta descripción: `specs/seo/palabras-clave.md`
     - fondo de la página `--color-fondo` (el de la sección de preguntas)
     - se llega desde el menú `pie-ayuda` del footer ("Preguntas frecuentes")
     - sin frame móvil en Figma: el móvil sigue lo propuesto en el `Comportamiento` de cada sección
