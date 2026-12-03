@@ -38,11 +38,11 @@
         - en los videos, la recomendación de calidad en ámbar (`notice notice-warning`) si pasan de 1080p o de unos 15 MB por minuto (`cursos-datos.md` → `archivos-privados`); la subida sigue;
         - los errores del tipo ("Ese tipo de archivo no está permitido. Se aceptan MP4, WebM, PDF, Word, Excel, PowerPoint, JPG, PNG, WebP y MP3.") por archivo, sin cortar los demás.
     - **Lista** (tabla con el estilo de las de WordPress, `widefat striped`):
-        - columnas: portada o ícono del tipo, nombre, tipo, tamaño, duración (video y audio), fecha de subida y "Dónde se usa" (lecciones y cursos con enlace al constructor, o "Sin usar");
+        - columnas: portada o ícono del tipo, nombre, tipo, tamaño, duración (video y audio), fecha de subida y "Dónde se usa" (lecciones y cursos con enlace al constructor, o "Sin usar"; las lecciones y los cursos de la papelera van aparte, debajo y en gris, sin enlace: "En la papelera: <títulos>", hasta 3 y "y N más", desde la 0.21.3, 2026-12-02);
         - filtros encima: "Todos", "Videos" y "Materiales", más un buscador por nombre;
         - 24 por página, con la paginación de WordPress;
         - acciones por fila: "Renombrar" (cambia el nombre que ven las alumnas, no el archivo), "Ver" (abre una vista previa con dirección firmada: el video o el audio en su reproductor, la imagen o el PDF en una pestaña nueva) y "Eliminar";
-        - "Eliminar" pide confirmación ("¿Eliminar “<nombre>”? Se borrará del servidor y no se puede recuperar.") y solo aparece si no está en uso; si está en uso, en su lugar dice "En uso: quítalo primero de sus lecciones".
+        - "Eliminar" pide confirmación ("¿Eliminar “<nombre>”? Se borrará del servidor y no se puede recuperar.") y solo aparece si no está en uso; si está en uso, en su lugar dice "En uso: quítalo primero de sus lecciones". Las lecciones y los cursos de la papelera no cuentan como uso (0.21.3): se puede eliminar, la confirmación suma "También se quitará de N lecciones o cursos de la papelera." y el archivo se quita de ellos (video, duración, miniatura y materiales) para que al restaurarlos no apunten a un archivo borrado.
     - **Sin archivos:** "Todavía no subiste archivos privados." y el botón "Subir archivo".
     - **Sin JS:** aviso de que la pantalla necesita JavaScript para subir (la lista se ve igual).
 - **Estado:** aprobado
@@ -60,5 +60,6 @@
 - [x] (0.9.0, Chrome) Un archivo que pasa su tope se sube igual con la advertencia en rojo; un SVG o un tipo fuera de la lista no se sube
 - [x] Lo subido aquí aparece en "Elegir de mis archivos" del constructor (bloque 4) y no aparece en Medios (esto último probado en Chrome) (4c: "Elegir de mis archivos" lista los archivos privados, que son los mismos de esta pantalla)
 - [x] (0.9.0, PHPUnit) "Dónde se usa" lista las lecciones y los cursos correctos; un archivo en uso no se puede eliminar
+- [ ] (0.21.3, PHPUnit escrito, sin correr) Una lección o un curso de la papelera sale aparte en "Dónde se usa", no impide eliminar el archivo y, al eliminarlo, queda sin ese video o material; una lección en borrador sí lo impide. "Usado en N lecciones" del constructor cuenta solo las activas
 - [x] (0.9.0, Chrome) "Renombrar" cambia el nombre que ven las alumnas y el de la descarga
 - [ ] **A confirmar en producción:** en el Local de Windows, al eliminar un archivo grande (21 MB), a veces (1 de cada 3 o 4) el servidor lo borra pero la respuesta no llega al navegador. Con archivos chicos no pasó (20 de 20). Causa no confirmada, probablemente del Local (Nginx con `php-cgi`). La pantalla tiene un tiempo máximo de 20 s que avisa y recarga la lista; falta ver esa protección actuar en una falla real. Probar en producción (Apache) eliminando un archivo grande.
