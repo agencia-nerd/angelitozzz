@@ -147,6 +147,8 @@ export function initConstructorContenido() {
                 const material = li.dataset.tipo === 'material';
                 const subir = li.querySelector('[data-mover="arriba"]');
                 const bajar = li.querySelector('[data-mover="abajo"]');
+                const numero = li.querySelector('[data-item-numero]');
+                if (numero) numero.textContent = String(posicion + 1); // 1, 2, 3… en cada módulo.
                 etiquetar(subir, t.subir, nombre);
                 etiquetar(bajar, t.bajar, nombre);
                 etiquetar(li.querySelector('[data-item-editar]'), t.editarLeccion, nombre);

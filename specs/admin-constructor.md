@@ -180,7 +180,7 @@ Datos que guarda (del plugin, no ACF; `cursos-datos.md` → `curso`): título, e
         - Editar abre un modal chico con "Título del módulo" (propuesta, con el estilo de `modal-leccion`).
         - Eliminar abre `modal-eliminar`.
     - **Ítems de un módulo:** cada uno con:
-        - asa de arrastre;
+        - asa de arrastre y, debajo, el número del ítem en su módulo (1, 2, 3…; cuentan lecciones y descargables en el orden en que están y empieza en 1 en cada módulo; `--text-caption` `--color-tinta-suave`; se ve también en móvil, donde el asa no está; se recalcula al ordenar, crear o eliminar; pedido del usuario, 2026-12-02);
         - ícono terracota: video para una lección, documento para un descargable;
         - título;
         - línea gris: "Video · 3:59" o "<tipo> · 2,4 MB" ("PDF · 2,4 MB", "Word · 120 KB"; 2026-11-25: antes "Video de Vimeo" y "Descargable");
@@ -211,6 +211,7 @@ Contenido del diseño (ejemplo): "Módulo 1 · Bienvenida" con "Conoce a Bárbar
 
 - [x] Cumple los criterios comunes de `_shared.md`
 - [x] Módulos e ítems se ordenan arrastrando y también con "Subir" y "Bajar" desde el teclado; el orden se guarda y se anuncia
+- [ ] Cada ítem de un módulo lleva su número (1, 2, 3…, lecciones y descargables) debajo del asa, también en móvil, y se renumera al arrastrar, al usar "Subir"/"Bajar" y al crear o eliminar (2026-12-02)
 - [x] Cada acción usa la API con nonce y capacidad; un fallo revierte el cambio en pantalla
 - [x] Los módulos son plegables y sus botones tienen nombre accesible con el título del módulo
 - [x] La línea gris de cada ítem dice "Video · <duración>" o "<tipo> · <tamaño>", sin "Vimeo"
