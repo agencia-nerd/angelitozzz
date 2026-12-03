@@ -6,7 +6,15 @@ Avance del plan de cursos: LMS a medida en el plugin `angelitozzz-cursos`, con c
 
 ## Dónde vamos (actualizar al cerrar cada fase)
 
-**Al 2026-12-03 (SEO):** hecho en el Local con wp-seo y Yoast (`specs/seo/palabras-clave.md`: 12 páginas y 92 artículos, aprobados y aplicados). Títulos, descripciones, frases clave, H1 de Inicio y Conoce a Bárbara, datos estructurados y canonical sin recargar. El plugin 0.21.4 ya no muestra el usuario con el que se entra al admin. Los textos y ajustes viven en la base y viajan con All-in-One. **Lo que sigue:** la G (al subir).
+**Al 2026-12-03 (SEO):** hecho en el Local con wp-seo y Yoast (`specs/seo/palabras-clave.md`: 12 páginas y 92 artículos, aprobados y aplicados). Títulos, descripciones, frases clave, H1 de Inicio y Conoce a Bárbara, datos estructurados y canonical sin recargar. El plugin 0.21.4 ya no muestra el usuario con el que se entra al admin. Los textos y ajustes viven en la base y viajan con All-in-One. En `main`: tema PR #143 y plugin PR #40. **Lo que sigue:**
+- **Primero:** plan para pasar las 11 alumnas con acceso vigente y los 820 pedidos, sin lo malicioso (bloque "Antes de pisar la base con All-in-One"). Los datos salen del backup `angelitozzz.com-20261203-172907-953.wpress`: se lee como texto y no se importa. No está en el repo: copiarlo a la PC donde se siga.
+- **Contenido de prueba por cambiar** (revisado en el Local, 2026-12-03): WhatsApp `51999999999` (contacto y coach), redes con enlaces genéricos, formularios que llegan al correo de la agencia, botón "Síguenos" con `#`, enlaces de Mundo de prueba en 4 cursos, "7 días de prueba" en Angelita Pro, textos legales, 1 lección sin video y 2 lecciones con el mismo video (`vimeo.com/1251500671`).
+- **Web actual hackeada, limpiada el 2026-12-03.** Pendiente:
+    - la clienta cambia las contraseñas de cPanel, WordPress y correo, y las claves de pago; después, las de FTP, SMTP y base de datos, y `wp config shuffle-salts`;
+    - repetir el 5 o 6 de diciembre, en el servidor: `grep -rlE "pixelstaiman|patchstackk" . --include=*.php --include=*.js`;
+    - confirmar que el admin `carlos-nerd` (creado el 2026-12-03 a las 03:16) es de la agencia;
+    - no reactivar PixelYourSite sin actualizarlo; confirmar un cobro real de Openpay y borrar el producto "Prueba de pago" (ID 9764);
+    - descargar y borrar `~/cuarentena` del servidor al publicar el sitio nuevo.
 
 **Al 2026-12-03 (solo se carga contenido nuevo):** el motor de wp-acf volvía a crear 4 categorías viejas del blog al activar el tema; se borraron. Desde hoy activar el tema no crea contenido, y Herramientas > Cargar contenido nuevo carga solo lo que nunca se cargó (`inc/acf/sin-carga-inicial.php`). El entorno de pruebas está armado también en la segunda PC.
 
@@ -689,7 +697,7 @@ Pedido del usuario: la lista exacta de 22 países que pasó, en una sola lista c
         - **11 alumnas con acceso vigente**, todas de Recién Nacidos Go (4 meses desde la compra; la última vence el 2027-03-24). Hay que pasarlas al plugin, cada una con su vencimiento. Volver a contarlas el día de publicar, por si hay compras nuevas.
         - 820 pedidos completados: se pasan todos, sin lo malicioso (usuario, 2026-12-03). El backup se guarda hasta entonces.
         - **No importar ese backup en el Local ni en el sitio nuevo:** la web estuvo hackeada.
-        - El pedido 9448 (fallido, 2026-10-10) tiene un script inyectado en los datos de PixelYourSite. No abrirlo en el admin: desactivar PixelYourSite y borrar el pedido sin entrar en él.
+        - El pedido 9448 (fallido, 2026-10-10) tenía un script inyectado en los datos de PixelYourSite. Ya se borró en producción y el plugin está desactivado (2026-12-03), pero el backup todavía lo trae: no pasarlo.
     - [x] B. URLs `/<slug>/`, `/category/`, `/tag/` (`inc/enlaces-permanentes.php` v8) y taxonomías `edad` y `serie` (`_shared.md` + `acf-json/`), 2026-12-02. Los términos (10 categorías, edades, series, etiquetas) los crea la herramienta de la C
     - [x] C. 68 artículos importados y los 92 con su categoría, edad, serie, etiquetas, título del PDF y enlaces nuevos; 4 categorías viejas y "Sin categoría" borradas (2026-12-02). Ver `specs/_index.md` → "Blog completo"
     - [x] D. Blog nuevo (2026-12-03): listado paginado con filtro de edad `?edades=` (sin recargar), franja de series, archivos de categoría, etiqueta (`tag.php`) y serie (`taxonomy-serie.php`), índice de la serie y edades/temas en el artículo, orden de pastillas en la página Blog (`blog_categorias_orden`), `/edad/` redirige al filtro. Specs `blog.md` y `articulo-blog.md`; `cdp-filtros.mjs` en verde. Ajuste D.1: las tarjetas de serie navegan normal (`data-query-ignorar`; antes wp-query solo cambiaba la URL) y la serie usa la grilla del blog con número de orden. Ajuste D.2: listado a 1364 px con la columna de series a la derecha (sin sticky, serie actual con fondo #fff4f4, de 3 en 3 con "Ver más" al final y "Ver menos", listado atenuado mientras carga, temas en pastillas debajo de las series, en su zona `data-query="series"` para que la marca no quede vieja al filtrar) en todas las páginas del listado y al final en móvil (`series-lista`)
