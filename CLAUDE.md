@@ -87,6 +87,7 @@ Stack: WordPress (Local WP) + Vite + Tailwind + pnpm.
 - El puntero del mouse, la precarga y las animaciones no son campos: se quedan como JS.
 - La lógica de los listados (consultas, filtros, buscador, paginación) es de `wp-query`, y WooCommerce de otra skill.
 <!-- wp-acf:end -->
+- **Solo se carga contenido nuevo** (`inc/acf/sin-carga-inicial.php`): activar el tema no crea contenido, y Herramientas > Cargar contenido nuevo carga solo lo que nunca se cargó. Lo ya cargado no vuelve aunque se borre. No corras `angelitozzz_acf_run()` ni agregues contenido nuevo a `inc/acf/carga-hecha.php`. Los menús y el logo se manejan desde el admin.
 
 <!-- wp-query:start -->
 ## Listados y filtros (wp-query 1.2.4)

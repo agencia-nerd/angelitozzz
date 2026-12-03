@@ -4,7 +4,7 @@ defined('ABSPATH') || exit;
 /*
  * Las 4 soluciones de sueño del diseño (specs/solucion.md y specs/soluciones-de-sueno.md).
  * Nombre = título; 'imagen' = imagen destacada (foto de la tarjeta si la landing y su curso no tienen otra): el motor no la lee,
- * la pone inc/acf/fotos-destacadas.php una sola vez por solución.
+ * la pone inc/acf/sin-carga-inicial.php, solo al crear una solución nueva.
  * El precio no es un campo: sale del producto de WooCommerce de cada curso (F5-b). Los cursos que vende
  * cada solución (solucion_compra_cursos) y el curso de cada etapa se ligan desde el admin.
  * La fecha da el orden del listado (más nueva primero). Los carga inc/acf/runner.php una sola vez por item.

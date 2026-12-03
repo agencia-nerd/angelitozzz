@@ -4,7 +4,7 @@ defined('ABSPATH') || exit;
 /*
  * Testimonios reales de angelitozzz.com/testimonios/ (importados el 2026-12-01; las fotos, en WebP).
  * Nombre = título, testimonio = contenido, categoría = término de categoria_testimonio.
- * 'imagen' es la imagen destacada: el motor no la lee; la pone inc/acf/fotos-destacadas.php (una sola vez por testimonio).
+ * 'imagen' es la imagen destacada: el motor no la lee; la pone inc/acf/sin-carga-inicial.php, solo al crear un testimonio nuevo.
  * Los carga inc/acf/runner.php una sola vez por item.
  */
 return [
