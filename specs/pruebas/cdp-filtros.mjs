@@ -33,8 +33,10 @@ const centro = (selector) => c.ev(`
 
 // 1. Blog: la pastilla de una categoría lleva a su archivo, con las entradas de esa categoría.
 await c.ir('/blog/');
+// El preloader tapa la página mientras se va: el clic por coordenadas caería sobre él.
+await c.ev(`for (let i = 0; i < 40 && document.querySelector('.angelitozzz-preloader'); i++) await new Promise((r) => setTimeout(r, 100)); return 1;`);
 const pastilla = await c.ev(`
-    const a = [...document.querySelectorAll('[data-pastillas] a')].find((x) => x.href.includes('/categoria/'));
+    const a = [...document.querySelectorAll('[data-pastillas] a')].find((x) => x.href.includes('/category/'));
     return a ? { texto: a.textContent.trim(), href: a.getAttribute('href') } : null;`);
 if (c.comprobar('blog: hay pastillas de categoría', !!pastilla, pastilla)) {
     const p = await centro(`[data-pastillas] a[href="${pastilla.href}"]`);
@@ -62,7 +64,8 @@ const urlBusqueda = `/blog/?q=${encodeURIComponent(BUSQUEDA)}`;
 await c.ir(urlBusqueda);
 out.blog.directa = await estado('[data-query="resultados"] [data-query-items] > li');
 c.comprobar('blog: la búsqueda lleva noindex', out.blog.directa.robots.includes('noindex'), out.blog.directa.robots);
-c.comprobar('blog: el canonical de la búsqueda apunta al blog', out.blog.directa.canonical === `${sitio}/blog/`, out.blog.directa.canonical);
+// Con Yoast activo, una página con noindex no imprime canonical (decisión de Yoast); sin Yoast, el motor lo apunta al blog.
+c.comprobar('blog: el canonical de la búsqueda apunta al blog (o no hay, con noindex de Yoast)', out.blog.directa.canonical === `${sitio}/blog/` || out.blog.directa.canonical === '', out.blog.directa.canonical);
 await c.sinJs(true);
 await c.ir(urlBusqueda);
 out.blog.sinJs = await estado('[data-query="resultados"] [data-query-items] > li');

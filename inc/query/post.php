@@ -11,6 +11,9 @@ return [
     'post_type' => 'post',
     'taxonomias' => [
         'category',
+        'post_tag',
+        'edad',
+        'serie',
     ],
     'por_pagina' => 12,
     'paginacion' => 'numeros',
@@ -20,11 +23,19 @@ return [
     'filtros' => [
         'categoria' => [
             'tipo' => 'taxonomia',
-            'vista' => 'pastillas (enlaces al archivo de cada categoría; "Todos" lleva a la página Blog)',
+            'vista' => 'pastillas (enlaces al archivo de cada categoría; "Todos" lleva a la página Blog), en el orden de `blog_categorias_orden',
             'fuente' => 'category',
             'etiqueta' => '',
             'varios' => 'no',
             'conteo' => 'ninguno',
+        ],
+        'edades' => [
+            'tipo' => 'taxonomia',
+            'vista' => 'fila "Edad" de pastillas chicas con el conteo; "Todas" quita el filtro; se combina con categoría y búsqueda',
+            'fuente' => 'edad',
+            'etiqueta' => '',
+            'varios' => 'no',
+            'conteo' => 'dinamico',
         ],
         'q' => [
             'tipo' => 'busqueda',

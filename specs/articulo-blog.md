@@ -5,7 +5,7 @@
 - **Plantilla:** `single.php`
 - **Tipo:** detalle
 - **Contenido:** post
-- **Secciones (en orden):** cabecera-del-articulo, cuerpo-del-articulo, escrito-por, te-puede-interesar, cta-final
+- **Secciones (en orden):** cabecera-del-articulo, cuerpo-del-articulo, serie-del-articulo, etiquetas-del-articulo, escrito-por, te-puede-interesar, cta-final
 - **Skills usadas:** wp-helper (enlaces de los botones), wp-acf (página de opciones con los textos comunes), wp-query (te-puede-interesar)
 - **Grupo ACF:** Artículo del blog
 - **Ubicación:** página de opciones: Artículo del blog
@@ -17,7 +17,8 @@
     - Los textos que son iguales en todos los artículos ("Escrito por", "Conoce a Bárbara", "Ver soluciones de sueño", "También te puede interesar", "Ver todo →" y los del CTA final) son iguales en todos los artículos: "Escrito por", los dos botones, "También te puede interesar" y "Ver todo →" quedan fijos en la plantilla; los del CTA final van en la página de opciones "Artículo del blog" (submenú de Ajustes del sitio) y se leen con `get_field('articulo_blog_cta_final', 'option')`.
     - Fondo crema (`--color-fondo`) en cabecera, cuerpo y escrito-por; blanco en te-puede-interesar.
     - Sin frame móvil en Figma: el móvil propuesto está en el `Comportamiento` de cada sección.
-    - `single.php` llama una vez a `get_header()` y `get_footer()` y pone las cinco secciones dentro de `<main id="main-content">` y de un `<article>` con `post_class()` (las tres primeras) dentro del loop de la entrada.
+    - `single.php` llama una vez a `get_header()` y `get_footer()` y pone las secciones dentro de `<main id="main-content">` y de un `<article>` con `post_class()` (de la cabecera a escrito-por) dentro del loop de la entrada.
+    - Blog nuevo (2026-12-03, propuesta aprobada por el usuario): cada artículo tiene una sola categoría, puede tener edades (`edad`), una serie (`serie`) y etiquetas de tema (`post_tag`). La cabecera dice a qué serie pertenece, después del contenido va el índice de la serie y debajo las edades y los temas como enlaces (`specs/plan/blog-mapa.md`).
 - **Estado:** aplicado
 
 ## Sección: cabecera-del-articulo
@@ -76,6 +77,49 @@
 - [x] Los estilos solo afectan a `.articulo-contenido`: el resto del sitio no cambia y los editores no se modifican
 - [x] El consejo sale al final del cuerpo con la bombilla fija cuando la entrada tiene texto, y no sale si el campo está vacío
 - [x] Las imágenes del contenido no se deforman ni se salen de la columna en móvil
+
+## Sección: serie-del-articulo
+
+- **Origen:** propuesta (2026-12-03)
+- **Destino:** `template-parts/pages/articulo-blog/serie-del-articulo.php`, `template-parts/pages/articulo-blog/cabecera-del-articulo.php`
+- **Grupo:** ninguno
+- **Skill:** ninguna
+- **Comportamiento:** Solo si la entrada tiene una serie (`serie`); si no, no se imprime nada. En la cabecera, bajo la fila de autora, una línea "Serie <nombre> · N de M" (`--text-rotulo-s`, `--color-acento`) que enlaza al archivo de la serie ("N de M" y no "Parte N": el orden de lectura no siempre coincide con el número del título, p. ej. "El sueño chatarra" va antes de la parte 1). Después del contenido (columna de 1040 px, `pb-12`), una caja `<nav aria-label="Serie <nombre>">` con fondo `--color-blanco`, borde `--color-neutro`, `--radius-media`, `p-6` (`p-5` en móvil): antetítulo "Serie" (`--text-caption`, `--color-marca-suave`), el nombre como `h2` con el aspecto de `--text-h5` (`--color-marca`), y una lista ordenada (`<ol>`) con todas las partes en orden de lectura (fecha ascendente): número en un círculo, título enlazado; la parte actual no es enlace, va en negrita con "Estás aquí" (`--text-caption`) y `aria-current="page"`. Debajo, "← Anterior" y "Siguiente →" (`--text-rotulo-s`, `--color-acento`) a la parte anterior y a la siguiente, cuando existen. Los datos salen de `angelitozzz_blog_serie()` (`inc/blog-taxonomias.php`): el término y las entradas de la serie en orden (lista secundaria con `get_posts`, no toca la consulta principal). El orden de lectura es el de la fecha de publicación; el archivo `/serie/<slug>/` usa el mismo orden. "Serie", "N de M", "Estás aquí", "Anterior" y "Siguiente" son textos fijos.
+- **Estado:** aplicado
+- **ACF:** conectado
+- **Query:** conectado
+
+**Campos ACF**
+
+| Campo | Tipo | Descripción | Valor actual | Requerido |
+| ----- | ---- | ----------- | ------------ | --------- |
+
+**Criterios de aceptación**
+
+- [x] Cumple los criterios comunes de `_shared.md`
+- [x] La parte actual lleva `aria-current="page"` y no es enlace; anterior y siguiente llevan a las partes vecinas
+- [x] Una entrada sin serie no muestra ni la línea de la cabecera ni la caja
+
+## Sección: etiquetas-del-articulo
+
+- **Origen:** propuesta (2026-12-03)
+- **Destino:** `template-parts/pages/articulo-blog/etiquetas-del-articulo.php`
+- **Grupo:** ninguno
+- **Skill:** ninguna
+- **Comportamiento:** Después de la serie, en la misma columna (`pb-12`): una fila "Para:" con las edades de la entrada (cada una enlaza a la página Blog con `?edades=<slug>`) y otra "Temas:" con sus etiquetas (cada una a `/tag/<slug>/`), como pastillas chicas (`--text-caption`, `rounded-full`, `px-3.5 py-1.5`, fondo `--color-blanco`, borde `--color-neutro`, texto `--color-marca`). Una entrada sin edades (sirve para todas) no imprime la fila "Para:"; sin etiquetas, no imprime "Temas:"; sin ninguna de las dos, la sección no se imprime. "Para:" y "Temas:" son textos fijos.
+- **Estado:** aplicado
+- **ACF:** conectado
+- **Query:** conectado
+
+**Campos ACF**
+
+| Campo | Tipo | Descripción | Valor actual | Requerido |
+| ----- | ---- | ----------- | ------------ | --------- |
+
+**Criterios de aceptación**
+
+- [x] Cumple los criterios comunes de `_shared.md`
+- [x] Cada edad lleva al blog filtrado por esa edad y cada tema a su archivo
 
 ## Sección: escrito-por
 

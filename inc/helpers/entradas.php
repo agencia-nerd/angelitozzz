@@ -14,6 +14,18 @@ function angelitozzz_tiempo_lectura(int $post_id): int
     return max(1, (int) ceil($palabras / 200));
 }
 
+// Resumen corto y limpio para la tarjeta: el extracto escrito o, si no hay, el comienzo del contenido;
+// unas 22 palabras, sin "[…]" ni etiquetas (punto 8 del PDF del blog: extractos vacíos o cortados).
+function angelitozzz_resumen_entrada(int $post_id): string
+{
+    $texto = has_excerpt($post_id)
+        ? (string) get_post_field('post_excerpt', $post_id)
+        : (string) get_post_field('post_content', $post_id);
+    $texto = trim(preg_replace('/\s+/u', ' ', wp_strip_all_tags(strip_shortcodes($texto))));
+
+    return wp_trim_words($texto, 22, '…');
+}
+
 // $args de post-card para una entrada. La etiqueta de esquina es su primera categoría real.
 function angelitozzz_post_card_args(int $post_id): array
 {
@@ -25,7 +37,7 @@ function angelitozzz_post_card_args(int $post_id): array
         'fecha'     => get_the_date('j \d\e F \d\e Y', $post_id),
         'lectura'   => sprintf(__('%d min de lectura', 'angelitozzz'), angelitozzz_tiempo_lectura($post_id)),
         'titulo'    => get_the_title($post_id),
-        'resumen'   => get_the_excerpt($post_id),
+        'resumen'   => angelitozzz_resumen_entrada($post_id),
         'url'       => get_permalink($post_id),
     ];
 }

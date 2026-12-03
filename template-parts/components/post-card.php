@@ -4,13 +4,15 @@
  * Tarjeta de blog (componente Figma "Tarjeta de blog"). Toda la tarjeta es el enlace al artículo.
  *
  * $args:
- * - imagen    (array imagen | ID | URL, requerido)
+ * - imagen    (array imagen | ID | URL, requerido; vacía = fondo de la marca)
  * - categoria (string, requerido: etiqueta de esquina)
  * - fecha     (string, requerido: "1 de marzo de 2024"; la tarjeta antepone "Publicado el")
  * - lectura   (string, requerido: "5 min de lectura")
  * - titulo    (string, requerido)
  * - resumen   (string, requerido)
  * - url       (string, requerido; '#' o vacío = sin enlace)
+ * - numero    (int, opcional: orden de lectura en una serie; círculo arriba a la derecha de la imagen,
+ *              decorativo: la lista que la contiene es un <ol> y el lector de pantalla ya anuncia el número)
  */
 
 defined('ABSPATH') || exit;
@@ -22,6 +24,7 @@ $lectura   = (string) ($args['lectura'] ?? '');
 $titulo    = (string) ($args['titulo'] ?? '');
 $resumen   = (string) ($args['resumen'] ?? '');
 $url       = (string) ($args['url'] ?? '');
+$numero    = (int) ($args['numero'] ?? 0);
 
 if ($titulo === '') {
     return;
@@ -37,10 +40,21 @@ $meta   = array_filter([$fecha !== '' ? sprintf(__('Publicado el %s', 'angelitoz
     <div class="<?= esc_attr($clases) ?>">
 <?php endif; ?>
     <div class="relative aspect-[5/3] w-full overflow-hidden">
-        <?= angelitozzz_image($imagen, [
+        <?php $img_html = angelitozzz_image($imagen, [
             'class'        => 'size-full object-cover',
             'alt'          => '',
-        ]) ?>
+        ]); ?>
+        <?php if ($img_html !== '') : ?>
+            <?= $img_html ?>
+        <?php else : ?>
+            <?php // Sin imagen destacada: el fondo de la marca con la estrella del hero del blog. ?>
+            <span class="flex size-full items-center justify-center bg-fondo-rosa" aria-hidden="true">
+                <img class="size-14 opacity-90" src="<?= esc_url(get_theme_file_uri('assets/img/blog/hero-estrella-grande.svg')) ?>" alt="" width="60" height="61">
+            </span>
+        <?php endif; ?>
+        <?php if ($numero > 0) : ?>
+            <span class="absolute right-3 top-3 flex size-10 items-center justify-center rounded-full bg-[#41414180] text-rotulo text-fondo shadow-[0_4px_12px_0_rgba(36,69,74,0.25)]" aria-hidden="true"><?= esc_html((string) $numero) ?></span>
+        <?php endif; ?>
         <?php if ($categoria !== '') : ?>
             <span class="absolute left-0 top-0">
                 <?php get_template_part('template-parts/components/etiqueta', null, [
