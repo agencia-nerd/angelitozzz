@@ -1,0 +1,3778 @@
+{
+  "plugin": {
+    "version": "5",
+    "date": "Thu, 03 Dec 2026 19:29:45 GMT"
+  },
+  "groups": [
+    {
+      "id": 9301,
+      "name": "Migración (wp-seo)",
+      "module_id": 1,
+      "status": "enabled"
+    }
+  ],
+  "redirects": [
+    {
+      "url": "/2016/12/13/buscando-el-unicornio-la-historia-de-pamela/",
+      "match_url": "/2016/12/13/buscando-el-unicornio-la-historia-de-pamela/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/blog/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 0,
+      "status": "enabled"
+    },
+    {
+      "url": "/2019/01/07/primera-pieza-las-asociaciones-de-sueno/",
+      "match_url": "/2019/01/07/primera-pieza-las-asociaciones-de-sueno/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/por-que-tu-bebe-no-duerme-corrido-las-asociaciones-de-sueno/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 1,
+      "status": "enabled"
+    },
+    {
+      "url": "/2019/04/",
+      "match_url": "/2019/04/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/blog/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 2,
+      "status": "enabled"
+    },
+    {
+      "url": "/2019/04/02/deja-que-tu-bebe-te-sorprenda/",
+      "match_url": "/2019/04/02/deja-que-tu-bebe-te-sorprenda/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/category/ensenar-a-dormir/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 3,
+      "status": "enabled"
+    },
+    {
+      "url": "/2019/05/28/misterio-de-las-siestas-cortas-resuelto/",
+      "match_url": "/2019/05/28/misterio-de-las-siestas-cortas-resuelto/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/misterio-de-las-siestas-cortas-resuelto-2/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 4,
+      "status": "enabled"
+    },
+    {
+      "url": "/a-dormir-por-fin/",
+      "match_url": "/a-dormir-por-fin/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/soluciones-de-sueno/a-dormir-por-fin/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 5,
+      "status": "enabled"
+    },
+    {
+      "url": "/author/adminwebmaster/",
+      "match_url": "/author/adminwebmaster/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/blog/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 6,
+      "status": "enabled"
+    },
+    {
+      "url": "/author/adminwebmaster/page/2/",
+      "match_url": "/author/adminwebmaster/page/2/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/blog/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 7,
+      "status": "enabled"
+    },
+    {
+      "url": "/author/adminwebmaster/page/3/",
+      "match_url": "/author/adminwebmaster/page/3/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/blog/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 8,
+      "status": "enabled"
+    },
+    {
+      "url": "/author/adminwebmaster/page/4/",
+      "match_url": "/author/adminwebmaster/page/4/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/blog/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 9,
+      "status": "enabled"
+    },
+    {
+      "url": "/author/adminwebmaster/page/5/",
+      "match_url": "/author/adminwebmaster/page/5/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/blog/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 10,
+      "status": "enabled"
+    },
+    {
+      "url": "/author/ricardo/",
+      "match_url": "/author/ricardo/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/blog/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 11,
+      "status": "enabled"
+    },
+    {
+      "url": "/bienvenidos-a-angelitozzz/",
+      "match_url": "/bienvenidos-a-angelitozzz/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/conoce-a-barbara/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 12,
+      "status": "enabled"
+    },
+    {
+      "url": "/blog-y-noticias/",
+      "match_url": "/blog-y-noticias/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/blog/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 13,
+      "status": "enabled"
+    },
+    {
+      "url": "/cansada-de-adivinar-como-hacer-para-que-tu-recien-nacido-duerma/",
+      "match_url": "/cansada-de-adivinar-como-hacer-para-que-tu-recien-nacido-duerma/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/soluciones-de-sueno/recien-nacidos-go/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 14,
+      "status": "enabled"
+    },
+    {
+      "url": "/carrito-de-compras/",
+      "match_url": "/carrito-de-compras/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/carrito/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 15,
+      "status": "enabled"
+    },
+    {
+      "url": "/cart/",
+      "match_url": "/cart/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/carrito/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 16,
+      "status": "enabled"
+    },
+    {
+      "url": "/categoria-producto/cursos/",
+      "match_url": "/categoria-producto/cursos/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/soluciones-de-sueno/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 17,
+      "status": "enabled"
+    },
+    {
+      "url": "/categoria-producto/talleres/",
+      "match_url": "/categoria-producto/talleres/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/soluciones-de-sueno/horarios-ideales/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 18,
+      "status": "enabled"
+    },
+    {
+      "url": "/category/4-meses/",
+      "match_url": "/category/4-meses/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/category/recien-nacidos/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 19,
+      "status": "enabled"
+    },
+    {
+      "url": "/category/ambiente-de-sueno/",
+      "match_url": "/category/ambiente-de-sueno/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/category/fundamentos-del-sueno/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 20,
+      "status": "enabled"
+    },
+    {
+      "url": "/category/asociaciones-de-suenio/",
+      "match_url": "/category/asociaciones-de-suenio/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/tag/asociaciones-de-sueno/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 21,
+      "status": "enabled"
+    },
+    {
+      "url": "/category/barbara/",
+      "match_url": "/category/barbara/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/conoce-a-barbara/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 22,
+      "status": "enabled"
+    },
+    {
+      "url": "/category/bases-del-sueno/",
+      "match_url": "/category/bases-del-sueno/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/category/fundamentos-del-sueno/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 23,
+      "status": "enabled"
+    },
+    {
+      "url": "/category/bases-del-sueno/page/2/",
+      "match_url": "/category/bases-del-sueno/page/2/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/category/fundamentos-del-sueno/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 24,
+      "status": "enabled"
+    },
+    {
+      "url": "/category/bebes-0-4-meses/",
+      "match_url": "/category/bebes-0-4-meses/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/category/recien-nacidos/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 25,
+      "status": "enabled"
+    },
+    {
+      "url": "/category/bebes-0-4-meses/page/2/",
+      "match_url": "/category/bebes-0-4-meses/page/2/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/category/recien-nacidos/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 26,
+      "status": "enabled"
+    },
+    {
+      "url": "/category/bebes-0-4-meses/page/3/",
+      "match_url": "/category/bebes-0-4-meses/page/3/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/category/recien-nacidos/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 27,
+      "status": "enabled"
+    },
+    {
+      "url": "/category/bebes-24-m-4-anos/",
+      "match_url": "/category/bebes-24-m-4-anos/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/blog/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 28,
+      "status": "enabled"
+    },
+    {
+      "url": "/category/bebes-24-m-4-anos/page/2/",
+      "match_url": "/category/bebes-24-m-4-anos/page/2/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/blog/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 29,
+      "status": "enabled"
+    },
+    {
+      "url": "/category/bebes-24-m-4-anos/page/4/",
+      "match_url": "/category/bebes-24-m-4-anos/page/4/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/blog/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 30,
+      "status": "enabled"
+    },
+    {
+      "url": "/category/bebes-4-24-meses/",
+      "match_url": "/category/bebes-4-24-meses/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/blog/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 31,
+      "status": "enabled"
+    },
+    {
+      "url": "/category/beneficios-del-suenio/",
+      "match_url": "/category/beneficios-del-suenio/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/category/fundamentos-del-sueno/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 32,
+      "status": "enabled"
+    },
+    {
+      "url": "/category/bienestar/",
+      "match_url": "/category/bienestar/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/category/mama-y-bienestar/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 33,
+      "status": "enabled"
+    },
+    {
+      "url": "/category/consejos-para-dormir-mejor/",
+      "match_url": "/category/consejos-para-dormir-mejor/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/blog/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 34,
+      "status": "enabled"
+    },
+    {
+      "url": "/category/crisis/",
+      "match_url": "/category/crisis/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/tag/regresiones/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 35,
+      "status": "enabled"
+    },
+    {
+      "url": "/category/enfermos/",
+      "match_url": "/category/enfermos/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/y-cuando-se-enferma-mi-angelito-que-hago/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 36,
+      "status": "enabled"
+    },
+    {
+      "url": "/category/especiales/",
+      "match_url": "/category/especiales/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/blog/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 37,
+      "status": "enabled"
+    },
+    {
+      "url": "/category/especiales/page/2/",
+      "match_url": "/category/especiales/page/2/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/blog/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 38,
+      "status": "enabled"
+    },
+    {
+      "url": "/category/especiales/page/4/",
+      "match_url": "/category/especiales/page/4/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/blog/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 39,
+      "status": "enabled"
+    },
+    {
+      "url": "/category/estres/",
+      "match_url": "/category/estres/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/category/fundamentos-del-sueno/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 40,
+      "status": "enabled"
+    },
+    {
+      "url": "/category/horarios/",
+      "match_url": "/category/horarios/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/category/horarios-y-rutinas/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 41,
+      "status": "enabled"
+    },
+    {
+      "url": "/category/lagrimas/",
+      "match_url": "/category/lagrimas/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/serie/llanto/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 42,
+      "status": "enabled"
+    },
+    {
+      "url": "/category/leche/",
+      "match_url": "/category/leche/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/tag/tomas-nocturnas/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 43,
+      "status": "enabled"
+    },
+    {
+      "url": "/category/llanto/",
+      "match_url": "/category/llanto/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/serie/llanto/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 44,
+      "status": "enabled"
+    },
+    {
+      "url": "/category/madrugadas/",
+      "match_url": "/category/madrugadas/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/tag/madrugadas/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 45,
+      "status": "enabled"
+    },
+    {
+      "url": "/category/metaforas/",
+      "match_url": "/category/metaforas/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/blog/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 46,
+      "status": "enabled"
+    },
+    {
+      "url": "/category/mitos/",
+      "match_url": "/category/mitos/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/blog/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 47,
+      "status": "enabled"
+    },
+    {
+      "url": "/category/nido/",
+      "match_url": "/category/nido/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/tu-angelito-entra-al-nido-y-no-sabes-como-hacer-con-sus-siestas/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 48,
+      "status": "enabled"
+    },
+    {
+      "url": "/category/otros/",
+      "match_url": "/category/otros/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/blog/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 49,
+      "status": "enabled"
+    },
+    {
+      "url": "/category/pamela/",
+      "match_url": "/category/pamela/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/blog/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 50,
+      "status": "enabled"
+    },
+    {
+      "url": "/category/reflujo/",
+      "match_url": "/category/reflujo/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/category/recien-nacidos/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 51,
+      "status": "enabled"
+    },
+    {
+      "url": "/category/regresion/",
+      "match_url": "/category/regresion/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/tag/regresiones/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 52,
+      "status": "enabled"
+    },
+    {
+      "url": "/category/rutinas-de-suenio/",
+      "match_url": "/category/rutinas-de-suenio/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/tag/rutinas/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 53,
+      "status": "enabled"
+    },
+    {
+      "url": "/category/sin_categoria/",
+      "match_url": "/category/sin_categoria/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/blog/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 54,
+      "status": "enabled"
+    },
+    {
+      "url": "/category/sin-categoria/",
+      "match_url": "/category/sin-categoria/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/blog/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 55,
+      "status": "enabled"
+    },
+    {
+      "url": "/category/suenio-saludable/",
+      "match_url": "/category/suenio-saludable/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/serie/sueno-saludable/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 56,
+      "status": "enabled"
+    },
+    {
+      "url": "/category/suenio-seguro/",
+      "match_url": "/category/suenio-seguro/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/category/sueno-seguro/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 57,
+      "status": "enabled"
+    },
+    {
+      "url": "/category/terrores-nocturnos/",
+      "match_url": "/category/terrores-nocturnos/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/terrores-nocturnos-que-son/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 58,
+      "status": "enabled"
+    },
+    {
+      "url": "/category/tips/",
+      "match_url": "/category/tips/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/blog/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 59,
+      "status": "enabled"
+    },
+    {
+      "url": "/category/toddlers/",
+      "match_url": "/category/toddlers/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/blog/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 60,
+      "status": "enabled"
+    },
+    {
+      "url": "/category/transicion-de-siestas/",
+      "match_url": "/category/transicion-de-siestas/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/category/siestas/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 61,
+      "status": "enabled"
+    },
+    {
+      "url": "/category/vacaciones/",
+      "match_url": "/category/vacaciones/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/tag/viajes/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 62,
+      "status": "enabled"
+    },
+    {
+      "url": "/checkout/",
+      "match_url": "/checkout/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/carrito/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 63,
+      "status": "enabled"
+    },
+    {
+      "url": "/contactanos/",
+      "match_url": "/contactanos/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/contacto/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 64,
+      "status": "enabled"
+    },
+    {
+      "url": "/course-category/talleres/",
+      "match_url": "/course-category/talleres/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/soluciones-de-sueno/horarios-ideales/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 65,
+      "status": "enabled"
+    },
+    {
+      "url": "/cupon/",
+      "match_url": "/cupon/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/soluciones-de-sueno/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 66,
+      "status": "enabled"
+    },
+    {
+      "url": "/cursos-angelitozzz/",
+      "match_url": "/cursos-angelitozzz/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/soluciones-de-sueno/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 67,
+      "status": "enabled"
+    },
+    {
+      "url": "/deja-que-tu-bebe-te-sorprenda/",
+      "match_url": "/deja-que-tu-bebe-te-sorprenda/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/category/ensenar-a-dormir/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 68,
+      "status": "enabled"
+    },
+    {
+      "url": "/equipo/",
+      "match_url": "/equipo/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/conoce-a-barbara/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 69,
+      "status": "enabled"
+    },
+    {
+      "url": "/escritorio/",
+      "match_url": "/escritorio/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/iniciar-sesion/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 70,
+      "status": "enabled"
+    },
+    {
+      "url": "/escritorio/retrieve-password/",
+      "match_url": "/escritorio/retrieve-password/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/recuperar-contrasena/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 71,
+      "status": "enabled"
+    },
+    {
+      "url": "/felicidades-por-tu-inscripcion-a-la-masterclass-recien-nacidos-go/",
+      "match_url": "/felicidades-por-tu-inscripcion-a-la-masterclass-recien-nacidos-go/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/soluciones-de-sueno/recien-nacidos-go/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 72,
+      "status": "enabled"
+    },
+    {
+      "url": "/inscribete-en-la-master-class/",
+      "match_url": "/inscribete-en-la-master-class/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/soluciones-de-sueno/recien-nacidos-go/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 73,
+      "status": "enabled"
+    },
+    {
+      "url": "/lesson/",
+      "match_url": "/lesson/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/soluciones-de-sueno/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 74,
+      "status": "enabled"
+    },
+    {
+      "url": "/masterclass/",
+      "match_url": "/masterclass/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/soluciones-de-sueno/recien-nacidos-go/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 75,
+      "status": "enabled"
+    },
+    {
+      "url": "/pagina-de-pago/",
+      "match_url": "/pagina-de-pago/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/carrito/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 76,
+      "status": "enabled"
+    },
+    {
+      "url": "/paquete-premium-recien-nacidos/",
+      "match_url": "/paquete-premium-recien-nacidos/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/soluciones-de-sueno/recien-nacidos-go/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 77,
+      "status": "enabled"
+    },
+    {
+      "url": "/politica-de-privacidad/",
+      "match_url": "/politica-de-privacidad/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/politicas-de-privacidad/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 78,
+      "status": "enabled"
+    },
+    {
+      "url": "/primera-pieza-las-asociaciones-de-sueno/",
+      "match_url": "/primera-pieza-las-asociaciones-de-sueno/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/por-que-tu-bebe-no-duerme-corrido-las-asociaciones-de-sueno/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 79,
+      "status": "enabled"
+    },
+    {
+      "url": "/producto/a-dormir-por-fin-aventura-en-equipo/",
+      "match_url": "/producto/a-dormir-por-fin-aventura-en-equipo/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/soluciones-de-sueno/a-dormir-por-fin/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 80,
+      "status": "enabled"
+    },
+    {
+      "url": "/producto/a-dormir-por-fin-online-2/",
+      "match_url": "/producto/a-dormir-por-fin-online-2/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/soluciones-de-sueno/a-dormir-por-fin/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 81,
+      "status": "enabled"
+    },
+    {
+      "url": "/producto/a-dormir-por-fin-online/",
+      "match_url": "/producto/a-dormir-por-fin-online/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/soluciones-de-sueno/a-dormir-por-fin/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 82,
+      "status": "enabled"
+    },
+    {
+      "url": "/producto/a-dormir-por-fin/",
+      "match_url": "/producto/a-dormir-por-fin/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/soluciones-de-sueno/a-dormir-por-fin/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 83,
+      "status": "enabled"
+    },
+    {
+      "url": "/producto/llamada-con-barbara/",
+      "match_url": "/producto/llamada-con-barbara/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/contacto/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 84,
+      "status": "enabled"
+    },
+    {
+      "url": "/producto/recien-nacidos-go-online-funnel/",
+      "match_url": "/producto/recien-nacidos-go-online-funnel/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/soluciones-de-sueno/recien-nacidos-go/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 85,
+      "status": "enabled"
+    },
+    {
+      "url": "/producto/recien-nacidos-go-online/",
+      "match_url": "/producto/recien-nacidos-go-online/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/soluciones-de-sueno/recien-nacidos-go/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 86,
+      "status": "enabled"
+    },
+    {
+      "url": "/producto/taller-de-horarios-15-a-36-meses/",
+      "match_url": "/producto/taller-de-horarios-15-a-36-meses/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/soluciones-de-sueno/horarios-ideales/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 87,
+      "status": "enabled"
+    },
+    {
+      "url": "/producto/taller-de-horarios-9-a-15-meses/",
+      "match_url": "/producto/taller-de-horarios-9-a-15-meses/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/soluciones-de-sueno/horarios-ideales/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 88,
+      "status": "enabled"
+    },
+    {
+      "url": "/producto/taller-de-horarios-de-4-9-meses/",
+      "match_url": "/producto/taller-de-horarios-de-4-9-meses/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/soluciones-de-sueno/horarios-ideales/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 89,
+      "status": "enabled"
+    },
+    {
+      "url": "/quienes-somos/",
+      "match_url": "/quienes-somos/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/conoce-a-barbara/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 90,
+      "status": "enabled"
+    },
+    {
+      "url": "/recien-nacidos-go-online/",
+      "match_url": "/recien-nacidos-go-online/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/soluciones-de-sueno/recien-nacidos-go/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 91,
+      "status": "enabled"
+    },
+    {
+      "url": "/registro-de-estudiante/",
+      "match_url": "/registro-de-estudiante/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/crear-cuenta/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 92,
+      "status": "enabled"
+    },
+    {
+      "url": "/servicios/",
+      "match_url": "/servicios/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/soluciones-de-sueno/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 93,
+      "status": "enabled"
+    },
+    {
+      "url": "/soporte-tecnico/",
+      "match_url": "/soporte-tecnico/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/contacto/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 94,
+      "status": "enabled"
+    },
+    {
+      "url": "/tag/ambiente-de-sueno/",
+      "match_url": "/tag/ambiente-de-sueno/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/category/fundamentos-del-sueno/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 95,
+      "status": "enabled"
+    },
+    {
+      "url": "/tag/asociacion-de-sueno/",
+      "match_url": "/tag/asociacion-de-sueno/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/tag/asociaciones-de-sueno/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 96,
+      "status": "enabled"
+    },
+    {
+      "url": "/tag/asociacion/",
+      "match_url": "/tag/asociacion/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/tag/asociaciones-de-sueno/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 97,
+      "status": "enabled"
+    },
+    {
+      "url": "/tag/beneficios-del-sueno/",
+      "match_url": "/tag/beneficios-del-sueno/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/category/fundamentos-del-sueno/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 98,
+      "status": "enabled"
+    },
+    {
+      "url": "/tag/biberon/",
+      "match_url": "/tag/biberon/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/tag/tomas-nocturnas/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 99,
+      "status": "enabled"
+    },
+    {
+      "url": "/tag/bienestar/",
+      "match_url": "/tag/bienestar/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/category/mama-y-bienestar/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 100,
+      "status": "enabled"
+    },
+    {
+      "url": "/tag/bienestar/page/2/",
+      "match_url": "/tag/bienestar/page/2/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/category/mama-y-bienestar/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 101,
+      "status": "enabled"
+    },
+    {
+      "url": "/tag/bienestar/page/4/",
+      "match_url": "/tag/bienestar/page/4/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/category/mama-y-bienestar/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 102,
+      "status": "enabled"
+    },
+    {
+      "url": "/tag/cama/",
+      "match_url": "/tag/cama/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/cuna-o-cama/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 103,
+      "status": "enabled"
+    },
+    {
+      "url": "/tag/cansancio/",
+      "match_url": "/tag/cansancio/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/blog/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 104,
+      "status": "enabled"
+    },
+    {
+      "url": "/tag/caso-de-estudio/",
+      "match_url": "/tag/caso-de-estudio/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/como-descifrar-exactamente-en-que-momento-acostar-a-tu-angelito-un-caso-de-estudio/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 105,
+      "status": "enabled"
+    },
+    {
+      "url": "/tag/chupon/",
+      "match_url": "/tag/chupon/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/tag/asociaciones-de-sueno/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 106,
+      "status": "enabled"
+    },
+    {
+      "url": "/tag/colico/",
+      "match_url": "/tag/colico/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/category/recien-nacidos/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 107,
+      "status": "enabled"
+    },
+    {
+      "url": "/tag/colicos-del-lactante/",
+      "match_url": "/tag/colicos-del-lactante/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/category/recien-nacidos/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 108,
+      "status": "enabled"
+    },
+    {
+      "url": "/tag/colicos/",
+      "match_url": "/tag/colicos/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/category/recien-nacidos/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 109,
+      "status": "enabled"
+    },
+    {
+      "url": "/tag/consistencia/",
+      "match_url": "/tag/consistencia/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/tag/sleep-learning/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 110,
+      "status": "enabled"
+    },
+    {
+      "url": "/tag/cortisol/",
+      "match_url": "/tag/cortisol/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/cortisol-y-estres-los-malos-de-la-pelicula/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 111,
+      "status": "enabled"
+    },
+    {
+      "url": "/tag/crisis/",
+      "match_url": "/tag/crisis/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/tag/regresiones/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 112,
+      "status": "enabled"
+    },
+    {
+      "url": "/tag/cuna/",
+      "match_url": "/tag/cuna/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/cuna-o-cama/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 113,
+      "status": "enabled"
+    },
+    {
+      "url": "/tag/denticion/",
+      "match_url": "/tag/denticion/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/los-dientes-y-el-sueno-de-tu-angelito/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 114,
+      "status": "enabled"
+    },
+    {
+      "url": "/tag/depresion-post-parto/",
+      "match_url": "/tag/depresion-post-parto/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/serie/post-parto/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 115,
+      "status": "enabled"
+    },
+    {
+      "url": "/tag/despertar/",
+      "match_url": "/tag/despertar/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/tag/despertares/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 116,
+      "status": "enabled"
+    },
+    {
+      "url": "/tag/dientes/",
+      "match_url": "/tag/dientes/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/los-dientes-y-el-sueno-de-tu-angelito/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 117,
+      "status": "enabled"
+    },
+    {
+      "url": "/tag/dormir-de-corrido/",
+      "match_url": "/tag/dormir-de-corrido/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/tag/asociaciones-de-sueno/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 118,
+      "status": "enabled"
+    },
+    {
+      "url": "/tag/dream-feed/",
+      "match_url": "/tag/dream-feed/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/tag/tomas-nocturnas/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 119,
+      "status": "enabled"
+    },
+    {
+      "url": "/tag/enfermedad/",
+      "match_url": "/tag/enfermedad/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/y-cuando-se-enferma-mi-angelito-que-hago/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 120,
+      "status": "enabled"
+    },
+    {
+      "url": "/tag/enfermo/",
+      "match_url": "/tag/enfermo/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/y-cuando-se-enferma-mi-angelito-que-hago/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 121,
+      "status": "enabled"
+    },
+    {
+      "url": "/tag/fiestas/",
+      "match_url": "/tag/fiestas/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/tag/viajes/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 122,
+      "status": "enabled"
+    },
+    {
+      "url": "/tag/herramientas-de-calma/",
+      "match_url": "/tag/herramientas-de-calma/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/category/recien-nacidos/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 123,
+      "status": "enabled"
+    },
+    {
+      "url": "/tag/horarios/",
+      "match_url": "/tag/horarios/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/category/horarios-y-rutinas/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 124,
+      "status": "enabled"
+    },
+    {
+      "url": "/tag/horarios/page/2/",
+      "match_url": "/tag/horarios/page/2/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/category/horarios-y-rutinas/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 125,
+      "status": "enabled"
+    },
+    {
+      "url": "/tag/lactancia/",
+      "match_url": "/tag/lactancia/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/tag/tomas-nocturnas/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 126,
+      "status": "enabled"
+    },
+    {
+      "url": "/tag/lagrimas/",
+      "match_url": "/tag/lagrimas/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/serie/llanto/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 127,
+      "status": "enabled"
+    },
+    {
+      "url": "/tag/leche/",
+      "match_url": "/tag/leche/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/tag/tomas-nocturnas/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 128,
+      "status": "enabled"
+    },
+    {
+      "url": "/tag/madrugada/",
+      "match_url": "/tag/madrugada/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/tag/madrugadas/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 129,
+      "status": "enabled"
+    },
+    {
+      "url": "/tag/melatonina/",
+      "match_url": "/tag/melatonina/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/serie/melatonina/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 130,
+      "status": "enabled"
+    },
+    {
+      "url": "/tag/metafora/",
+      "match_url": "/tag/metafora/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/blog/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 131,
+      "status": "enabled"
+    },
+    {
+      "url": "/tag/metaforas/",
+      "match_url": "/tag/metaforas/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/blog/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 132,
+      "status": "enabled"
+    },
+    {
+      "url": "/tag/mitos/",
+      "match_url": "/tag/mitos/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/blog/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 133,
+      "status": "enabled"
+    },
+    {
+      "url": "/tag/muerte-subita-del-lactante/",
+      "match_url": "/tag/muerte-subita-del-lactante/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/category/sueno-seguro/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 134,
+      "status": "enabled"
+    },
+    {
+      "url": "/tag/navidad/",
+      "match_url": "/tag/navidad/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/tag/viajes/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 135,
+      "status": "enabled"
+    },
+    {
+      "url": "/tag/nido/",
+      "match_url": "/tag/nido/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/tu-angelito-entra-al-nido-y-no-sabes-como-hacer-con-sus-siestas/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 136,
+      "status": "enabled"
+    },
+    {
+      "url": "/tag/oscuridad/",
+      "match_url": "/tag/oscuridad/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/category/fundamentos-del-sueno/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 137,
+      "status": "enabled"
+    },
+    {
+      "url": "/tag/presion-de-sueno/",
+      "match_url": "/tag/presion-de-sueno/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/la-presion-de-sueno/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 138,
+      "status": "enabled"
+    },
+    {
+      "url": "/tag/recien-nacido/",
+      "match_url": "/tag/recien-nacido/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/category/recien-nacidos/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 139,
+      "status": "enabled"
+    },
+    {
+      "url": "/tag/regresion/",
+      "match_url": "/tag/regresion/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/tag/regresiones/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 140,
+      "status": "enabled"
+    },
+    {
+      "url": "/tag/rompecabezas/",
+      "match_url": "/tag/rompecabezas/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/serie/rompecabezas/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 141,
+      "status": "enabled"
+    },
+    {
+      "url": "/tag/ruido-blanco/",
+      "match_url": "/tag/ruido-blanco/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/category/fundamentos-del-sueno/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 142,
+      "status": "enabled"
+    },
+    {
+      "url": "/tag/rutina/",
+      "match_url": "/tag/rutina/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/tag/rutinas/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 143,
+      "status": "enabled"
+    },
+    {
+      "url": "/tag/rutinas-de-sueno/",
+      "match_url": "/tag/rutinas-de-sueno/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/tag/rutinas/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 144,
+      "status": "enabled"
+    },
+    {
+      "url": "/tag/salud/",
+      "match_url": "/tag/salud/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/blog/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 145,
+      "status": "enabled"
+    },
+    {
+      "url": "/tag/senales-de-sueno/",
+      "match_url": "/tag/senales-de-sueno/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/category/horarios-y-rutinas/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 146,
+      "status": "enabled"
+    },
+    {
+      "url": "/tag/siestas/",
+      "match_url": "/tag/siestas/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/category/siestas/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 147,
+      "status": "enabled"
+    },
+    {
+      "url": "/tag/sueno-chatarra/",
+      "match_url": "/tag/sueno-chatarra/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/el-suenio-chatarra-vs-el-suenio-saludable/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 148,
+      "status": "enabled"
+    },
+    {
+      "url": "/tag/sueno-independiente/",
+      "match_url": "/tag/sueno-independiente/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/tag/sleep-learning/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 149,
+      "status": "enabled"
+    },
+    {
+      "url": "/tag/sueno-independiente/page/2/",
+      "match_url": "/tag/sueno-independiente/page/2/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/tag/sleep-learning/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 150,
+      "status": "enabled"
+    },
+    {
+      "url": "/tag/sueno-reparador/",
+      "match_url": "/tag/sueno-reparador/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/category/fundamentos-del-sueno/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 151,
+      "status": "enabled"
+    },
+    {
+      "url": "/tag/sueno-saludable/",
+      "match_url": "/tag/sueno-saludable/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/serie/sueno-saludable/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 152,
+      "status": "enabled"
+    },
+    {
+      "url": "/tag/sueno-saludable/page/2/",
+      "match_url": "/tag/sueno-saludable/page/2/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/serie/sueno-saludable/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 153,
+      "status": "enabled"
+    },
+    {
+      "url": "/tag/sueno-saludable/page/4/",
+      "match_url": "/tag/sueno-saludable/page/4/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/serie/sueno-saludable/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 154,
+      "status": "enabled"
+    },
+    {
+      "url": "/tag/sueno-seguro/",
+      "match_url": "/tag/sueno-seguro/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/category/sueno-seguro/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 155,
+      "status": "enabled"
+    },
+    {
+      "url": "/tag/swaddle/",
+      "match_url": "/tag/swaddle/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/category/recien-nacidos/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 156,
+      "status": "enabled"
+    },
+    {
+      "url": "/tag/tanque-de-sueno/",
+      "match_url": "/tag/tanque-de-sueno/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/el-tanque-de-sueno/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 157,
+      "status": "enabled"
+    },
+    {
+      "url": "/tag/tips/",
+      "match_url": "/tag/tips/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/blog/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 158,
+      "status": "enabled"
+    },
+    {
+      "url": "/tag/tips/page/2/",
+      "match_url": "/tag/tips/page/2/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/blog/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 159,
+      "status": "enabled"
+    },
+    {
+      "url": "/tag/tips/page/3/",
+      "match_url": "/tag/tips/page/3/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/blog/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 160,
+      "status": "enabled"
+    },
+    {
+      "url": "/tag/tips/page/5/",
+      "match_url": "/tag/tips/page/5/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/blog/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 161,
+      "status": "enabled"
+    },
+    {
+      "url": "/tag/toddler-clock/",
+      "match_url": "/tag/toddler-clock/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/tag/madrugadas/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 162,
+      "status": "enabled"
+    },
+    {
+      "url": "/tag/toddler/",
+      "match_url": "/tag/toddler/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/blog/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 163,
+      "status": "enabled"
+    },
+    {
+      "url": "/tag/toddlers/",
+      "match_url": "/tag/toddlers/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/blog/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 164,
+      "status": "enabled"
+    },
+    {
+      "url": "/tag/transicion-de-siestas-2/",
+      "match_url": "/tag/transicion-de-siestas-2/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/category/siestas/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 165,
+      "status": "enabled"
+    },
+    {
+      "url": "/tag/transicion-de-siestas/",
+      "match_url": "/tag/transicion-de-siestas/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/category/siestas/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 166,
+      "status": "enabled"
+    },
+    {
+      "url": "/tag/vacaciones/",
+      "match_url": "/tag/vacaciones/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/tag/viajes/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 167,
+      "status": "enabled"
+    },
+    {
+      "url": "/tag/ventanas-de-sueno/",
+      "match_url": "/tag/ventanas-de-sueno/",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/tag/ventanas-de-vigilia/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 168,
+      "status": "enabled"
+    },
+    {
+      "url": "/wp-content/uploads/2021/03/terminos-y-condiciones-a-dormir-por-fin.pdf",
+      "match_url": "/wp-content/uploads/2021/03/terminos-y-condiciones-a-dormir-por-fin.pdf",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/terminos-y-condiciones/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 169,
+      "status": "enabled"
+    },
+    {
+      "url": "/wp-content/uploads/2023/07/TERMINOS-Y-CONDICIONES-CURSO-A-DORMIR-POR-FIN-ONLINE.pdf",
+      "match_url": "/wp-content/uploads/2023/07/TERMINOS-Y-CONDICIONES-CURSO-A-DORMIR-POR-FIN-ONLINE.pdf",
+      "match_data": {
+        "source": {
+          "flag_query": "pass",
+          "flag_case": true,
+          "flag_trailing": true,
+          "flag_regex": false
+        }
+      },
+      "action_code": 301,
+      "action_type": "url",
+      "action_data": {
+        "url": "/terminos-y-condiciones/"
+      },
+      "match_type": "url",
+      "title": "",
+      "group_id": 9301,
+      "position": 170,
+      "status": "enabled"
+    }
+  ]
+}

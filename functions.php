@@ -31,6 +31,7 @@ require_once get_theme_file_path('/inc/soluciones-curso.php');
 require_once get_theme_file_path('/inc/soluciones-admin.php');
 require_once get_theme_file_path('/inc/tienda.php');
 require_once get_theme_file_path('/inc/busqueda.php');
+require_once get_theme_file_path('/inc/redirecciones.php');
 require_once get_theme_file_path('/inc/paginas-privadas.php');
 require_once get_theme_file_path('/inc/sin-cache.php');
 require_once get_theme_file_path('/inc/administrador.php');
