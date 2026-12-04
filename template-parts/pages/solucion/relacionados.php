@@ -42,6 +42,8 @@ $id_titulo = wp_unique_id('solucion-relacionados-titulo-');
                         'titulo'         => $solucion['titulo'] ?? '',
                         'edad'           => $edad,
                         'boton'          => $solucion['boton'] ?? '',
+                        /* translators: %s: nombre de la solución */
+                        'boton_detalle'  => sprintf(__('sobre %s', 'angelitozzz'), (string) ($solucion['titulo'] ?? '')),
                     ]); ?>
                 </li>
             <?php endforeach; ?>

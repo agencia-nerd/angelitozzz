@@ -1,12 +1,16 @@
 import { initMenu } from './modules/menu.js';
 import { initHeaderScroll } from './modules/header-scroll.js';
-import { initTestimoniosSlider } from './modules/testimonios-slider.js';
-import { initCarruselTarjetas } from './modules/carrusel-tarjetas.js';
 
 initMenu();
 initHeaderScroll();
-initTestimoniosSlider();
-initCarruselTarjetas();
+
+if (document.querySelector('[data-testimonios-cinta]')) {
+    import('./modules/testimonios-slider.js').then(({ initTestimoniosSlider }) => initTestimoniosSlider()).catch(console.error);
+}
+
+if (document.querySelector('[data-carrusel-tarjetas]')) {
+    import('./modules/carrusel-tarjetas.js').then(({ initCarruselTarjetas }) => initCarruselTarjetas()).catch(console.error);
+}
 
 if (document.querySelector('.fondo-nubes')) {
     import('./modules/fondo-nubes.js').then(({ initFondoNubes }) => initFondoNubes()).catch(console.error);

@@ -69,6 +69,7 @@ $whatsapp = angelitozzz_whatsapp($regalo_enlace);
                 'alt_fallback'  => $titulo,
                 'loading'       => 'eager',
                 'fetchpriority' => 'high',
+                'sizes'         => '(min-width: 512px) 585px, 100vw',
             ]) ?>
         </div>
     </div>

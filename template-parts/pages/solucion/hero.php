@@ -137,6 +137,7 @@ if ($titular === '') {
                     'alt_fallback' => (string) ($contexto['titulo'] ?? ''),
                     'loading'      => 'eager',
                     'fetchpriority' => 'high',
+                    'sizes'        => '335px',
                     'fallback'     => $no_encontrada,
                 ]) ?>
             </div>

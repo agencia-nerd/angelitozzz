@@ -6,6 +6,7 @@
  * $args:
  * - enlace      (array campo link | string URL, requerido salvo con `modal` + `texto`)
  * - texto       (string, opcional: reemplaza el texto del enlace)
+ * - detalle     (string, opcional: texto solo para lectores de pantalla y buscadores, después del texto del enlace)
  * - variante    ('frambuesa' | 'verde' | 'secundario' | 'claro', por defecto 'frambuesa'; 'claro' va sobre fondos oscuros)
  * - flecha      (bool, por defecto true)
  * - desactivado (bool, por defecto false; también se activa si el enlace es '#' o está vacío)
@@ -19,6 +20,7 @@ defined('ABSPATH') || exit;
 
 $enlace      = $args['enlace'] ?? '';
 $texto       = trim((string) ($args['texto'] ?? ''));
+$detalle     = trim((string) ($args['detalle'] ?? ''));
 $variante    = $args['variante'] ?? 'frambuesa';
 $flecha      = (bool) ($args['flecha'] ?? true);
 $desactivado = (bool) ($args['desactivado'] ?? false);
@@ -82,6 +84,9 @@ $data  = $attrs !== '' ? angelitozzz_link_data($link) : null;
     <a<?= $attrs ?>>
 <?php endif; ?>
     <span><?= esc_html($texto) ?></span>
+    <?php if ($detalle !== '') : ?>
+        <span class="sr-only"><?= esc_html($detalle) ?></span>
+    <?php endif; ?>
     <?php if ($data && $data['blank']) : ?>
         <span class="sr-only">(<?= esc_html__('se abre en una pestaña nueva', 'angelitozzz') ?>)</span>
     <?php endif; ?>

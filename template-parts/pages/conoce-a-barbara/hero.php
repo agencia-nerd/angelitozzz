@@ -51,6 +51,7 @@ $deco = static fn(string $archivo): string => esc_url(get_theme_file_uri('assets
                     'alt_fallback'  => $titulo,
                     'loading'       => 'eager',
                     'fetchpriority' => 'high',
+                    'sizes'         => '(min-width: 512px) 460px, 100vw',
                 ]) ?>
             </div>
         </div>
