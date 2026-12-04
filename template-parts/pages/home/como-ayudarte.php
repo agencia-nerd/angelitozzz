@@ -30,8 +30,8 @@ if (count($items) <= 4) {
     $flecha_clases .= ' xl:hidden';
 }
 ?>
-<section class="relative overflow-hidden py-22 max-md:py-14" aria-labelledby="home-como-ayudarte-titulo">
-    <div class="relative mx-auto flex max-w-[485px] flex-col gap-[15px] px-4 text-center">
+<section data-aos="fade-up" class="relative overflow-hidden py-22 max-md:py-14" aria-labelledby="home-como-ayudarte-titulo">
+    <div  class="relative mx-auto flex max-w-[485px] flex-col gap-[15px] px-4 text-center">
         <img class="pointer-events-none absolute -top-5 right-[59px] w-[15px] max-md:right-4" src="<?= esc_url(get_theme_file_uri('assets/img/home/ayudarte-zzz.svg')) ?>" alt="" aria-hidden="true" width="15" height="16">
         <h2 id="home-como-ayudarte-titulo" class="text-h1 text-marca max-md:text-h3"><?= angelitozzz_highlight($titulo) ?></h2>
         <?php if ($bajada !== '') : ?>

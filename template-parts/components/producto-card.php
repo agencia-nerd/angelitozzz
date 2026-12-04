@@ -12,6 +12,7 @@
  * - descripcion    (string, opcional: se oculta si viene vacía; una línea en blanco separa párrafos)
  * - beneficios     (array de strings, opcional)
  * - boton          (array link, requerido)
+ * - boton_detalle  (string, opcional: texto oculto del botón, para que se entienda fuera de la tarjeta)
  * - loading        ('lazy' | 'eager', por defecto 'lazy')
  */
 
@@ -38,6 +39,7 @@ if ($titulo === '') {
                 'class'        => 'size-full object-cover',
                 'alt_fallback' => $titulo,
                 'loading'      => $loading,
+                'sizes'        => $loading === 'eager' ? '346px' : '',
                 'fallback'     => get_theme_file_uri('assets/img/ayudarte-imagen-not-found.webp'),
             ]) ?>
             <?php if ($etiqueta !== '') : ?>
@@ -74,6 +76,7 @@ if ($titulo === '') {
         <?php get_template_part('template-parts/components/boton', null, [
             'enlace'   => $boton,
             'variante' => 'frambuesa',
+            'detalle'  => (string) ($args['boton_detalle'] ?? ''),
         ]); ?>
     </div>
 </article>

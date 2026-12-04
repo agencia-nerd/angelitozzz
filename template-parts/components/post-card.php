@@ -4,6 +4,7 @@
  * Tarjeta de blog (componente Figma "Tarjeta de blog"). Toda la tarjeta es el enlace al artículo.
  *
  * $args:
+ * - principal (bool, por defecto false: primera tarjeta del listado; su imagen carga de inmediato y con prioridad)
  * - imagen    (array imagen | ID | URL, requerido; vacía = fondo de la marca)
  * - categoria (string, requerido: etiqueta de esquina)
  * - fecha     (string, requerido: "1 de marzo de 2024"; la tarjeta antepone "Publicado el")
@@ -25,6 +26,7 @@ $titulo    = (string) ($args['titulo'] ?? '');
 $resumen   = (string) ($args['resumen'] ?? '');
 $url       = (string) ($args['url'] ?? '');
 $numero    = (int) ($args['numero'] ?? 0);
+$principal = !empty($args['principal']);
 
 if ($titulo === '') {
     return;
@@ -41,8 +43,11 @@ $meta   = array_filter([$fecha !== '' ? sprintf(__('Publicado el %s', 'angelitoz
 <?php endif; ?>
     <div class="relative aspect-[5/3] w-full overflow-hidden">
         <?php $img_html = angelitozzz_image($imagen, [
-            'class'        => 'size-full object-cover',
-            'alt'          => '',
+            'class'         => 'size-full object-cover',
+            'alt'           => '',
+            'loading'       => $principal ? 'eager' : 'lazy',
+            'fetchpriority' => $principal ? 'high' : '',
+            'sizes'         => $principal ? '(min-width: 1280px) 321px, (min-width: 768px) 45vw, calc(100vw - 32px)' : '',
         ]); ?>
         <?php if ($img_html !== '') : ?>
             <?= $img_html ?>

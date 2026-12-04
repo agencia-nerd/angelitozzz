@@ -42,7 +42,7 @@ $blog_id  = (int) get_option('page_for_posts');
                 <<?= $lista ?> class="grid gap-7.5 md:grid-cols-2 xl:grid-cols-3" data-query-items>
                     <?php while (have_posts()) : the_post(); ?>
                         <?php $numero++; ?>
-                        <li><?php get_template_part('template-parts/components/post-card', null, angelitozzz_post_card_args(get_the_ID()) + ($numerado ? ['numero' => $numero] : [])); ?></li>
+                        <li><?php get_template_part('template-parts/components/post-card', null, angelitozzz_post_card_args(get_the_ID()) + ['principal' => $numero === 1] + ($numerado ? ['numero' => $numero] : [])); ?></li>
                     <?php endwhile; ?>
                 </<?= $lista ?>>
             <?php else : ?>

@@ -45,7 +45,7 @@ $separador      = $rosa ? 'border-[#e4ad9e]' : 'border-neutro';
     <?php endif; ?>
 
     <div class="mx-auto flex max-w-[1636px] flex-col items-center gap-[112px] max-md:gap-10">
-        <h2 id="<?= esc_attr($id_titulo) ?>" class="text-center text-h1 text-marca max-md:text-h3"><?= angelitozzz_highlight($titulo) ?></h2>
+        <h2 data-aos="fade-up" id="<?= esc_attr($id_titulo) ?>" class="text-center text-h1 text-marca max-md:text-h3"><?= angelitozzz_highlight($titulo) ?></h2>
 
         <div class="<?= esc_attr('flex w-full items-center gap-[188px] max-xl:gap-20 max-lg:flex-col max-lg:gap-12 ' . ($foto === '' ? 'justify-center' : 'justify-center lg:justify-between')) ?>">
             <?php if ($foto !== '') : ?>
@@ -60,7 +60,7 @@ $separador      = $rosa ? 'border-[#e4ad9e]' : 'border-neutro';
                 </div>
             <?php endif; ?>
 
-            <div class="flex w-full max-w-[774px] flex-col items-start gap-[35px]">
+            <div data-aos="fade-up" class="flex w-full max-w-[774px] flex-col items-start gap-[35px]">
                 <ul id="<?= esc_attr($id_lista) ?>" class="flex w-full flex-col gap-[35px]">
                     <?php foreach ($items as $i => $item) : ?>
                         <li class="<?= esc_attr('flex gap-[10px] border-b pb-[35px] text-cuerpo-s text-tinta ' . $separador) ?>" <?= $i >= $visibles ? 'data-ver-mas-extra' : '' ?>>

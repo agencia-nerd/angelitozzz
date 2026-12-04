@@ -1,7 +1,7 @@
 // Testimonios en cinta continua e infinita (template-parts/components/testimonios-slider.php).
 // Clona las tarjetas hasta cubrir la ventana, anima la pista por CSS (input.css, .testimonios-cinta)
 // y se pausa al pasar el mouse o con el botón. Con movimiento reducido queda la fila con scroll.
-import { sinMovimiento } from './slider-base.js';
+import { sinMovimiento } from './movimiento.js';
 
 const VELOCIDAD = 45; // px por segundo
 

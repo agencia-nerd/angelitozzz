@@ -27,7 +27,7 @@ $caja      = $fondo === 'rosa' ? 'bg-fondo' : 'bg-neutro';
 $id_titulo = wp_unique_id('solucion-beneficios-');
 ?>
 <section class="<?= esc_attr('px-4 py-22 max-md:py-14 ' . angelitozzz_solucion_fondo($fondo)) ?>" aria-labelledby="<?= esc_attr($id_titulo) ?>">
-    <div class="<?= esc_attr('mx-auto flex max-w-sitio flex-col items-center gap-[33px] rounded-[30px] p-[55px] text-center max-md:p-8 ' . $caja) ?>">
+    <div data-aos="fade-up" class="<?= esc_attr('mx-auto flex max-w-sitio flex-col items-center gap-[33px] rounded-[30px] p-[55px] text-center max-md:p-8 ' . $caja) ?>">
         <h2 id="<?= esc_attr($id_titulo) ?>" class="text-h1 text-marca max-md:text-h3"><?= angelitozzz_highlight($titulo) ?></h2>
         <?php if ($bajada !== '') : ?>
             <p class="text-cuerpo-s text-tinta"><?= angelitozzz_highlight($bajada) ?></p>

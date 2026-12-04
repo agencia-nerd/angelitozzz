@@ -22,7 +22,7 @@ if (!$items) {
 $id = wp_unique_id('solucion-etapas-');
 ?>
 <section class="<?= esc_attr('px-4 py-22 max-md:py-14 ' . angelitozzz_solucion_fondo((string) ($args['fondo'] ?? 'crema'))) ?>" aria-labelledby="<?= esc_attr($id) ?>-titulo">
-    <div class="mx-auto flex max-w-sitio flex-col items-center gap-[139px] max-lg:gap-20 max-md:gap-10">
+    <div data-aos="fade-up" class="mx-auto flex max-w-sitio flex-col items-center gap-[139px] max-lg:gap-20 max-md:gap-10">
         <h2 id="<?= esc_attr($id) ?>-titulo" class="text-center text-h2 text-marca max-md:text-h3"><?= angelitozzz_highlight($titulo) ?></h2>
 
         <ul class="grid w-full grid-cols-1 justify-items-center gap-14 md:grid-cols-2 lg:grid-cols-[repeat(3,314px)] lg:justify-between lg:gap-x-[81px] lg:gap-y-20">

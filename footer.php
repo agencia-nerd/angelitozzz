@@ -67,7 +67,7 @@ $aviso     = esc_html__('se abre en una pestaña nueva', 'angelitozzz');
                 <nav class="grid grid-cols-2 gap-x-6 gap-y-6 text-cuerpo-s lg:flex lg:gap-[192px]" aria-label="<?= esc_attr__('Pie de página', 'angelitozzz') ?>">
                     <?php
                     angelitozzz_menu('pie-navegacion', $menu_navegacion, [
-                        'clase' => 'col-span-2 grid grid-flow-col grid-rows-3 gap-x-6 gap-y-6 lg:gap-x-[192px] [&_a:hover]:text-marca [&_a]:whitespace-nowrap',
+                        'clase' => 'col-span-2 grid auto-cols-fr grid-flow-col grid-rows-3 gap-x-6 gap-y-6 lg:auto-cols-auto lg:gap-x-[192px] [&_a:hover]:text-marca [&_a]:whitespace-nowrap',
                     ]);
                     angelitozzz_menu('pie-legal', $menu_legal, [
                         'clase' => 'flex flex-col gap-6 [&_a:hover]:text-marca',

@@ -35,7 +35,7 @@ $deco      = static fn(string $archivo): string => get_theme_file_uri('assets/im
     <img class="pointer-events-none absolute right-[13.75%] top-[10.98%] h-[43px] w-[46px] max-lg:hidden" src="<?= esc_url($deco('pasos-destello-derecha.svg')) ?>" alt="" aria-hidden="true" width="46" height="43" loading="lazy">
     <img class="pointer-events-none absolute -bottom-px right-[-2.5%] h-[131px] w-[300px] max-md:h-[65px] max-md:w-[150px]" src="<?= esc_url($deco('pasos-nube.svg')) ?>" alt="" aria-hidden="true" width="300" height="131" loading="lazy">
 
-    <div class="relative mx-auto flex max-w-[1110px] flex-col items-center gap-5 text-center">
+    <div data-aos="fade-up" class="relative mx-auto flex max-w-[1110px] flex-col items-center gap-5 text-center">
         <?php if ($antetitulo !== '') : ?>
             <p class="text-eyebrow text-marca"><?= esc_html($antetitulo) ?></p>
         <?php endif; ?>

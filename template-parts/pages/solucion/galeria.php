@@ -53,13 +53,13 @@ $destello = static fn(string $nombre): string => get_theme_file_uri('assets/img/
     </div>
 
     <div class="relative mx-auto flex max-w-sitio flex-col items-center text-center">
-        <h2 id="<?= esc_attr($id) ?>-titulo" class="text-h1 text-marca max-md:text-h3"><?= angelitozzz_highlight($titulo) ?></h2>
+        <h2 data-aos="fade-up" id="<?= esc_attr($id) ?>-titulo" class="text-h1 text-marca max-md:text-h3"><?= angelitozzz_highlight($titulo) ?></h2>
         <?php if ($bajada !== '') : ?>
-            <p class="mt-4 max-w-[820px] text-cuerpo-s text-tinta"><?= angelitozzz_highlight($bajada) ?></p>
+            <p data-aos="fade-up" class="mt-4 max-w-[820px] text-cuerpo-s text-tinta"><?= angelitozzz_highlight($bajada) ?></p>
         <?php endif; ?>
 
         <?php if ($diapositivas) : ?>
-            <div class="mt-10 w-full max-w-[614px]" data-solucion-galeria>
+            <div  class="mt-10 w-full max-w-[614px]" data-solucion-galeria>
                 <div class="swiper overflow-hidden rounded-[10px]" aria-label="<?= esc_attr($titulo) ?>">
                     <ul class="swiper-wrapper">
                         <?php foreach ($diapositivas as $n => $diapositiva) : ?>

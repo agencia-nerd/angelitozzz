@@ -36,14 +36,14 @@ $img       = static fn(string $archivo): string => get_theme_file_uri('assets/im
                 <?php if ($corazon) : ?>
                     <img class="pointer-events-none absolute -left-[134px] -top-[120px] h-[228px] w-[238px] max-w-none rotate-[14.36deg] max-md:-left-10 max-md:-top-24 max-md:h-[150px] max-md:w-[156px]" src="<?= esc_url($img('iconos-corazon.svg')) ?>" alt="" aria-hidden="true" width="238" height="228" loading="lazy">
                 <?php endif; ?>
-                <h2 id="<?= esc_attr($id_titulo) ?>" class="relative text-h1 text-marca max-md:text-h3"><?= angelitozzz_highlight($titulo) ?></h2>
+                <h2 data-aos="fade-up" id="<?= esc_attr($id_titulo) ?>" class="relative text-h1 text-marca max-md:text-h3"><?= angelitozzz_highlight($titulo) ?></h2>
             </div>
             <?php if ($bajada !== '') : ?>
-                <p class="max-w-[760px] text-cuerpo-s text-tinta"><?= angelitozzz_highlight($bajada) ?></p>
+                <p data-aos="fade-up" class="max-w-[760px] text-cuerpo-s text-tinta"><?= angelitozzz_highlight($bajada) ?></p>
             <?php endif; ?>
         </div>
 
-        <ul class="flex w-full flex-wrap justify-center gap-x-[87px] gap-y-11 max-lg:gap-x-8">
+        <ul data-aos="fade-up" class="flex w-full flex-wrap justify-center gap-x-[87px] gap-y-11 max-lg:gap-x-8">
             <?php foreach ($items as $item) :
                 $icono       = in_array($item['icono'] ?? '', $iconos, true) ? $item['icono'] : 'reloj-de-arena';
                 $item_titulo = trim((string) ($item['titulo'] ?? ''));
