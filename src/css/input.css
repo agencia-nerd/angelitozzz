@@ -255,17 +255,6 @@
         background-position: center;
     }
 
-    /* Preguntas frecuentes: el check del diseño es el indicador (no cambia al abrir); decorativo, sin marcado. */
-    .faq-check::before {
-        content: "";
-        position: absolute;
-        left: 0;
-        top: calc(0.5lh - 6.5px);
-        width: 14px;
-        height: 13px;
-        background: url("../img/preguntas-check.svg") no-repeat center / contain;
-    }
-
     /* Lista con punto "•" dibujado por CSS (no forma parte del texto). */
     .lista-puntos > li::before {
         content: "•";

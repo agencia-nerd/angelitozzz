@@ -67,7 +67,7 @@
                             "name": "pregunta",
                             "aria-label": "",
                             "type": "text",
-                            "instructions": "Pregunta. Se muestra junto al check y abre o cierra su respuesta.",
+                            "instructions": "Pregunta. Al hacer clic en ella se abre o cierra su respuesta.",
                             "required": 1,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -210,5 +210,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1794161017
+    "modified": 1796355420
 }
