@@ -6,8 +6,14 @@ Avance del plan de cursos: LMS a medida en el plugin `angelitozzz-cursos`, con c
 
 ## Dónde vamos (actualizar al cerrar cada fase)
 
+**Al 2026-12-04 (clientas de la web anterior):** la clienta confirmó pasar solo a las clientas y dejar el historial de pedidos en un Excel. Hecho en el Local con `specs/migracion/` (`extraer.py` lee el backup como texto; `importar.php` simula y aplica, sin duplicar): 13 cuentas, 11 pedidos, 11 inscripciones de Recién Nacidos Go con su vencimiento y 51 lecciones completadas. Sin contraseñas: cada clienta crea la suya en "Recuperar contraseña". El Excel (822 pedidos) y el JSON llevan datos personales y están fuera del repo. **Lo que sigue, al publicar:**
+- si entró algún pedido en la web actual después del backup del 2026-12-04 a las 10:00, sacar otro y repetir `extraer.py` e `importar.php`;
+- Fluent SMTP está en simulación en el Local: en producción, desactivarla y volver a conectar Gmail (`info@angelitozzz.com`);
+- cargar las claves reales de Openpay y su webhook, y hacer una compra de prueba;
+- corregir en producción los datos de prueba de la lista de abajo. El PDF de Recién Nacidos Go ya no va.
+
 **Al 2026-12-03 (SEO):** hecho en el Local con wp-seo y Yoast (`specs/seo/palabras-clave.md`: 12 páginas y 92 artículos, aprobados y aplicados). Títulos, descripciones, frases clave, H1 de Inicio y Conoce a Bárbara, datos estructurados y canonical sin recargar. El plugin 0.21.4 ya no muestra el usuario con el que se entra al admin. Los textos y ajustes viven en la base y viajan con All-in-One. En `main`: tema PR #143 y plugin PR #40. **Lo que sigue:**
-- **Primero:** plan para pasar las 11 alumnas con acceso vigente y los 820 pedidos, sin lo malicioso (bloque "Antes de pisar la base con All-in-One"). Los datos salen del backup `angelitozzz.com-20261203-172907-953.wpress`: se lee como texto y no se importa. No está en el repo: copiarlo a la PC donde se siga.
+- **Hecho (2026-12-04):** pasar a las alumnas con acceso vigente (bloque de arriba).
 - **Contenido de prueba por cambiar** (revisado en el Local, 2026-12-03): WhatsApp `51999999999` (contacto y coach), redes con enlaces genéricos, formularios que llegan al correo de la agencia, botón "Síguenos" con `#`, enlaces de Mundo de prueba en 4 cursos, "7 días de prueba" en Angelita Pro, textos legales, 1 lección sin video y 2 lecciones con el mismo video (`vimeo.com/1251500671`).
 - **Web actual hackeada, limpiada el 2026-12-03.** Pendiente:
     - la clienta cambia las contraseñas de cPanel, WordPress y correo, y las claves de pago; después, las de FTP, SMTP y base de datos, y `wp config shuffle-salts`;
