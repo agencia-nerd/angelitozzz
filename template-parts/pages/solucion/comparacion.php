@@ -27,7 +27,7 @@ if ($titulo_izquierda === '' && $titulo_derecha === '') {
 $id_titulo = wp_unique_id('solucion-comparacion-titulo-');
 ?>
 <section class="<?= esc_attr('px-4 py-[85px] max-md:py-14 ' . angelitozzz_solucion_fondo((string) ($args['fondo'] ?? 'blanco'))) ?>" aria-labelledby="<?= esc_attr($id_titulo) ?>">
-    <div class="mx-auto flex max-w-[1272px] items-center justify-center gap-[110px] bg-fondo p-14 max-lg:flex-col max-lg:items-stretch max-lg:gap-10 max-md:px-6 max-md:py-10">
+    <div data-aos="fade-up" class="mx-auto flex max-w-[1272px] items-center justify-center gap-[110px] bg-fondo p-14 max-lg:flex-col max-lg:items-stretch max-lg:gap-10 max-md:px-6 max-md:py-10">
         <div class="flex w-[470px] flex-col gap-[23px] max-lg:w-full">
             <h2 id="<?= esc_attr($id_titulo) ?>" class="text-h3 text-marca max-md:text-h4"><?= angelitozzz_highlight($titulo_izquierda) ?></h2>
             <?php if ($vinetas) : ?>

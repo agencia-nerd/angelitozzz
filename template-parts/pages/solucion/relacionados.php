@@ -20,7 +20,7 @@ if (!$soluciones) {
 $id_titulo = wp_unique_id('solucion-relacionados-titulo-');
 ?>
 <section class="fondo-lunas-rosa bg-fondo-rosa px-4 py-22 max-md:py-14" aria-labelledby="<?= esc_attr($id_titulo) ?>">
-    <div class="mx-auto flex max-w-[1106px] flex-col gap-[47px] max-md:gap-10">
+    <div data-aos="fade-up" class="mx-auto flex max-w-[1106px] flex-col gap-[47px] max-md:gap-10">
         <div class="flex flex-col gap-5">
             <h2 id="<?= esc_attr($id_titulo) ?>" class="text-h1 text-marca max-md:text-h3"><?= esc_html__('También podría interesarte...', 'angelitozzz') ?></h2>
             <p class="text-cuerpo text-tinta"><?= esc_html__('Descubre otros cursos diseñados para acompañarte en diferentes etapas del desarrollo del sueño de tu bebé.', 'angelitozzz') ?></p>

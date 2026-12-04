@@ -22,7 +22,7 @@ $imagen = $hero['imagen'] ?? null;
 $h1_eyebrow = trim($eyebrow) !== '';
 $tag_titulo = $h1_eyebrow ? 'p' : 'h1';
 ?>
-<section class="relative overflow-hidden bg-neutro lg:flex lg:items-center" aria-labelledby="home-hero-titulo">
+<section class="relative overflow-hidden bg-neutro lg:flex lg:items-center min-[1025px]:min-h-[calc(100vh-151px-var(--wp-admin--admin-bar--height,0px))]" aria-labelledby="home-hero-titulo">
     <img class="pointer-events-none absolute left-0 top-0 w-[120px] lg:w-[240px]" src="<?= esc_url(get_theme_file_uri('assets/img/home/hero-colgante.svg')) ?>" alt="" aria-hidden="true" width="240" height="280">
 
     <div class="relative flex flex-1 flex-col gap-8 px-4 pb-14 pt-36 lg:py-16 lg:pl-[9.375%] lg:pr-[72px]">
@@ -53,9 +53,9 @@ $tag_titulo = $h1_eyebrow ? 'p' : 'h1';
         </div>
     </div>
 
-    <div class="relative aspect-[3/2] w-full shrink-0 lg:w-[49%]">
+    <div class="relative aspect-[3/2] w-full shrink-0 lg:w-[49%] min-[1025px]:aspect-auto min-[1025px]:self-stretch">
         <?= angelitozzz_image($imagen, [
-            'class'         => 'size-full object-cover',
+            'class'         => 'size-full object-cover min-[1025px]:absolute min-[1025px]:inset-0',
             'alt_fallback'  => trim(preg_replace('/\s+/', ' ', $titulo)),
             'loading'       => 'eager',
             'fetchpriority' => 'high',

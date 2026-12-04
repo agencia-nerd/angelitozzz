@@ -24,7 +24,7 @@ if ($titulo === '') {
 $id_titulo = wp_unique_id('solucion-experiencia-titulo-');
 ?>
 <section class="<?= esc_attr('px-4 py-[104px] max-md:py-14 ' . angelitozzz_solucion_fondo((string) ($args['fondo'] ?? 'rosa'))) ?>" aria-labelledby="<?= esc_attr($id_titulo) ?>">
-    <div class="mx-auto flex max-w-[1110px] flex-col items-center text-center">
+    <div data-aos="fade-up" class="mx-auto flex max-w-[1110px] flex-col items-center text-center">
         <h2 id="<?= esc_attr($id_titulo) ?>" class="text-h1 text-marca max-md:text-h3"><?= angelitozzz_highlight($titulo) ?></h2>
 
         <?php if ($texto !== '') : ?>
