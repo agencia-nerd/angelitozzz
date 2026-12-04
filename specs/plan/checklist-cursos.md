@@ -18,7 +18,7 @@ Avance del plan de cursos: LMS a medida en el plugin `angelitozzz-cursos`, con c
 - **Web actual hackeada, limpiada el 2026-12-03.** Pendiente:
     - la clienta cambia las contraseñas de cPanel, WordPress y correo, y las claves de pago; después, las de FTP, SMTP y base de datos, y `wp config shuffle-salts`;
     - repetir el 5 o 6 de diciembre, en el servidor: `grep -rlE "pixelstaiman|patchstackk" . --include=*.php --include=*.js`;
-    - confirmar que el admin `carlos-nerd` (creado el 2026-12-03 a las 03:16) es de la agencia;
+    - el admin `carlos-nerd` es de la agencia (confirmado, 2026-12-04);
     - no reactivar PixelYourSite sin actualizarlo; confirmar un cobro real de Openpay y borrar el producto "Prueba de pago" (ID 9764);
     - descargar y borrar `~/cuarentena` del servidor al publicar el sitio nuevo.
 
