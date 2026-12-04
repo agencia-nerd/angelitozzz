@@ -39,14 +39,7 @@ if ($titulo === '' && !$preguntas) {
 
     <?php if ($preguntas) : ?>
         <?php
-        angelitozzz_accordion_start('preguntas-frecuentes', [
-            'icon'          => 'none',
-            'class'         => 'flex w-full max-w-[774px] flex-col gap-4 py-5',
-            'item_class'    => 'relative pb-[54px] max-md:pb-6 after:absolute after:bottom-0 after:left-[26px] after:right-0 after:border-b after:border-neutro max-md:after:left-6',
-            'summary_class' => 'max-md:items-start',
-            'title_class'   => 'faq-check relative pl-6 text-cuerpo-l text-tinta',
-            'panel_class'   => 'pt-[54px] text-cuerpo-s text-tinta max-md:pt-6',
-        ]);
+        angelitozzz_accordion_start('preguntas-frecuentes', angelitozzz_preguntas_diseno());
 
         foreach ($visibles as $i => $fila) {
             $pintar($fila, $i === 0);
