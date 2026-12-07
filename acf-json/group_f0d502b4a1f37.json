@@ -587,12 +587,33 @@
                     "append": ""
                 },
                 {
+                    "key": "field_b0259a142569a",
+                    "label": "Whatsapp número",
+                    "name": "whatsapp_numero",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "Solo en Venta por WhatsApp: número de WhatsApp al que lleva el botón de compra, con código de país y sin espacios (p. ej. 51987654321). Vacío: el de Ajustes del sitio → Contacto → WhatsApp.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "allow_in_bindings": 0,
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
                     "key": "field_18d5130c7aeb0",
                     "label": "Whatsapp mensaje",
                     "name": "whatsapp_mensaje",
                     "aria-label": "",
                     "type": "text",
-                    "instructions": "Solo en Venta por WhatsApp: mensaje con el que se abre WhatsApp al pulsar el botón de compra. Vacío: \"Hola, quiero adquirir [nombre de la solución]\". El número es el de Ajustes del sitio → Contacto → WhatsApp.",
+                    "instructions": "Solo en Venta por WhatsApp: mensaje con el que se abre WhatsApp al pulsar el botón de compra. Vacío: \"Hola, quiero adquirir [nombre de la solución]\".",
                     "required": 0,
                     "conditional_logic": 0,
                     "wrapper": {
@@ -2503,5 +2524,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1796108019
+    "modified": 1796657403
 }

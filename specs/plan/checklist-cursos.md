@@ -7,7 +7,14 @@ Avance del plan de cursos: LMS a medida en el plugin `angelitozzz-cursos`, con c
 ## Dónde vamos (actualizar al cerrar cada fase)
 
 **Al 2026-12-04 (clientas de la web anterior):** la clienta confirmó pasar solo a las clientas y dejar el historial de pedidos en un Excel. Hecho en el Local con `specs/migracion/` (`extraer.py` lee el backup como texto; `importar.php` simula y aplica, sin duplicar): 13 cuentas, 11 pedidos, 11 inscripciones de Recién Nacidos Go con su vencimiento y 51 lecciones completadas. Sin contraseñas: cada clienta crea la suya en "Recuperar contraseña". El Excel (822 pedidos) y el JSON llevan datos personales y están fuera del repo. **Lo que sigue, al publicar:**
-- si entró algún pedido en la web actual después del backup del 2026-12-04 a las 10:00, sacar otro y repetir `extraer.py` e `importar.php`;
+- **Backup del 2026-12-07 revisado** (comparado con el del 12-04, sin importarlo):
+    - los archivos son iguales, salvo los logs de WooCommerce;
+    - `pixelstaiman` y `patchstackk` no aparecen ni en los archivos ni en la base;
+    - no hay pedidos ni clientas nuevas;
+    - Hadar completó 3 lecciones (`clientas-20261207.json`: `importar.php` simula `lecciones: 3`, falta `aplicar`);
+    - las 19 cuentas nuevas y los 19 contactos de Flamingo son spam.
+- **Retención de WooCommerce en la web actual:** borra las cuentas inactivas y anonimiza los pedidos completados a los 4 meses. Así se borró la cuenta de Charlotte Tournier el 12-05 y se anonimizaron sus pedidos 8814 y 8821. Las dos están en el Local desde el JSON del 12-04, e `importar.php` no borra. En el Local la retención está apagada (revisado el 2026-12-07): no prenderla, o borraría las cuentas migradas.
+- All-in-One se reinstaló en el servidor para el backup del 12-07: quitarlo de nuevo, con su backup;
 - Fluent SMTP está en simulación en el Local: en producción, desactivarla y volver a conectar Gmail (`info@angelitozzz.com`);
 - cargar las claves reales de Openpay y su webhook, y hacer una compra de prueba;
 - corregir en producción los datos de prueba de la lista de abajo. El PDF de Recién Nacidos Go ya no va.
