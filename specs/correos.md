@@ -178,6 +178,7 @@ Tomadas (usuario, 2026-11-30):
 - **Bienvenida:** opción (a). Bárbara edita el asunto, el encabezado y un texto adicional desde WooCommerce → Ajustes → Correos, iguales para todos los cursos. Los 3 pasos de "Cómo empezar" son genéricos (sin "Tu Plan de Sueño").
 - **Angelita Pro:** la renovación es manual. El aviso de 7 días antes usa el diseño de "Acceso por vencer" con el botón "Renovar"; el aviso cuando ya venció ("Tu acceso venció", hasta 3 días después) usa la misma caja.
 - **Boleta, fila del celular:** igual que las demás filas (sin fondo rosa ni negrita).
+- **Reembolso por 7 días de prueba (2026-12-07, plugin 0.22.0, sin Figma):** dos correos nuevos del plugin con la caja común, "Recibimos tu solicitud de reembolso de {curso}" (alumna) y "Solicitud de reembolso: {curso} (pedido #{pedido})" (equipo, destinatario en WooCommerce → Ajustes → Correos). La devolución la avisa el correo "Pedido reembolsado" de Woo. Los correos de vencimiento ya no llevan "Tienes 7 días de garantía desde la compra…": la garantía ahora es de cada curso (`cursos-datos.md` → `reembolsos`).
 
 - **Curso completado:** para todo curso con lecciones, sea del tipo que sea (todo genérico); un curso sin lecciones no lo manda.
 - **Acceso por vencer:** genérico. Todo curso con fecha de vencimiento avisa 7 días antes. Si el curso se puede renovar, el botón es "Renovar" y también se avisa al vencer; si no, el botón es "Ir a mi curso", con la tarjeta de Mundo, y solo se avisa antes.
@@ -237,7 +238,7 @@ Verificación (2026-12-01, en el Local):
 - **Origen:** los 10 frames de `figma:correos` (nodos en la tabla "Checklist", arriba)
 - **Destino:** `woocommerce/emails/customer-completed-order.php`, `woocommerce/emails/customer-new-account.php`, `woocommerce/emails/customer-processing-order.php`, `woocommerce/emails/email-addresses.php`, `woocommerce/emails/email-footer.php`, `woocommerce/emails/email-header.php`, `woocommerce/emails/email-order-details.php`, `inc/correos.php`, `inc/woocommerce/correos.php`, `template-parts/correos/boleta-intro.php`, `template-parts/correos/contacto.php`, `template-parts/correos/newsletter.php`
 - **Skill:** wp-woocommerce
-- **Comportamiento:** lo describen "Estructura común", cada correo (1 a 10) y "Cómo quedó", arriba. Los 8 correos del plugin viven en `angelitozzz-cursos` (`includes/correos.php`, `includes/correos/`, `templates/emails/`); el tema les da la caja con `woocommerce_email_styles`.
+- **Comportamiento:** lo describen "Estructura común", cada correo (1 a 10) y "Cómo quedó", arriba. Los 8 correos del plugin (10 desde la 0.22.0, con los dos del reembolso) viven en `angelitozzz-cursos` (`includes/correos.php`, `includes/correos/`, `templates/emails/`); el tema les da la caja con `woocommerce_email_styles`.
 - **Estado:** aplicado
 
 **Campos ACF**

@@ -111,3 +111,22 @@ function angelitozzz_solucion_titular(int $post_id): string
     $titular = trim((string) ((get_field('solucion_hero', $post_id) ?: [])['titular'] ?? ''));
     return $titular !== '' ? $titular : angelitozzz_solucion_nombre($post_id);
 }
+
+/**
+ * Nota bajo los botones de compra del hero (specs/solucion.md → hero): el texto de "7 días de prueba" del primer curso
+ * de la landing que lo tenga encendido en el constructor (angelitozzz_cursos_datos_curso() → prueba, plugin 0.22.0).
+ * Venta por WhatsApp, sin plugin o sin ningún curso con prueba: vacío.
+ */
+function angelitozzz_solucion_nota_prueba(int $post_id): string
+{
+    if (!function_exists('angelitozzz_cursos_datos_curso') || !function_exists('angelitozzz_solucion_cursos')) {
+        return '';
+    }
+    foreach (angelitozzz_solucion_cursos($post_id) as $curso_id) {
+        $prueba = trim((string) (angelitozzz_cursos_datos_curso((int) $curso_id)['prueba'] ?? ''));
+        if ($prueba !== '') {
+            return $prueba;
+        }
+    }
+    return '';
+}

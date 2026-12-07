@@ -61,7 +61,7 @@ export function initConstructorBasico() {
 
     const sincronizarAvisos = () => {
         const esSuscripcion = el.tipo?.value === 'suscripcion';
-        ['mes_mundo', 'con_activacion', 'con_preambulo'].forEach((nombre) => {
+        ['con_prueba', 'mes_mundo', 'con_activacion', 'con_preambulo'].forEach((nombre) => {
             form.querySelector(`[data-panel="${nombre}"]`)?.classList.toggle('hidden', !el[nombre]?.checked);
         });
         aviso('ilimitado', esSuscripcion && el.duracion?.value === '0');
@@ -71,7 +71,7 @@ export function initConstructorBasico() {
     };
     const BOTON_CAMPOS = Object.keys(BOTONES).flatMap((p) => [`${p}_boton`, `${p}_enlace`]);
     const BOTON_SELECTS = Object.keys(BOTONES).map((p) => `${p}_destino`);
-    ['tipo', 'duracion', 'mes_mundo', 'con_activacion', 'con_preambulo', ...BOTON_SELECTS].forEach((nombre) => el[nombre]?.addEventListener('change', sincronizarAvisos));
+    ['tipo', 'duracion', 'con_prueba', 'mes_mundo', 'con_activacion', 'con_preambulo', ...BOTON_SELECTS].forEach((nombre) => el[nombre]?.addEventListener('change', sincronizarAvisos));
     ['preambulo_titulo', ...BOTON_CAMPOS].forEach((nombre) => el[nombre]?.addEventListener('input', sincronizarAvisos));
     sincronizarAvisos();
 
@@ -379,6 +379,9 @@ export function initConstructorBasico() {
         precio: form.elements.precio.value,
         precio_lanzamiento: form.elements.precio_lanzamiento.value,
         duracion: form.elements.duracion.value,
+        // 7 días de prueba (plugin 0.22.0): el texto se envía también apagado, como lo de la primera lección.
+        con_prueba: Boolean(form.elements.con_prueba?.checked),
+        prueba_texto: form.elements.prueba_texto?.value ?? '',
         mes_mundo: form.elements.mes_mundo.checked,
         mundo: {
             titulo: form.elements.mundo_titulo?.value ?? '',

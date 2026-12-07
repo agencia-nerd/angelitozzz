@@ -114,6 +114,10 @@ if (document.querySelector('[data-video-leccion]')) {
     import('./modules/video-leccion.js').then(({ initVideoLeccion }) => initVideoLeccion()).catch(console.error);
 }
 
+if (document.querySelector('[data-admin-reembolsos]')) {
+    import('./modules/admin-reembolsos.js').then(({ initAdminReembolsos }) => initAdminReembolsos()).catch(console.error);
+}
+
 if (document.querySelector('[data-admin-cursos]')) {
     import('./modules/admin-cursos.js').then(({ initAdminCursos }) => initAdminCursos()).catch(console.error);
 }

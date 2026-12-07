@@ -8,10 +8,10 @@
  * beige encima (decorativa). Móvil: una columna, la tarjeta bajo el texto y sin la foto de fondo.
  *
  * $args: campos de solucion_hero (etiqueta, etiqueta_icono, titular, subtitulo, descripcion, datos, imagen, boton,
- * nota, regalo, whatsapp, whatsapp_texto) + contexto (precio, a_la_venta, modal_compra…). El enlace de WhatsApp se
+ * nota (el texto de "7 días de prueba" del curso: angelitozzz_solucion_nota_prueba()), regalo, whatsapp, whatsapp_texto) + contexto (precio, a_la_venta, modal_compra…). El enlace de WhatsApp se
  * arma con el número de Ajustes del sitio (angelitozzz_whatsapp); sin número no se muestra.
  * Sin ningún curso a la venta (contexto a_la_venta = false): botón "Próximamente" desactivado, sin precio, sin
- * "Regalar este curso", sin el enlace de canje y sin cupón; la nota del cliente se mantiene.
+ * "Regalar este curso", sin el enlace de canje y sin cupón; la nota de la prueba se mantiene.
  * Venta por WhatsApp (contexto enlace_compra): el botón de compra es ese enlace, sin regalo, canje ni cupón.
  */
 

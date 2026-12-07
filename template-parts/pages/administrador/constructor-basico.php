@@ -58,6 +58,29 @@ $campo_html = static function (string $nombre, string $texto, string $control, s
     </div>
     <?php
 };
+
+// Interruptor (role="switch") con su ayuda y su zona de avisos: el input real queda accesible. Lo usan "7 días de
+// prueba" y "Lo que incluye la primera lección".
+$interruptor_html = static function (string $nombre, string $texto, bool $activo, string $texto_ayuda, string $avisos) use ($ayuda): void {
+    $id = 'constructor-' . str_replace('_', '-', $nombre);
+    ?>
+    <div class="flex flex-col gap-2">
+        <label class="flex cursor-pointer items-center gap-4 self-start" for="<?= esc_attr($id) ?>">
+            <span class="relative inline-flex shrink-0">
+                <input class="peer sr-only" id="<?= esc_attr($id) ?>" name="<?= esc_attr($nombre) ?>" type="checkbox" role="switch" value="1" aria-describedby="<?= esc_attr($id . '-ayuda ' . $id . '-aviso') ?>"<?= checked($activo, true, false) ?>>
+                <span class="h-7 w-12 rounded-full bg-neutro transition-colors peer-checked:bg-marca peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-marca motion-reduce:transition-none" aria-hidden="true"></span>
+                <span class="absolute left-1 top-1 size-5 rounded-full bg-blanco shadow transition-transform peer-checked:translate-x-5 motion-reduce:transition-none" aria-hidden="true"></span>
+            </span>
+            <span class="text-cuerpo text-tinta"><?= esc_html($texto) ?></span>
+        </label>
+        <p id="<?= esc_attr($id . '-ayuda') ?>" class="<?= esc_attr($ayuda) ?>"><?= esc_html($texto_ayuda) ?></p>
+        <div id="<?= esc_attr($id . '-aviso') ?>" role="status"><?= $avisos // Armado con $aviso_html (escapado). ?></div>
+    </div>
+    <?php
+};
+
+// Recuadro de los campos de un interruptor encendido.
+$panel = 'flex flex-col gap-6 rounded-[16px] border border-neutro/60 p-6 max-md:p-4';
 ?>
 <form class="flex flex-col gap-[30px] max-md:gap-6" novalidate
     data-constructor-basico
@@ -158,29 +181,30 @@ $campo_html = static function (string $nombre, string $texto, string $control, s
             esc_attr($select),
             $opciones
         )));
+
+        // 7 días de prueba (plugin 0.22.0): con el interruptor encendido, la landing muestra el texto bajo los botones de
+        // compra y la alumna puede solicitar el reembolso de su primera compra desde "Mis cursos" durante 7 días.
+        $con_prueba = !empty($curso['con_prueba']);
+        $interruptor_html('con_prueba', __('7 días de prueba', 'angelitozzz'), $con_prueba,
+            __('La alumna puede solicitar el reembolso desde "Mis cursos" durante 7 días después de pagar. Te llega un correo y lo apruebas en el escritorio.', 'angelitozzz'),
+            ''
+        );
         ?>
+        <div class="<?= esc_attr($panel . ($con_prueba ? '' : ' hidden')) ?>" data-panel="con_prueba">
+            <?php
+            $campo_html('prueba_texto', __('Texto en la página del curso', 'angelitozzz'), sprintf(
+                '<input class="%1$s" id="constructor-prueba-texto" name="prueba_texto" type="text" maxlength="120" autocomplete="off" value="%2$s" placeholder="%3$s" aria-describedby="constructor-prueba-texto-ayuda constructor-prueba-texto-error">',
+                esc_attr($campo),
+                esc_attr((string) ($curso['prueba_texto'] ?? '')),
+                esc_attr__('7 días de prueba completa', 'angelitozzz')
+            ), __('Va debajo de los botones de compra. Vacío: "7 días de prueba completa".', 'angelitozzz'));
+            ?>
+        </div>
     </section>
 
     <?php
-    // "Lo que incluye la primera lección": tres interruptores independientes entre sí y de Suscripción. Al apagar uno,
-    // sus campos se ocultan sin borrarse (se guardan igual). Interruptor (role="switch"): el input real queda accesible.
-    $interruptor_html = static function (string $nombre, string $texto, bool $activo, string $texto_ayuda, string $avisos) use ($ayuda): void {
-        $id = 'constructor-' . str_replace('_', '-', $nombre);
-        ?>
-        <div class="flex flex-col gap-2">
-            <label class="flex cursor-pointer items-center gap-4 self-start" for="<?= esc_attr($id) ?>">
-                <span class="relative inline-flex shrink-0">
-                    <input class="peer sr-only" id="<?= esc_attr($id) ?>" name="<?= esc_attr($nombre) ?>" type="checkbox" role="switch" value="1" aria-describedby="<?= esc_attr($id . '-ayuda ' . $id . '-aviso') ?>"<?= checked($activo, true, false) ?>>
-                    <span class="h-7 w-12 rounded-full bg-neutro transition-colors peer-checked:bg-marca peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-marca motion-reduce:transition-none" aria-hidden="true"></span>
-                    <span class="absolute left-1 top-1 size-5 rounded-full bg-blanco shadow transition-transform peer-checked:translate-x-5 motion-reduce:transition-none" aria-hidden="true"></span>
-                </span>
-                <span class="text-cuerpo text-tinta"><?= esc_html($texto) ?></span>
-            </label>
-            <p id="<?= esc_attr($id . '-ayuda') ?>" class="<?= esc_attr($ayuda) ?>"><?= esc_html($texto_ayuda) ?></p>
-            <div id="<?= esc_attr($id . '-aviso') ?>" role="status"><?= $avisos // Armado con $aviso_html (escapado). ?></div>
-        </div>
-        <?php
-    };
+    // "Lo que incluye la primera lección": tres interruptores independientes entre sí y de Suscripción ($interruptor_html,
+    // arriba). Al apagar uno, sus campos se ocultan sin borrarse (se guardan igual).
 
     // Pasos del preámbulo: se ordenan arrastrando el asa, como en el paso Contenido; Subir/Bajar quedan para el
     // teclado (se ven al recibir el foco) y para el celular (constructor-basico.js). El servidor guarda hasta 6.
@@ -202,7 +226,6 @@ $campo_html = static function (string $nombre, string $texto, string $control, s
         </li>
         <?php
     };
-    $panel = 'flex flex-col gap-6 rounded-[16px] border border-neutro/60 p-6 max-md:p-4';
 
     // Botón de un bloque (plugin 0.18.0): texto, "Lleva a" (un enlace o uno de los WhatsApp de Ajustes del sitio) y,
     // según lo elegido, el enlace o el mensaje de WhatsApp. constructor-basico.js muestra el campo que toca (el otro

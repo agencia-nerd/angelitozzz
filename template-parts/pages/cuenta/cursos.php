@@ -23,6 +23,8 @@ $pagina  = min($pagina, $paginas);
 $visibles = array_slice($cursos, ($pagina - 1) * $por_pagina, $por_pagina);
 
 $base = angelitozzz_cursos_url_pagina('cuenta', 'cursos');
+// Resultado de "Solicitar reembolso" (mensaje de un solo uso del plugin).
+$mensaje = function_exists('angelitozzz_cursos_mensaje') ? angelitozzz_cursos_mensaje() : null;
 $url  = static fn(string $id): string => add_query_arg('pestana', $id, $base);
 
 $pestanas = [
@@ -33,6 +35,14 @@ $pestanas = [
 ?>
 <section class="flex max-w-[1105px] flex-col gap-[50px] max-md:gap-8" aria-labelledby="cuenta-cursos-titulo">
     <h2 id="cuenta-cursos-titulo" class="sr-only"><?= esc_html__('Mis cursos', 'angelitozzz') ?></h2>
+
+    <?php if (!empty($mensaje['texto'])) {
+        get_template_part('template-parts/components/aviso-formulario', null, [
+            'texto' => (string) $mensaje['texto'],
+            'tipo'  => ($mensaje['tipo'] ?? '') === 'error' ? 'error' : 'aviso',
+            'id'    => 'cuenta-cursos-mensaje',
+        ]);
+    } ?>
 
     <?php get_template_part('template-parts/components/cuenta-pestanas', null, [
         'pestanas' => $pestanas,

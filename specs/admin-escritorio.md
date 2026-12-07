@@ -48,6 +48,7 @@
         - el nombre del curso enlaza a su edición (propuesta; en el diseño no es enlace);
         - ordenada por nombre.
     - **Sin cursos** (propuesta): "Aún no tienes cursos" y el enlace a crear uno.
+    - **"Reembolsos por aprobar"** (plugin 0.22.0, propuesta sin Figma, 2026-12-07): arriba de "Resumen", solo si hay solicitudes pendientes y quien mira tiene además `manage_woocommerce` (`angelitozzz_cursos_reembolsos_pendientes()`, `cursos-datos.md` → `reembolsos`). `h2`, una línea de ayuda y una tabla con el estilo de "Cursos": "Alumna y curso" (nombre, correo, curso · monto, "Ver pedido #N"), "Fechas" (pagó y solicitó), "Motivo" ("Sin motivo" si no lo escribió) y los botones "Aprobar reembolso" y "Descartar" (secundario). Cada uno pide confirmación y llama a la API del plugin (`src/js/modules/admin-reembolsos.js`); al terminar, la fila se quita y el aviso se anuncia. Un error (por ejemplo, Openpay no devolvió) se muestra arriba de la tabla y la fila se queda.
     - **Datos:** de `angelitozzz_cursos_admin_resumen()` y `angelitozzz_cursos_admin_lista( [ 'estado' => 'publicados', 'orden' => 'titulo' ] )` (`cursos-datos.md` → `funciones-publicas`). "Estudiantes inscritos" son las alumnas con acceso hoy (o encadenado para más adelante).
     - **Móvil (propuesta):** menú arriba como en la cuenta, "Crear nuevo curso" a todo el ancho, tarjetas de resumen en una columna y la tabla pasa a tarjetas, sin scroll horizontal.
 - **Indicaciones del diseño:**

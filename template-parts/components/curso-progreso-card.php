@@ -5,11 +5,13 @@
  * vertical). Recibe los datos que da el plugin (angelitozzz_cursos_de_usuaria()), ya calculados para
  * la usuaria de la sesión. El pie cambia con el avance: 0 % "Empezar curso", en progreso
  * "Continuar curso", 100 % la etiqueta "Completado" y "Volver a ver". Si el plugin trae `renovar_url`
- * (un curso de suscripción por vencer, F6), se suma la fecha de vencimiento y el botón "Renovar".
+ * (un curso de suscripción por vencer, F6), se suma la fecha de vencimiento y el botón "Renovar". Si trae `reembolso`
+ * (curso con 7 días de prueba, primera compra, plugin 0.22.0): con estado `disponible`, el enlace "Solicitar reembolso"
+ * que abre su modal (modals/solicitar-reembolso.php); con `solicitado`, el texto "Solicitud de reembolso enviada".
  *
  * $args:
  * - datos     (array, requerido: titulo, extracto, imagen_id, url, porcentaje, completadas, total;
- *              opcionales vence y renovar_url)
+ *              opcionales vence, renovar_url y reembolso)
  * - variante  ('horizontal' | 'vertical', por defecto 'vertical')
  * - lecciones (bool: "N de M lecciones"; por defecto true en vertical y false en horizontal)
  * - nivel     ('h2' | 'h3', por defecto 'h3': título de la tarjeta)
@@ -31,6 +33,8 @@ $hechas     = (int) ($datos['completadas'] ?? 0);
 $total      = (int) ($datos['total'] ?? 0);
 $renovar    = (string) ($datos['renovar_url'] ?? '');
 $vence      = (string) ($datos['vence'] ?? '');
+$reembolso  = is_array($datos['reembolso'] ?? null) ? $datos['reembolso'] : [];
+$curso_id   = (int) ($datos['curso_id'] ?? 0);
 
 if ($titulo === '') {
     return;
@@ -40,6 +44,10 @@ if ($titulo === '') {
 $vence_texto = $renovar !== '' && $vence !== ''
     ? (string) wp_date('j \d\e F, Y', (int) strtotime($vence . ' UTC')) // Como el historial.
     : '';
+
+// Solicitud de reembolso: la fecha límite (UTC) en la fecha del sitio.
+$reembolso_estado = (string) ($reembolso['estado'] ?? '');
+$reembolso_hasta  = !empty($reembolso['hasta']) ? (string) wp_date('j \d\e F, Y', (int) strtotime($reembolso['hasta'] . ' UTC')) : '';
 
 $completado = $porcentaje >= 100;
 $boton      = $completado
@@ -123,6 +131,23 @@ $horizontal = $variante === 'horizontal';
                     ]);
                 } ?>
             </div>
+        <?php endif; ?>
+
+        <?php if ($reembolso_estado === 'disponible' && $curso_id) : ?>
+            <button class="self-start cursor-pointer text-caption text-tinta-suave underline underline-offset-2 hover:text-marca focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca" <?php angelitozzz_modal_trigger_attrs('solicitar-reembolso-' . $curso_id); ?>>
+                <?= esc_html(sprintf(
+                    /* translators: %s: fecha límite */
+                    __('Solicitar reembolso (hasta el %s)', 'angelitozzz'),
+                    $reembolso_hasta
+                )) ?>
+            </button>
+            <?php get_template_part('template-parts/modals/solicitar-reembolso', null, [
+                'curso_id' => $curso_id,
+                'titulo'   => $titulo,
+                'hasta'    => $reembolso_hasta,
+            ]); ?>
+        <?php elseif ($reembolso_estado === 'solicitado') : ?>
+            <p class="text-caption text-tinta-suave"><?= esc_html__('Solicitud de reembolso enviada: te escribiremos por correo.', 'angelitozzz') ?></p>
         <?php endif; ?>
     </div>
 </article>

@@ -19,6 +19,8 @@ $hero    = get_field('solucion_hero') ?: [];
 // Imagen según el Tipo de landing; titular opcional: vacío, el nombre (inc/soluciones-curso.php).
 $hero['imagen']  = angelitozzz_solucion_imagen(get_the_ID());
 $hero['titular'] = angelitozzz_solucion_titular(get_the_ID());
+// Nota bajo los botones: el texto de "7 días de prueba" del curso (constructor del plugin), no un campo de la landing.
+$hero['nota']    = angelitozzz_solucion_nota_prueba(get_the_ID());
 $compra  = get_field('solucion_compra') ?: [];
 $bloques = (array) ((get_field('solucion_secciones') ?: [])['bloques'] ?? []);
 $precio  = function_exists('angelitozzz_solucion_precio')
