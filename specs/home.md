@@ -188,7 +188,7 @@ Beneficios del diseño, en orden: "Dormir promueve el sano crecimiento y desarro
 - **Destino:** `template-parts/pages/home/seccion-instagram.php`
 - **Grupo:** `home_seccion_instagram`
 - **Skill:** wp-helper
-- **Comportamiento:** las imágenes salen de la galería `home_seccion_instagram_imagenes` (el diseño tiene 3; se cargan a mano, sin conectar Instagram con un plugin). Sobre el fondo de nubes de la página: título `h2` con `--text-h1` en `--color-marca` alineado a la izquierda, 3 imágenes en fila con `justify-between` (333 × 466, relación 5:7, `--radius-media`, `object-cover`, `loading="lazy"`, `alt_fallback` = el título) y el botón `boton` variante `frambuesa` centrado. El botón "Síguenos" lleva al perfil de Instagram: sale de su propio campo `home_seccion_instagram_boton` (no de `opciones_redes_items`) y abre en pestaña nueva con el helper de enlaces; sin URL (o con `#`) se ve desactivado. Valores sueltos: padding 88 px vertical y 388 px lateral (se usa `--container-sitio`), separaciones de 57 y 49 px. Móvil (propuesta): las imágenes pasan a una fila con desplazamiento horizontal (`scroll-snap`, 1,2 imágenes por vista, sin JS), 3 columnas más chicas desde tablet; padding lateral 16 px.
+- **Comportamiento:** las publicaciones salen del plugin Smash Balloon Instagram Feed con el shortcode `[instagram-feed feed=1]` (el diseño del feed se ajusta en el plugin). Si el plugin no está activo, se muestran como respaldo las imágenes de la galería `home_seccion_instagram_imagenes`. Sobre el fondo de nubes de la página: título `h2` con `--text-h1` en `--color-marca` alineado a la izquierda, 3 imágenes en fila con `justify-between` (333 × 466, relación 5:7, `--radius-media`, `object-cover`, `loading="lazy"`, `alt_fallback` = el título). Sin botón propio: el botón "Seguir en Instagram" es el del plugin (se activa o se oculta en la configuración del feed). Valores sueltos: padding 88 px vertical y 388 px lateral (se usa `--container-sitio`), separaciones de 57 y 49 px. Móvil (propuesta): las imágenes pasan a una fila con desplazamiento horizontal (`scroll-snap`, 1,2 imágenes por vista, sin JS), 3 columnas más chicas desde tablet; padding lateral 16 px.
 - **Indicaciones del diseño:**
     - Este apartado es referencias, o sea tambien solo diseño ya que se buscara la forma de conectarlo con su IG, quizas con algun plugin.
 - **Estado:** aplicado
@@ -199,14 +199,12 @@ Beneficios del diseño, en orden: "Dormir promueve el sano crecimiento y desarro
 | Campo                             | Tipo    | Descripción                                                                                                                 | Valor actual            | Requerido |
 | --------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------- | ----------------------- | --------- |
 | `home_seccion_instagram_titulo`   | text    | Título de la sección de Instagram.                                                              | ¡Síguenos en Instagram! | sí        |
-| `home_seccion_instagram_imagenes` | gallery | Imágenes de publicaciones de Instagram, en fila. El diseño tiene 3. Recomendado: hasta 2000 px en el lado más largo, vertical. | —                       | no        |
-| `home_seccion_instagram_boton`    | link    | Botón al perfil de Instagram: texto y destino. Se abre en una pestaña nueva                                                 | Síguenos                | sí        |
+| `home_seccion_instagram_imagenes` | gallery | Respaldo: solo se muestran si el plugin de Instagram no está activo. El diseño tiene 3. Recomendado: hasta 2000 px en el lado más largo, vertical. | —                       | no        |
 
 **Criterios de aceptación**
 
 - [x] Cumple los criterios comunes de `_shared.md`
 - [x] Las 3 imágenes mantienen la relación 5:7 y cargan con `lazy`
-- [x] El botón abre Instagram en una pestaña nueva con `rel` seguro y aviso accesible (helper de enlaces)
 - [x] En móvil la fila se desliza horizontalmente sin scroll horizontal de la página
 
 ## Sección: testimonios
