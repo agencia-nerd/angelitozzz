@@ -664,7 +664,7 @@
                     "name": "imagenes",
                     "aria-label": "",
                     "type": "gallery",
-                    "instructions": "Imágenes de publicaciones de Instagram, en fila. El diseño tiene 3. Recomendado: hasta 2000 px en el lado más largo, vertical.",
+                    "instructions": "Respaldo: solo se muestran si el plugin de Instagram no está activo. El diseño tiene 3. Recomendado: hasta 2000 px en el lado más largo, vertical.",
                     "required": 0,
                     "conditional_logic": 0,
                     "wrapper": {
@@ -685,23 +685,6 @@
                     "mime_types": "",
                     "insert": "append",
                     "preview_size": "medium"
-                },
-                {
-                    "key": "field_080f95419c7a1",
-                    "label": "Botón",
-                    "name": "boton",
-                    "aria-label": "",
-                    "type": "link",
-                    "instructions": "Botón al perfil de Instagram: texto y destino. Se abre en una pestaña nueva",
-                    "required": 1,
-                    "conditional_logic": 0,
-                    "wrapper": {
-                        "width": "",
-                        "class": "",
-                        "id": ""
-                    },
-                    "return_format": "array",
-                    "allow_in_bindings": 0
                 }
             ]
         },
@@ -839,5 +822,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1796164557
+    "modified": 1796659978
 }

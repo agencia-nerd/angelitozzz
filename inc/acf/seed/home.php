@@ -68,8 +68,6 @@ return [
                 ['_file' => 'assets/img/home/instagram-post-2.webp'],
                 ['_file' => 'assets/img/home/instagram-post-3.webp'],
             ],
-            // URL del perfil de Instagram: aún no está.
-            'boton' => ['title' => 'Síguenos', 'url' => '#', 'target' => '_blank'],
         ],
         'home_testimonios' => [
             'titulo' => 'SHHH... Bebés durmiendo felices',
