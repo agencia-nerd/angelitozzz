@@ -52,6 +52,7 @@ $filas = [
     ['etiqueta' => __('Precio', 'angelitozzz'), 'valor' => $precio, 'paso' => 1],
     ['etiqueta' => __('Precio de lanzamiento', 'angelitozzz'), 'valor' => $lanzamiento !== '' ? $lanzamiento : __('Sin precio de lanzamiento', 'angelitozzz'), 'paso' => 1],
     ['etiqueta' => __('Duración del acceso', 'angelitozzz'), 'valor' => $acceso, 'paso' => 1],
+    ['etiqueta' => __('7 días de prueba', 'angelitozzz'), 'valor' => !empty($curso['con_prueba']) ? sprintf(/* translators: %s: texto de la prueba en la landing. */ __('Sí: "%s"', 'angelitozzz'), (string) ($curso['prueba_texto'] ?? '')) : __('No', 'angelitozzz'), 'paso' => 1],
     ['etiqueta' => __('Incluye mes gratis en Mundo', 'angelitozzz'), 'valor' => !empty($curso['mes_mundo']) ? __('Sí', 'angelitozzz') : __('No', 'angelitozzz'), 'paso' => 1],
     ['etiqueta' => __('Incluye "Activa a Angelita"', 'angelitozzz'), 'valor' => !empty($curso['con_activacion']) ? __('Sí', 'angelitozzz') : __('No', 'angelitozzz'), 'paso' => 1],
     ['etiqueta' => __('Incluye preámbulo', 'angelitozzz'), 'valor' => !empty($curso['con_preambulo']) ? __('Sí', 'angelitozzz') : __('No', 'angelitozzz'), 'paso' => 1],

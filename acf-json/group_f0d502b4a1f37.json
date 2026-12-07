@@ -251,27 +251,6 @@
                     "append": ""
                 },
                 {
-                    "key": "field_5f8352c3e13c6",
-                    "label": "Nota",
-                    "name": "nota",
-                    "aria-label": "",
-                    "type": "text",
-                    "instructions": "Línea bajo los botones. Si el producto tiene precio rebajado, delante se agrega solo \"Precio de lanzamiento (antes $…) ·\".",
-                    "required": 0,
-                    "conditional_logic": 0,
-                    "wrapper": {
-                        "width": "",
-                        "class": "",
-                        "id": ""
-                    },
-                    "default_value": "",
-                    "maxlength": "",
-                    "allow_in_bindings": 0,
-                    "placeholder": "",
-                    "prepend": "",
-                    "append": ""
-                },
-                {
                     "key": "field_6d3010958d497",
                     "label": "Regalo",
                     "name": "regalo",
@@ -2524,5 +2503,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1796657403
+    "modified": 1796679021
 }
