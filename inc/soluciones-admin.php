@@ -28,6 +28,7 @@ function angelitozzz_solucion_campos_por_tipo(): array
         'field_32eaf715576b2' => ['unico'],              // solucion_compra_cursos
         'field_576265f299e08' => ['whatsapp'],           // solucion_compra_precio
         'field_d20bf59c9bc63' => ['whatsapp'],           // solucion_compra_precio_antes
+        'field_b0259a142569a' => ['whatsapp'],           // solucion_compra_whatsapp_numero
         'field_18d5130c7aeb0' => ['whatsapp'],           // solucion_compra_whatsapp_mensaje
     ];
 }
