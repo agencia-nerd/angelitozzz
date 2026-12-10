@@ -20,6 +20,7 @@ require_once get_theme_file_path('/inc/helpers/whatsapp.php');
 require_once get_theme_file_path('/inc/helpers/paises.php');
 require_once get_theme_file_path('/inc/helpers/entradas.php');
 require_once get_theme_file_path('/inc/forms.php');
+require_once get_theme_file_path('/inc/recaptcha.php');
 require_once get_theme_file_path('/inc/modals.php');
 require_once get_theme_file_path('/inc/acf/runner.php');
 require_once get_theme_file_path('/inc/acf/sin-carga-inicial.php');
