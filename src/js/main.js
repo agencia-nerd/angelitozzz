@@ -20,6 +20,10 @@ if (document.querySelector('form[data-form]')) {
     import('./modules/form.js').then(({ initForms }) => initForms()).catch(console.error);
 }
 
+if (document.querySelector('meta[name="angelitozzz-recaptcha"]') && document.querySelector('form[data-form], input[name="angelitozzz_recaptcha"]')) {
+    import('./modules/recaptcha.js').then(({ initRecaptcha }) => initRecaptcha()).catch(console.error);
+}
+
 if (document.querySelector('dialog[data-modal]')) {
     import('./modules/modal.js').then(({ initModals }) => initModals()).catch(console.error);
     import('./modules/modal-coach.js').then(({ initModalCoach }) => initModalCoach()).catch(console.error);
